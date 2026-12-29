@@ -61,3 +61,35 @@ test('kitchen amounts', () => {
   assert.equal(t(1, 'can', 2), '2 cans'); assert.equal(t(2, 'T', 4), '½ cup'); assert.equal(t(.125, 't', .25), '⅛ tsp'); assert.equal(t(12, 'oz', 2), '1½ lb');
   for (const r of book.recipes) { assert.ok(PICS.includes(r.pic.split(':')[0]), r.pic); for (let n = 1; n < 25; n++) for (const i of r.ing) assert.match(R.amount(i, n / r.n), /^[\d⅛¼⅓½⅔¾]/, r.id); }
 });
+
+// ---- kitchen and shopping
+import * as K from '../js/kitchen.js';
+const by = id => book.recipes.find(r => r.id === id);
+test('hears what is in the kitchen', () => {
+  const t = (s, keys, left = []) => a.deepEqual(K.parse(book, s), { keys: keys.split(' ').filter(Boolean), left }, s);
+  t('I have eggs, chicken and brown rice', 'egg chxbreast brownrice'); t('eggs chicken rice spinach garlic bread olive oil', 'egg chxbreast whiterice spinach garlic wwbread oliveoil');
+  t('peanut butter bananas milk and some oatmeal', 'pb banana milk oats'); t('chicken broth and sour cream in my fridge', 'chxbroth sourcream'); t('salt and pepper', 'salt pepper');
+  t('onion powder and unicorn meat', '', ['onion powder', 'unicorn']); t('half a dozen eggs and two cans of tuna', 'egg tuna'); t('', '');
+  for (const [k, v] of Object.entries(book.ing)) a.ok(K.parse(book, v.n.replace(/,/g, '')).keys.includes(k), v.n);
+  for (const [k, v] of Object.entries(book.ing)) a.ok(K.suggest(book, v.n).includes(k), v.n);
+});
+test('matches recipes to the kitchen', () => {
+  const r = by('beef-tacos'), all = r.ing.map(i => i[0]); a.equal(K.match(r, all).miss.length, 0); a.deepEqual(K.match(r, all.filter(k => k !== 'salsa')).miss, ['salsa']);
+  a.deepEqual(K.match(r, [...all.filter(k => k !== 'gbeef'), 'gturkey']).miss, ['gbeef']);
+  a.deepEqual(K.match(by('lemon-herb-chicken'), ['chxthigh']).swaps, [['chxbreast', 'chxthigh']]);
+  const chili = by('veggie-chili'), one = chili.ing.map(i => i[0]).filter(k => !['blackbeans', 'kidney'].includes(k)); a.equal(K.match(chili, [...one, 'whitebeans']).miss.length, 1); // one can can't fill two gaps
+  const x = K.ideas(book, Object.keys(book.ing)); a.equal(x.ready.length, book.recipes.length); a.equal(x.almost.length, 0);
+  const m = K.ideas(book, Object.keys(book.ing), { avoid: 'M' }); a.ok(m.hid && m.ready.every(y => !y.r.al.includes('M'))); a.equal(K.ideas(book, ['salt', 'pepper', 'oliveoil']).start.length, 0);
+});
+test('shopping list adds meals together', () => {
+  const q = (m, k) => K.shopping(book, m).find(x => x.k === k)?.qty, one = id => ({ id, n: by(id).n });
+  a.equal(q([one('beef-tacos')], 'gbeef'), '1 lb'); a.equal(q([one('beef-tacos'), one('beef-chili')], 'gbeef'), '2¼ lb'); a.equal(q([{ id: 'beef-tacos', n: 6 }], 'gbeef'), '1½ lb'); a.equal(q([{ id: 'beef-tacos', n: 6 }], 'corntort'), '12');
+  a.equal(q([one('chicken-burrito-bowl'), one('breakfast-burrito')], 'blackbeans'), '2 cans'); a.equal(q([one('steak-salad')], 'romaine'), undefined); a.equal(q([one('beef-broccoli')], 'broccoli'), '5 cups, about 1 lb'); a.deepEqual(K.shopping(book, [{ id: 'gone', n: 2 }]), []);
+  // never tells you to buy clearly less than the recipes need
+  for (const r of book.recipes) for (const n of [1, r.n, 7]) for (const x of K.shopping(book, [{ id: r.id, n }])) {
+    a.match(x.qty, /^[\d⅛¼⅓½⅔¾]/, r.id); const F = { '⅛': .125, '¼': .25, '⅓': 1 / 3, '½': .5, '⅔': 2 / 3, '¾': .75 }, [, d, f, u] = x.qty.split(',')[0].match(/^(\d*)([⅛¼⅓½⅔¾]?) ?(\w*)/), v = (+d || 0) + (F[f] || 0), U = book.ing[x.k].u;
+    const VOL = { t: 1, T: 3, c: 48, tsp: 1, tbsp: 3, cup: 48 }, W = { can: U.can, lb: 453.6, oz: 28.35 }, out = u.replace(/s$/, ''), i = r.ing.find(i => i[0] === x.k);
+    if (VOL[out]) { if (VOL[i[2]]) a.ok(v * VOL[out] >= i[1] * VOL[i[2]] * n / r.n * .96 - .03, `${r.id} for ${n}: ${x.n} ${x.qty}`); }
+    else a.ok(v * (W[out] ?? U.e) >= x.g * .96 - .3 - (x.a === 'Produce' && !W[out] ? .1 * U.e : 0), `${r.id} for ${n}: ${x.n} ${x.qty} < ${x.g} g`);
+  }
+});

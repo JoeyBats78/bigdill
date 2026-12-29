@@ -37,7 +37,7 @@ export function frac(x) {
   let n = Math.floor(x), [v, s] = FR.reduce((a, b) => Math.abs(b[0] - (x - n)) < Math.abs(a[0] - (x - n)) ? b : a); if (v === 1) n++;
   return (n || !s ? n || (s ? '' : '⅛') : '') + s;
 }
-const EACH = { deliturkey: 'slice', ham: 'slice', bacon: 'slice', cheddar: 'slice', swiss: 'slice', wwbread: 'slice', sourdough: 'slice', garlic: 'clove', celery: 'stalk' };
+export const EACH = { deliturkey: 'slice', ham: 'slice', bacon: 'slice', cheddar: 'slice', swiss: 'slice', wwbread: 'slice', sourdough: 'slice', garlic: 'clove', celery: 'stalk' };
 const TSP = { t: 1, T: 3, c: 48 };
 export function amount([k, q, unit], times = 1) {
   let x = q * times, u = unit;

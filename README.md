@@ -2,13 +2,14 @@
 
 Open it: https://joeybats78.github.io/bigdill/
 
-Calorie and macro tracker, with recipes and an allergy filter; kitchen matching and a shopping list to follow. A phone web app (made for Chrome on Android) with no build step and no login: what you log stays on the phone.
+Calorie and macro tracker, with recipes, an allergy filter, kitchen matching and a shopping list. A phone web app (made for Chrome on Android) with no build step and no login: what you log stays on the phone.
 
 Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice need https or localhost.
 
 - `js/nutrition.js`: calorie goal, macros, amounts, barcodes, speech. Pure functions.
 - `js/foods.worker.js`: food search and barcode lookup, over `data/*.gz`.
 - `js/recipes.js`: recipe search, allergies, kitchen amounts. `js/plates.js`: recipe pictures.
+- `js/kitchen.js`: what you have, what you can make with it, and the shopping list. An item is "already have" on the list exactly when it is in the Kitchen.
 - `js/store.js`: the log, in localStorage. `js/app.js`: screens.
 - `sw.js`: works offline. **Bump `VERSION` on every release.**
 
