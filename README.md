@@ -1,4 +1,7 @@
 # Big Dill
+
+Open it: https://joeybats78.github.io/bigdill/
+
 Calorie and macro tracker, with recipes, kitchen matching and a shopping list to follow. A phone web app (made for Chrome on Android) with no build step and no login: what you log stays on the phone.
 
 Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice need https or localhost.
