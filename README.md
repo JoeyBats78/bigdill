@@ -1,0 +1,20 @@
+# Big Dill
+Calorie and macro tracker, with recipes, kitchen matching and a shopping list to follow. A phone web app (made for Chrome on Android) with no build step and no login: what you log stays on the phone.
+
+Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice need https or localhost.
+
+- `js/nutrition.js`: calorie goal, macros, amounts, barcodes, speech. Pure functions.
+- `js/foods.worker.js`: food search and barcode lookup, over `data/*.gz`.
+- `js/store.js`: the log, in localStorage. `js/app.js`: screens.
+- `sw.js`: works offline. **Bump `VERSION` on every release.**
+
+## Food data
+USDA FoodData Central (public domain): Branded Foods 2026-10-29, FNDDS 2024-10, SR Legacy 2018-04, made with `tools/build_foods.py`. Impossible entries are dropped, entries whose calories don't match their macros are flagged, and unknown nutrients stay blank. Barcodes USDA lacks are looked up in Open Food Facts (ODbL); only the barcode number is sent.
+
+## Calorie goal
+Mifflin-St Jeor resting energy × activity (1.2, 1.375, 1.55, 1.725), 3,500 calories a pound to set the pace, and a week-by-week forecast that lets burn fall with weight. Never plans below 1,200 (women) or 1,500 (men), more than 2 lb a week, a goal under BMI 18.5, or for anyone under 18. After two weeks of logs and weigh-ins, it blends in the burn they show.
+
+## Tests
+`node --test tests/unit.mjs`, `node tests/search.mjs`, `node tests/e2e.cjs` (needs Playwright).
+
+Fonts: Fredoka and Nunito, SIL Open Font License (`fonts/OFL.txt`).
