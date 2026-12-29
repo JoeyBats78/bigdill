@@ -205,3 +205,99 @@ cayenne|Cayenne|Spices, pepper, red or cayenne|Spices||t=1.8|
 pepper|Black pepper|Spices, pepper, black|Spices||t=2.3|
 garlicpow|Garlic powder|Spices, garlic powder|Spices||t=3.1|
 onionpow|Onion powder|Spices, onion powder|Spices||t=2.4|
+gpork|Ground pork|Pork, ground, 84% lean / 16% fat, raw|Meat and fish|||x
+porkshould|Pork shoulder, boneless|Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean and fat, raw|Meat and fish|||x
+glamb|Ground lamb|Lamb, ground, raw|Meat and fish|||x
+chuck|Beef chuck roast, boneless|Beef, chuck eye roast, boneless, America's Beef Roast, separable lean and fat, trimmed to 0" fat, choice, raw|Meat and fish|||x
+turkeybreast|Turkey breast cutlets|Turkey, retail parts, breast, meat only, raw|Meat and fish|||x
+turkeybacon|Turkey bacon|Bacon, turkey, unprepared|Meat and fish|y|e=16|x
+tsausage|Turkey sausage|Sausage, turkey, fresh, raw|Meat and fish|myw||x
+kielbasa|Smoked sausage (kielbasa)|Kielbasa, fully cooked, unheated|Meat and fish|myw||x
+chorizo|Fresh chorizo|Sausage, pork, chorizo, link or ground, raw|Meat and fish|myw||x
+rotis|Rotisserie chicken breast, skinless|Chicken breast, rotisserie, skin not eaten|Meat and fish|myw|c=135|x
+roastbeef|Deli roast beef|Roast beef, deli style, prepackaged, sliced|Meat and fish|myw||x
+canbacon|Canadian bacon|Canadian bacon, unprepared|Meat and fish|myw|e=28|x
+prosciutto|Prosciutto|Ham, prosciutto|Meat and fish||e=9.2|x
+pepperoni|Pepperoni|Pepperoni, beef and pork, sliced|Meat and fish|myw|e=2|x
+trout|Trout fillets|Fish, trout, rainbow, farmed, raw|Meat and fish|F||x
+mahi|Mahi mahi fillets|Fish, mahimahi, raw|Meat and fish|F||x
+scallops|Sea scallops|Mollusks, scallop, mixed species, raw|Meat and fish|S||x
+cansalmon|Canned salmon|Fish, salmon, pink, canned, drained solids|Pantry|F|can=115|x
+sardines|Canned sardines|Fish, sardines, canned|Pantry|F|can=92|x
+crab|Canned crab|Crab, canned|Pantry|S|can=120|x
+clams|Canned clams|Clams, canned|Pantry|S|can=115|x
+blue|Blue cheese, crumbled|Cheese, blue|Dairy and eggs|M|c=135,T=8.4|
+provolone|Provolone|Cheese, provolone|Dairy and eggs|M|e=21|
+buttermilk|Buttermilk|Milk, buttermilk, fluid, cultured, lowfat|Dairy and eggs|M|c=245,T=15|
+halfhalf|Half and half|Cream, fluid, half and half|Dairy and eggs|M|c=242,T=15|
+oj|Orange juice|Orange juice, raw|Dairy and eggs||c=248,T=15.5|
+tempeh|Tempeh|Tempeh|Produce|Yw|c=166|
+miso|Miso paste|Miso|Produce|Yw|T=17,t=5.7|
+kimchi|Kimchi|Kimchi|Produce|fsyw|c=150|x
+sauerkraut|Sauerkraut|Sauerkraut, canned, solids and liquids|Pantry||c=142|
+pinto|Canned pinto beans, rinsed|Pinto beans, from canned, no added fat|Pantry||can=254,c=172|
+splitpeas|Dry split peas|Peas, green, split, mature seeds, raw|Pantry||c=196|
+hominy|Canned hominy, rinsed|Hominy, canned, white|Pantry||c=165|
+barley|Pearl barley|Barley, pearled, raw|Pantry|w|c=200|
+bulgur|Bulgur wheat|Bulgur, dry|Pantry|W|c=140|
+grits|Quick grits|Cereals, QUAKER, hominy grits, white, quick, dry|Pantry|w|c=148|
+cornmeal|Cornmeal|Cornmeal, whole-grain, yellow|Pantry|w|c=122,T=7.6|
+orzo|Orzo|Pasta, dry, enriched|Pantry|We||
+soba|Soba noodles|Noodles, japanese, soba, dry|Pantry|W||
+ricepaper|Rice paper wrappers|Rice paper|Pantry|w|e=15|
+wonton|Wonton wrappers|Wonton wrappers (includes egg roll wrappers)|Produce|We|e=8|
+oatbran|Oat bran|Oat bran, raw|Pantry|w|c=94|
+shredwheat|Shredded wheat cereal|Cereal, shredded wheat, plain|Pantry|W|c=45|
+rye|Rye bread|Bread, rye|Bakery|Wmyn|e=32|
+whitebread|White bread|Bread, white, commercially prepared (includes soft bread crumbs)|Bakery|Wmyn|e=29|
+pretzels|Pretzels|Pretzels, hard, NFS|Pantry|Wmyn|c=45|
+hashbrown|Frozen shredded hash browns|Potatoes, hash brown, frozen, plain, unprepared|Frozen|||
+artichoke|Frozen artichoke hearts|Artichokes, (globe or french), frozen, unprepared|Frozen||c=168|
+cauli|Frozen riced cauliflower|Cauliflower, frozen, unprepared|Frozen||c=110|
+frozencherries|Frozen cherries|Cherries, frozen|Frozen||c=150|
+beets|Canned beets|Beets, canned, drained solids|Pantry||c=157|
+radish|Radishes|Radishes, raw|Produce||e=9,c=116|
+leek|Leeks|Leeks, (bulb and lower leaf-portion), raw|Produce||e=89,c=89|
+snowpeas|Snow peas|Snowpeas, raw|Produce||c=65|
+collards|Collard greens|Collards, raw|Produce||c=36|
+chard|Swiss chard|Chard, swiss, raw|Produce||c=36|
+fennel|Fennel bulbs|Fennel bulb, raw|Produce||e=235,c=87|
+parsnip|Parsnips|Parsnips, raw|Produce||e=130,c=133|
+acorn|Acorn squash|Squash, winter, acorn, raw|Produce||e=431,c=140|
+yellowsquash|Yellow squash|Summer squash, yellow, raw|Produce||e=200,c=115|
+okra|Okra|Okra, raw|Produce||c=100|
+napa|Napa cabbage|Cabbage, chinese (pe-tsai), raw|Produce||c=76|
+beansprouts|Bean sprouts|Bean sprouts, raw|Produce||c=90|
+portobello|Portobello mushrooms|Mushrooms, portabella, raw|Produce||e=84|
+shiitake|Shiitake mushrooms|Mushrooms, shiitake, raw|Produce||e=19,c=70|
+tomatillo|Tomatillos|Tomatillos, raw|Produce||e=34|
+mint|Fresh mint|Spearmint, fresh|Produce||T=5.7|
+kiwi|Kiwis|Kiwi fruit, raw|Produce||e=69|
+watermelon|Watermelon, cubed|Watermelon, raw|Produce||c=152|
+cantaloupe|Cantaloupe, cubed|Cantaloupe, raw|Produce||c=160|
+cherries|Fresh cherries, pitted|Cherries, sweet, raw|Produce||c=154|
+pomegranate|Pomegranate seeds|Pomegranate, raw|Produce||c=175,T=11|
+plum|Plums|Plums, raw|Produce||e=66|
+grapefruit|Grapefruits|Grapefruit, raw|Produce||e=308|
+nectarine|Nectarines|Nectarine, raw|Produce||e=140|
+clementine|Clementines|Clementines, raw|Produce||e=74|
+apricots|Dried apricots|Apricots, dried, sulfured, uncooked|Pantry||c=130,e=7|
+pistachios|Pistachios, unsalted|Nuts, pistachio nuts, raw|Pantry|Tp|c=123,T=7.7|
+coconut|Shredded coconut, unsweetened|Nuts, coconut meat, dried (desiccated), not sweetened|Pantry||c=80,T=5|
+hemp|Hemp hearts|Seeds, hemp seed, hulled|Pantry||T=10|
+poppy|Poppy seeds|Spices, poppy seed|Spices||t=2.8,T=8.8|
+chocchips|Chocolate chips|Candies, semisweet chocolate|Pantry|Ymtpw|c=173,T=10.8|
+sugar|Sugar|Sugars, granulated|Pantry||c=200,T=12.5,t=4.2|
+jam|Fruit jam|Jams and preserves|Pantry||T=20|
+hotsauce|Hot sauce|Sauce, ready-to-serve, pepper or hot|Pantry||T=14.1,t=4.7|
+horseradish|Prepared horseradish|Horseradish, prepared|Dairy and eggs||T=15,t=5|
+salsaverde|Salsa verde|Salsa verde or salsa, green|Pantry||c=246,T=15|
+greenolives|Green olives|Olives, green|Pantry||c=135,T=8.4|
+waterchest|Canned water chestnuts|Waterchestnuts, chinese, canned, solids and liquids|Pantry||can=140,c=140|
+nutmeg|Nutmeg|Spices, nutmeg, ground|Spices||t=2.2|
+groundginger|Ground ginger|Spices, ginger, ground|Spices||t=1.8|
+allspice|Allspice|Spices, allspice, ground|Spices||t=1.9|
+corianderseed|Ground coriander|Spices, coriander seed|Spices||t=1.8|
+sage|Dried sage|Spices, sage, ground|Spices||t=0.7|
+fennelseed|Fennel seeds|Spices, fennel seed|Spices||t=2|
+flakes|Red pepper flakes|Spices, pepper, red or cayenne|Spices||t=1.8|

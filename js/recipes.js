@@ -22,7 +22,7 @@ export function find(data, { q = '', meal = '', tags = [], avoid = '', saved = n
     let score = 0;
     if (w.length) {
       const t = words(r.t), o = words([...r.tags, ...r.m, ...r.ing.map(i => data.ing[i[0]].n)].join(' '));
-      const s = w.map(x => t.some(y => y.startsWith(x)) ? 2 : o.some(y => y.startsWith(x)) ? 1 : 0); if (s.includes(0)) continue; score = s.reduce((a, b) => a + b);
+      const s = w.map(x => t.some(y => y.startsWith(x)) ? 2 : o.some(y => y.startsWith(x)) ? 1 : 0); if (s.includes(0)) continue; score = s.reduce((a, b) => a + b) + (t.at(-1).startsWith(w.at(-1)) ? .5 : 0); // "beef tacos" finds tacos before taco salad
     }
     if (risk(r, avoid) === 'has') { hid++; continue; }
     out.push([score, day(r.id, seed), r]);

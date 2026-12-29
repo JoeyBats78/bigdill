@@ -1,0 +1,348 @@
+@strawberry-oats|Strawberries and cream oatmeal|b|10|1|oats:#F2446B|
+1/2 c oats; 1 c milk; 3/4 c strawberries; 2 T greek; 1 T honey; 1 T almonds
+- Simmer the oats and milk over medium heat for 5 minutes, stirring often.
+- Stir in half the strawberries, chopped, and the honey.
+- Top with the yogurt, the rest of the strawberries and the almonds, chopped.
+@carrot-cake-oats|Carrot cake oatmeal|b|15|2|oats:#F08A35|
+1 c oats; 2 c milk; 1 carrot; 2 T raisins; 2 T walnuts; 1 T maple; 1 t cinnamon; 1/8 t nutmeg
+- Grate the carrot. Simmer it with the oats, milk, raisins, cinnamon and nutmeg for 8 minutes, stirring often.
+- Stir in the maple syrup and top with the walnuts.
+@savory-egg-oats|Savory oats with egg and spinach|b|15|1|oats:#FFC93B|
+1/2 c oats; 1/2 c vegbroth; 1 egg; 1 c spinach; 2 T cheddar; 1 t oliveoil; 1/8 t pepper; 1 scallion
+- Simmer the oats with the broth and ½ cup water for 5 minutes. Stir in the spinach and cheese until melted.
+- Warm the oil in a nonstick pan over medium heat and fry the egg 3 to 4 minutes, until the white is set.
+- Top the oats with the egg, green onion, sliced, and pepper.
+@cherry-almond-oats|Cherry almond oatmeal|b|10|1|oats:#B0203A|
+1/2 c oats; 1 c almondmilk; 3/4 c frozencherries; 1 T almondbutter; 2 t maple; 1 T almonds
+- Simmer the oats, almond milk and cherries over medium heat for 6 minutes, stirring often.
+- Stir in the almond butter and maple syrup. Top with the almonds, chopped.
+@mocha-overnight-oats|Chocolate peanut butter overnight oats|b|5|1|oats:#7A3B1E|ahead
+1/2 c oats; 3/4 c milk; 1 T cocoa; 1 T pb; 2 t maple; 1 t chia; 1/2 banana
+- Stir the peanut butter, cocoa and maple syrup together in a jar, then stir in the milk, oats and chia.
+- Cover and chill overnight. Top with the banana, sliced.
+@apple-overnight-oats|Apple pie overnight oats|b|10|1|oats:#C96A2B|ahead
+1/2 c oats; 1/2 c milk; 1/4 c greek; 1/2 apple; 1 T walnuts; 2 t maple; 1/2 t cinnamon; 1 t chia
+- Grate the apple into a jar. Stir in the oats, milk, yogurt, maple syrup, cinnamon and chia.
+- Cover and chill overnight. Top with the walnuts.
+@tropical-overnight-oats|Tropical coconut overnight oats|b|5|1|oats:#FFB62E|ahead
+1/2 c oats; 1/2 c almondmilk; 1/4 c coconutmilk; 1/2 c mango; 1/4 c pineapple; 1 T coconut; 1 t chia; 1 t honey
+- Stir the oats, almond milk, coconut milk, chia and honey together in a jar.
+- Add the mango and pineapple. Cover and chill overnight, then top with the shredded coconut.
+@raspberry-overnight-oats|Raspberry cheesecake overnight oats|b|5|1|oats:#E0457B|ahead
+1/2 c oats; 1/2 c milk; 2 T creamch; 1/2 c raspberries; 2 t honey; 1/4 t vanilla; 1 t lemon
+- Mash the cream cheese with the honey, vanilla and lemon juice in a jar. Stir in the milk a little at a time.
+- Stir in the oats and most of the raspberries. Cover and chill overnight, then top with the rest.
+@bircher-muesli|Orange apple muesli|b|10|2|oats:#FFC93B|ahead
+1 c oats; 3/4 c oj; 1/2 c greek; 1 apple; 2 T raisins; 2 T almonds; 1/2 t cinnamon
+- Stir the oats, orange juice, raisins and cinnamon together. Cover and chill overnight.
+- Grate in the apple and stir in the yogurt. Top with the almonds, chopped.
+@quinoa-breakfast-bowl|Warm quinoa breakfast bowl|b|25|2|oats:#5B6BE0|
+1/2 c quinoa; 1 1/4 c milk; 1 c blueberries; 2 T pecans; 1 T maple; 1/2 t cinnamon
+- Rinse the quinoa. Simmer it in the milk with the cinnamon, covered, on low for 18 minutes, stirring now and then.
+- Stir in the maple syrup. Top with the blueberries and pecans.
+@cream-of-millet-grits|Cheesy grits with a fried egg|b|15|2|oats:#FFC93B|
+1/2 c grits; 1/2 c cheddar; 2 egg; 2 t butter; 1/8 t salt; 1/4 t pepper; 1 scallion
+- Boil 2 cups water with the salt. Whisk in the grits and simmer on low for 6 minutes, stirring often. Stir in the cheese.
+- Melt the butter in a nonstick pan over medium heat. Fry the eggs 3 to 4 minutes, until the whites are set.
+- Top the grits with the eggs, green onion, sliced, and pepper.
+@banana-bread-baked-oats|Banana bread baked oatmeal|b|45|6|bake:#C98A45|
+2 c oats; 1 1/2 c milk; 3 banana; 2 egg; 1/4 c maple; 1/3 c walnuts; 1 t bp; 1 1/2 t cinnamon; 1 t vanilla; 1/4 t salt
+- Heat the oven to 375°F and grease an 8 inch baking dish.
+- Mash the bananas. Beat in the eggs, milk, maple syrup and vanilla, then stir in the oats, baking powder, cinnamon, salt and walnuts.
+- Pour into the dish and bake 30 to 35 minutes, until the center is set.
+@blueberry-baked-oats|Lemon blueberry baked oatmeal|b|45|6|bake:#5B6BE0|
+2 c oats; 1 3/4 c milk; 2 egg; 1 1/2 c blueberries; 1/4 c honey; 1 lemon; 1 t bp; 1/4 t salt; 2 T butter
+- Heat the oven to 375°F and grease an 8 inch baking dish. Melt the butter.
+- Whisk the eggs, milk, honey, butter and the zest and juice of the lemon. Stir in the oats, baking powder, salt and blueberries.
+- Bake 30 to 35 minutes, until golden and set.
+@peanut-butter-granola|Peanut butter honey granola|bs|30|10|snack|
+3 c oats; 1/3 c pb; 1/4 c honey; 2 T canola; 1/2 c peanuts; 1/4 c raisins; 1/4 t salt
+- Heat the oven to 325°F and line a baking sheet.
+- Warm the peanut butter, honey and oil until smooth. Stir in the oats, peanuts and salt until coated.
+- Press onto the sheet and bake 20 minutes, stirring once. Cool completely, then break up and stir in the raisins. One serving is about ½ cup.
+@maple-pecan-granola|Maple pecan granola|bs|35|10|snack|
+3 c oats; 3/4 c pecans; 1/4 c pepitas; 1/3 c maple; 3 T canola; 1 t cinnamon; 1/4 t salt; 1/4 c cranberries
+- Heat the oven to 325°F and line a baking sheet.
+- Stir the oats, pecans, pumpkin seeds, maple syrup, oil, cinnamon and salt together.
+- Spread out and bake 25 minutes, stirring once. Cool, then stir in the cranberries. One serving is about ½ cup.
+@tropical-yogurt-bowl|Tropical yogurt bowl|bs|5|1|yog|
+1 c greek; 1/2 c pineapple; 1 kiwi; 1 T coconut; 1 T pepitas; 2 t honey
+- Spoon the yogurt into a bowl and top with the pineapple and the kiwi, sliced.
+- Scatter over the coconut and pumpkin seeds and drizzle with the honey.
+@fig-style-yogurt-bowl|Apricot pistachio yogurt bowl|bs|5|1|yog|
+1 c greek; 5 apricots; 2 T pistachios; 2 t honey; 1/8 t cinnamon
+- Chop the apricots and pistachios.
+- Spoon the yogurt into a bowl, top with both, then add the honey and cinnamon.
+@pb-jelly-yogurt|Peanut butter and jelly yogurt bowl|bs|5|1|yog|
+1 c greek; 1 T pb; 1/2 c raspberries; 2 t jam; 1 T peanuts
+- Swirl the peanut butter through the yogurt.
+- Mash half the raspberries with the jam and spoon over. Top with the rest and the peanuts, chopped.
+@savory-yogurt-bowl|Savory cucumber yogurt bowl|bl|10|1|yog|
+1 c greek; 1/2 cucumber; 1/2 c cherry; 1/3 c chickpeas; 1 T oliveoil; 1 T dill; 1/8 t salt; 1/8 t pepper; 1/2 pita
+- Spread the yogurt in a bowl. Top with the cucumber and tomatoes, chopped, and the chickpeas.
+- Drizzle with the oil, scatter with the dill, salt and pepper, and scoop up with the pita, toasted.
+@pineapple-cottage-bowl|Pineapple coconut cottage cheese bowl|bs|5|1|yog|
+1 c cottage; 3/4 c pineapple; 1 T coconut; 1 T almonds
+- Spoon the cottage cheese into a bowl.
+- Top with the pineapple, coconut and almonds, chopped.
+@savory-cottage-bowl|Everything tomato cottage cheese bowl|bs|10|1|yog|
+1 c cottage; 1/2 c cherry; 1/4 c cucumber; 1 t sesame; 1 t poppy; 1/4 t garlicpow; 1 t oliveoil; 1/8 t pepper
+- Spoon the cottage cheese into a bowl. Top with the tomatoes, halved, and the cucumber, chopped.
+- Drizzle with the oil and scatter with the sesame seeds, poppy seeds, garlic powder and pepper.
+@coconut-chia-pudding|Mango coconut chia pudding|bs|5|2|oats:#FFB62E|ahead
+1/4 c coconutmilk; 1 1/4 c almondmilk; 5 T chia; 1 T maple; 1 c mango
+- Whisk the coconut milk, almond milk, chia and maple syrup. Wait 5 minutes and whisk again.
+- Cover and chill overnight. Top with the mango, thawed.
+@strawberry-chia-pudding|Strawberry vanilla chia pudding|bs|10|2|oats:#F2446B|ahead
+1 c strawberries; 1 1/4 c milk; 5 T chia; 1 T honey; 1/2 t vanilla
+- Mash the strawberries with the honey and vanilla. Whisk in the milk and chia. Wait 5 minutes and whisk again.
+- Cover and chill overnight.
+@peach-smoothie|Peach ginger smoothie|bs|5|1|smoothie:#FFB36B|
+2 peach; 3/4 c greek; 1/2 c oj; 1 t ginger; 1 T oats
+- Slice the peaches. Add everything to a blender, juice first, with a handful of ice.
+- Blend until smooth, about 1 minute.
+@pb-banana-smoothie|Peanut butter banana smoothie|bs|5|1|smoothie:#D9A25A|
+1 banana; 1 c milk; 1/2 c greek; 1 T pb; 1/4 t cinnamon
+- Add everything to a blender with a handful of ice, milk first.
+- Blend until smooth.
+@cherry-choc-smoothie|Chocolate cherry smoothie|bs|5|1|smoothie:#8A2B3F|
+1 c frozencherries; 1 c milk; 1/2 c greek; 1 T cocoa; 1 t honey
+- Add everything to a blender, milk first.
+- Blend until smooth, about 1 minute.
+@pineapple-kale-smoothie|Pineapple kale smoothie|bs|5|1|smoothie|
+1 c kale; 1 c pineapple; 1/2 banana; 3/4 c greek; 1/2 c almondmilk; 1 T hemp
+- Blend the almond milk and kale, stems removed, until smooth.
+- Add everything else with a handful of ice and blend again.
+@strawberry-oat-smoothie|Strawberry oat smoothie|bs|5|1|smoothie:#F2708B|
+1 c strawberries; 1/2 banana; 1/4 c oats; 1 c milk; 1 T flax; 1 t honey
+- Blend the oats alone until fine.
+- Add everything else with a handful of ice and blend until smooth.
+@beet-berry-smoothie|Beet and berry smoothie|bs|5|1|smoothie:#A3195B|
+1/2 c beets; 1 c frozenberries; 1/2 c oj; 3/4 c greek; 1 t ginger
+- Add everything to a blender, juice first.
+- Blend until smooth, about 1 minute.
+@avocado-lime-smoothie|Creamy avocado banana smoothie|bs|5|1|smoothie:#9CCB5A|
+1/2 avocado; 1 banana; 1 c almondmilk; 1 c spinach; 1 T lime; 1 t honey
+- Blend the almond milk and spinach until smooth.
+- Add everything else with a handful of ice and blend again.
+@smoothie-bowl|Berry smoothie bowl|b|10|1|yog|
+1 c frozenberries; 1 banana; 1/2 c greek; 1/4 c milk; 1/4 c granola; 1 T coconut
+- Blend the blueberries, half the banana, the yogurt and milk until thick, stopping to scrape down the sides.
+- Pour into a bowl and top with the rest of the banana, sliced, and the granola and coconut.
+@mexican-scramble|Southwest veggie scramble|b|15|2|omelet|
+5 egg; 1/2 c blackbeans; 1/2 redpepper; 1/4 c onion; 1/4 c jack; 1/4 c salsa; 2 t oliveoil; 1/4 t cumin; 1/8 t salt; 2 corntort
+- Warm the oil in a nonstick pan over medium heat. Cook the onion and pepper, chopped, for 5 minutes. Add the beans and cumin for 1 minute.
+- Beat the eggs with the salt, pour in, and stir gently for 3 minutes, until set. Fold in the cheese.
+- Serve with the salsa and warm tortillas.
+@smoked-herb-scramble|Goat cheese and herb scramble|b|10|2|omelet|
+5 egg; 2 T goat; 2 T milk; 2 t butter; 1 T parsley; 1 T dill; 1/8 t salt; 1/8 t pepper; 2 sourdough
+- Beat the eggs, milk, salt and pepper. Melt the butter in a nonstick pan over medium low heat.
+- Pour in the eggs and stir slowly for 3 to 4 minutes, until just set. Fold in the goat cheese and herbs, parsley and dill, chopped.
+- Serve on the sourdough, toasted.
+@kale-mushroom-scramble|Mushroom and kale scramble|b|15|2|omelet|
+5 egg; 2 c kale; 1 1/2 c mushroom; 1/4 c feta; 1 T oliveoil; 1 garlic; 1/8 t pepper; 2 wwbread
+- Warm the oil over medium heat. Cook the mushrooms, sliced, for 5 minutes. Add the kale, chopped, and garlic, chopped, for 2 minutes.
+- Beat the eggs with the pepper, pour in, and stir gently for 3 minutes, until set. Top with the feta.
+- Serve with the bread, toasted.
+@denver-omelet|Denver omelet|b|15|1|omelet|
+3 egg; 1 1/2 oz ham; 1/4 c greenpepper; 2 T onion; 2 T cheddar; 2 t butter; 1/8 t pepper; 1 wwbread
+- Melt half the butter in a nonstick pan over medium heat. Cook the ham, pepper and onion, chopped, for 4 minutes. Move to a plate.
+- Melt the rest. Beat the eggs with the black pepper, pour in, and cook about 2 minutes, lifting the edges so raw egg runs under.
+- When just set, add the filling and cheese, fold, and cook 1 more minute. Serve with the bread, toasted.
+@tomato-basil-omelet|Tomato, basil and mozzarella omelet|b|15|1|omelet|
+3 egg; 1/2 c cherry; 1 oz freshmozz; 2 T basil; 2 t oliveoil; 1/8 t salt; 1/8 t pepper; 1 sourdough
+- Warm half the oil in a nonstick pan over medium heat. Cook the tomatoes, halved, for 2 minutes. Move to a plate.
+- Add the rest of the oil. Beat the eggs with the salt and pepper, pour in, and cook about 2 minutes, lifting the edges.
+- When just set, add the tomatoes, mozzarella and basil, fold, and cook 1 more minute. Serve with the sourdough.
+@asparagus-goat-frittata|Asparagus and goat cheese frittata|bl|30|4|omelet|
+8 egg; 1/2 lb asparagus; 1 leek; 3 T goat; 1/4 c milk; 1 T oliveoil; 1/4 t salt; 1/4 t pepper; 4 sourdough
+- Heat the oven to 375°F. Warm the oil in an ovenproof pan over medium heat. Cook the leek, washed and sliced, for 4 minutes and the asparagus, cut small, for 3 more.
+- Beat the eggs, milk, salt and pepper. Pour in and dot with the goat cheese.
+- Bake 14 to 16 minutes, until the center is set. Serve with the sourdough.
+@potato-pepper-frittata|Spanish style potato frittata|bl|40|4|omelet|
+8 egg; 1 lb potato; 1 onion; 1 redpepper; 2 T oliveoil; 1/2 t salt; 1/4 t pepper; 2 T parsley
+- Heat the oven to 375°F. Slice the potatoes and onion thin and the pepper into strips.
+- Warm the oil in an ovenproof pan over medium heat. Cook the vegetables with the salt for 15 minutes, turning often, until the potatoes are soft.
+- Beat the eggs with the black pepper, pour over, and bake 12 to 14 minutes, until set. Top with the parsley.
+@ham-cheese-egg-bake|Ham and cheese hash brown bake|b|60|8|bake:#FFC93B|
+20 oz hashbrown; 10 egg; 8 oz ham; 1 1/2 c cheddar; 1 1/4 c milk; 4 scallion; 1/2 t pepper; 1/2 t garlicpow
+- Heat the oven to 375°F and grease a 9 by 13 inch dish. Spread the hash browns in it, thawed.
+- Scatter over the ham, chopped, the cheese and the green onions, sliced.
+- Beat the eggs, milk, pepper and garlic powder and pour over. Bake 45 to 50 minutes, until the center reaches 160°F.
+@sausage-egg-casserole|Turkey sausage breakfast casserole|b|60|8|bake:#E9A24B|
+1 lb tsausage; 8 egg; 6 sourdough; 2 c milk; 1 redpepper; 2 c spinach; 1 c cheddar; 1/2 t pepper; 1 t dijon
+- Heat the oven to 350°F. Brown the sausage over medium heat for 8 minutes, breaking it up, until it reaches 165°F. Stir in the pepper, chopped, and spinach for 2 minutes.
+- Cube the sourdough into a greased 9 by 13 inch dish and scatter over the sausage and cheese.
+- Beat the eggs, milk, mustard and black pepper and pour over. Bake 40 to 45 minutes, until set.
+@southwest-egg-cups|Southwest egg muffins|bs|30|6|muffin:#F08A35|
+8 egg; 1/2 c blackbeans; 1/2 c corn; 1 can chiles; 1/2 c jack; 1/4 c milk; 1/2 t cumin; 1/4 t salt; 2 t canola
+- Heat the oven to 350°F. Brush a 12 cup muffin tin with the oil. Share the beans, corn, thawed, chiles and cheese between the cups.
+- Beat the eggs, milk, cumin and salt and pour over.
+- Bake 20 to 22 minutes, until set. One serving is two muffins.
+@ham-egg-cups|Ham and egg cups|bs|25|6|muffin:#F6A5A5|
+12 ham; 12 egg; 1/2 c swiss; 1 c mushroom; 1/4 t pepper; 1/2 t thyme
+- Heat the oven to 375°F. Press a slice of ham into each cup of a greased 12 cup muffin tin.
+- Beat the eggs with the thyme and pepper. Pour in and top with the mushrooms, sliced thin, and the Swiss cheese.
+- Bake 15 to 17 minutes, until set. One serving is two cups.
+@breakfast-tacos|Potato and egg breakfast tacos|b|25|3|taco|
+6 egg; 2 c potato; 6 corntort; 1/3 c cheddar; 1/3 c salsa; 1 T canola; 1/4 t salt; 1/4 t chilipow
+- Dice the potatoes small. Warm the oil in a nonstick pan over medium heat and cook the potatoes with the salt and chili powder for 14 minutes, turning, until tender.
+- Beat the eggs, pour in, and stir gently for 3 minutes, until set.
+- Fill the tortillas, warmed, with the eggs, cheese and salsa.
+@chorizo-tacos|Chorizo and egg tacos|b|20|4|taco|
+6 oz chorizo; 6 egg; 8 corntort; 1/2 c onion; 1/4 c cilantro; 1 avocado; 1 lime
+- Cook the chorizo and onion, chopped, over medium heat for 8 minutes, breaking it up, until it reaches 160°F. Drain off the fat.
+- Beat the eggs, pour in, and stir for 3 minutes, until set.
+- Fill the tortillas, warmed, and top with the avocado, sliced, cilantro and a squeeze of lime.
+@sweet-potato-burrito|Sweet potato breakfast burritos|b|35|4|wrap|
+2 sweetpot; 6 egg; 4 flourtort; 1 c blackbeans; 1/2 c jack; 1 T oliveoil; 1/2 t cumin; 1/2 t paprika; 1/4 t salt; 1/4 c salsaverde
+- Heat the oven to 425°F. Dice the sweet potatoes small, toss with the oil, cumin, paprika and salt, and roast 20 to 25 minutes.
+- Scramble the eggs in a nonstick pan over medium low heat for 3 to 4 minutes, until set. Warm the beans.
+- Fill the tortillas with the potatoes, eggs, beans, cheese and salsa verde, and roll up.
+@turkey-bacon-wrap|Turkey bacon and egg wrap|b|15|1|wrap|
+1 flourtort; 2 egg; 2 turkeybacon; 1 c spinach; 1/4 avocado; 1 t canola
+- Cook the turkey bacon in a nonstick pan over medium heat for 6 minutes, turning, until crisp. Set aside.
+- Add the oil and spinach and stir until it wilts. Beat the eggs, pour in, and stir for 2 minutes, until set.
+- Fill the tortilla with everything and the avocado, sliced, and roll up.
+@bacon-egg-cheese-bagel|Bacon, egg and cheese bagel|b|15|1|sandwich|
+1 bagel; 1 egg; 1 bacon; 1 cheddar; 1 tomato; 1/8 t pepper
+- Cook the bacon in a nonstick pan over medium heat for 6 to 8 minutes, until crisp. Pour off most of the fat.
+- Fry the egg in the pan for 3 to 4 minutes, until the white is set. Lay the cheese on top to melt.
+- Toast the bagel. Top with the tomato, sliced, the egg and bacon, and finish with the pepper.
+@canadian-bacon-muffin|Classic egg and Canadian bacon muffin|b|10|1|sandwich|
+1 muffin; 1 egg; 1 canbacon; 1 cheddar; 1 t butter
+- Toast the English muffin. Warm the Canadian bacon in a nonstick pan over medium heat for 2 minutes a side.
+- Melt the butter in the pan and fry the egg 2 minutes a side, until the yolk is firm.
+- Stack the bacon, egg and cheese in the muffin.
+@pesto-egg-muffin|Pesto egg English muffin|b|10|1|egg|
+1 muffin; 2 egg; 1 T pesto; 1/2 tomato; 1 t oliveoil; 1/8 t pepper
+- Toast the English muffin. Warm the oil in a nonstick pan over medium heat and fry the eggs 3 to 4 minutes, until the whites are set.
+- Spread the muffin with the pesto. Top with the tomato, sliced, the eggs and the pepper.
+@pb-banana-toast|Peanut butter banana toast|bs|5|1|toast:#E9C46A|
+2 wwbread; 2 T pb; 1 banana; 1 t honey; 1/8 t cinnamon
+- Toast the bread and spread with the peanut butter.
+- Top with the banana, sliced, the honey and cinnamon.
+@almond-pear-toast|Almond butter pear toast|bs|5|1|toast:#CFE08A|
+2 wwbread; 1 1/2 T almondbutter; 1/2 pear; 1 t honey; 1 t hemp
+- Toast the bread and spread with the almond butter.
+- Top with the pear, sliced thin, the honey and hemp hearts.
+@smashed-pea-toast|Smashed pea and feta toast|bl|10|2|toast:#7CC64B|
+1 c peas; 4 sourdough; 1/3 c feta; 1 T mint; 1 T lemon; 1 T oliveoil; 1/8 t pepper
+- Cook the peas in boiling water for 2 minutes and drain. Mash with the oil, lemon juice and mint, chopped.
+- Toast the sourdough. Top with the peas, feta and pepper.
+@white-bean-tomato-toast|Garlicky white bean toast|bl|15|2|toast:#EE4B32|
+1 can whitebeans; 1 c cherry; 4 wwbread; 1 T oliveoil; 2 garlic; 1/4 t rosemary; 1/8 t salt; 1/8 t pepper; 1 c arugula
+- Warm the oil over medium heat. Cook the garlic, sliced, and rosemary for 1 minute. Add the beans, tomatoes, salt and pepper for 5 minutes, mashing some of the beans.
+- Toast the bread. Pile on the arugula, then the beans.
+@mushroom-toast|Garlic mushroom toast with egg|b|20|2|egg|
+3 c mushroom; 2 egg; 2 sourdough; 1 T butter; 1 garlic; 1/2 t thyme; 2 T parm; 1/8 t salt; 1/8 t pepper
+- Melt the butter over medium high heat. Cook the mushrooms, sliced, with the thyme for 8 minutes, until browned. Stir in the garlic, chopped, for 1 minute.
+- Simmer the eggs in a pan of water for 7 minutes, cool under cold water, and peel.
+- Toast the sourdough. Top with the mushrooms, eggs, halved, Parmesan, salt and pepper.
+@salmon-cream-cheese-bagel|Salmon and cream cheese bagel|bl|10|2|sandwich:#FF9E7A|
+2 bagel; 1 can cansalmon; 1/4 c creamch; 1/2 cucumber; 2 T redonion; 1 T capers; 1 T dill; 1 T lemon
+- Mash the salmon with the cream cheese, lemon juice and dill, chopped.
+- Toast the bagels. Spread with the salmon and top with the cucumber and onion, sliced thin, and the capers.
+@whole-wheat-pancakes|Fluffy whole wheat pancakes|b|25|4|pancake|
+1 1/2 c wwflour; 1 1/2 c buttermilk; 2 egg; 2 T butter; 1 T sugar; 2 t bp; 1/2 t soda; 1/8 t salt; 1/4 c maple
+- Melt the butter. Whisk the flour, sugar, baking powder, baking soda and salt.
+- Whisk the buttermilk, eggs and butter, then stir into the dry mix until just combined. Rest 5 minutes.
+- Cook ¼ cup at a time in a nonstick pan over medium heat, 2 to 3 minutes a side, until bubbles form and the centers are set. Serve with the maple syrup.
+@blueberry-pancakes|Blueberry buttermilk pancakes|b|25|4|pancake|
+1 1/2 c flour; 1 1/2 c buttermilk; 1 egg; 1 c blueberries; 2 T canola; 2 T sugar; 1 1/2 t bp; 1/2 t soda; 1/4 c maple
+- Whisk the flour, sugar, baking powder and baking soda. Whisk the buttermilk, egg and oil, then stir in until just combined.
+- Pour ¼ cup at a time into a nonstick pan over medium heat and dot with the blueberries.
+- Cook 2 to 3 minutes a side, until the centers are set. Serve with the maple syrup.
+@cottage-pancakes|Cottage cheese protein pancakes|b|20|2|pancake|
+1 c cottage; 3 egg; 2/3 c oats; 1/2 t vanilla; 1 t bp; 2 t butter; 1 c strawberries; 1 T maple
+- Blend the cottage cheese, eggs, oats, vanilla and baking powder until smooth. Rest 5 minutes.
+- Melt a little of the butter in a nonstick pan over medium low heat. Cook small pancakes 3 minutes a side, until set.
+- Top with the strawberries, sliced, and maple syrup.
+@pumpkin-pancakes|Pumpkin spice pancakes|b|25|4|pancake|
+1 1/2 c wwflour; 1 c milk; 3/4 c pumpkin; 2 egg; 2 T brownsugar; 2 T canola; 2 t bp; 1 1/2 t cinnamon; 1/2 t groundginger; 1/4 t nutmeg; 1/4 c maple
+- Whisk the flour, sugar, baking powder, cinnamon, ginger and nutmeg.
+- Whisk the milk, pumpkin, eggs and oil, then stir in until just combined.
+- Cook ¼ cup at a time in a nonstick pan over medium heat, 3 minutes a side, until set in the middle. Serve with the maple syrup.
+@sheet-pan-pancake|Sheet pan strawberry pancake|b|30|6|pancake|
+2 c flour; 1 3/4 c milk; 2 egg; 3 T butter; 2 T sugar; 1 T bp; 1/4 t salt; 1 1/2 c strawberries; 1/4 c maple
+- Heat the oven to 425°F. Grease a rimmed 13 by 18 inch baking sheet. Melt the butter.
+- Whisk the flour, sugar, baking powder and salt. Whisk in the milk, eggs and butter until just combined.
+- Spread on the sheet, top with the strawberries, sliced, and bake 14 to 16 minutes, until golden. Cut into squares and serve with the maple syrup.
+@dutch-baby|Lemon Dutch baby|b|30|3|pancake|
+3 egg; 2/3 c flour; 2/3 c milk; 2 T butter; 1 T sugar; 1/2 t vanilla; 1/8 t salt; 1 lemon; 1 c raspberries; 1 T honey
+- Heat the oven to 425°F with a 10 inch ovenproof pan inside. Blend the eggs, flour, milk, sugar, vanilla and salt until smooth.
+- Melt the butter in the hot pan, pour in the batter, and bake 16 to 18 minutes, until puffed and golden. Don't open the door early.
+- Top with a squeeze of lemon, the raspberries and honey.
+@french-toast|Cinnamon French toast|b|20|2|pancake|
+4 wwbread; 2 egg; 1/2 c milk; 1/2 t cinnamon; 1/2 t vanilla; 2 t butter; 1 c blueberries; 1 T maple
+- Whisk the eggs, milk, cinnamon and vanilla in a shallow dish. Soak the bread 30 seconds a side.
+- Melt the butter in a nonstick pan over medium heat. Cook the bread 3 to 4 minutes a side, until golden and set.
+- Top with the blueberries and maple syrup.
+@french-toast-bake|Overnight French toast bake|b|55|8|bake:#C98A45|ahead
+12 whitebread; 6 egg; 2 1/2 c milk; 1/3 c brownsugar; 1 1/2 t cinnamon; 1 t vanilla; 2 T butter; 1/2 c pecans; 2 c raspberries
+- Cube the bread into a greased 9 by 13 inch dish. Whisk the eggs, milk, half the sugar, the cinnamon and vanilla and pour over. Cover and chill overnight.
+- Heat the oven to 350°F. Mix the rest of the sugar with the butter and pecans, chopped, and scatter over.
+- Bake 40 to 45 minutes, until the center is set. Serve with the raspberries.
+@oat-waffles|Crisp oat waffles|b|25|3|pancake|
+1 1/2 c oats; 1 c milk; 2 egg; 2 T canola; 1 T brownsugar; 2 t bp; 1/2 t cinnamon; 1 banana; 1 T maple
+- Blend the oats until fine. Add the milk, eggs, oil, sugar, baking powder and cinnamon and blend again. Rest 5 minutes.
+- Cook in a hot, greased waffle iron for 4 to 5 minutes each, until crisp.
+- Top with the banana, sliced, and maple syrup.
+@blueberry-muffins|Whole wheat blueberry muffins|bs|35|12|muffin:#5B6BE0|
+2 c wwflour; 1 c greek; 2 egg; 1/2 c milk; 1/2 c honey; 1/4 c canola; 1 1/2 c blueberries; 2 t bp; 1/2 t soda; 1/4 t salt; 1 t vanilla
+- Heat the oven to 375°F and line a 12 cup muffin tin.
+- Whisk the flour, baking powder, baking soda and salt. Whisk the yogurt, eggs, milk, honey, oil and vanilla, then fold in with the blueberries.
+- Bake 20 to 22 minutes, until a toothpick comes out clean.
+@banana-nut-muffins|Banana walnut muffins|bs|35|12|muffin:#C98A45|
+2 c wwflour; 4 banana; 2 egg; 1/3 c canola; 1/3 c maple; 1/4 c milk; 1/2 c walnuts; 1 t soda; 1 t cinnamon; 1/4 t salt
+- Heat the oven to 350°F and line a 12 cup muffin tin.
+- Mash the bananas. Whisk in the eggs, oil, maple syrup and milk. Fold in the flour, baking soda, cinnamon, salt and walnuts, chopped, until just combined.
+- Bake 20 to 22 minutes, until a toothpick comes out clean.
+@bran-muffins|Apple raisin bran muffins|bs|35|12|muffin:#8A5A33|
+1 1/2 c oatbran; 1 c wwflour; 1 c buttermilk; 1 egg; 2 apple; 1/3 c brownsugar; 1/4 c canola; 6 T raisins; 1 1/2 t bp; 1/2 t soda; 1 1/2 t cinnamon
+- Heat the oven to 375°F and line a 12 cup muffin tin. Grate the apples.
+- Stir the oat bran and buttermilk together and leave 5 minutes. Beat in the egg, oil, sugar and apples.
+- Fold in the flour, baking powder, baking soda, cinnamon and raisins. Bake 18 to 20 minutes, until a toothpick comes out clean.
+@zucchini-bread|Zucchini oat bread|bs|70|12|bake:#7CC64B|
+2 c wwflour; 1/2 c oats; 2 c zucchini; 2 egg; 1/2 c brownsugar; 1/2 c applesauce; 1/3 c canola; 1 t soda; 1 t bp; 2 t cinnamon; 1/2 t salt; 1/2 c walnuts
+- Heat the oven to 350°F and grease a 9 by 5 inch loaf tin. Grate the zucchini and squeeze it dry.
+- Whisk the eggs, sugar, applesauce and oil. Stir in the zucchini, then the flour, oats, baking soda, baking powder, cinnamon, salt and walnuts.
+- Bake 50 to 55 minutes, until a toothpick comes out clean. Cool before slicing.
+@red-flannel-hash|Corned style beet and potato hash|b|35|3|hash|
+1 lb potato; 1 c beets; 1/2 lb kielbasa; 1/2 onion; 3 egg; 1 T canola; 1/4 t pepper; 2 T parsley
+- Dice the potatoes small. Cook them in the oil in a big covered pan over medium heat for 12 minutes, stirring now and then.
+- Add the onion and sausage, chopped, and cook uncovered 8 minutes, until crisp. Stir in the beets, diced, and black pepper.
+- Make 3 wells, crack in the eggs, cover, and cook 5 minutes, until set. Top with the parsley.
+@turkey-apple-sausage|Turkey apple breakfast patties|b|25|4|hash|
+1 lb gturkey; 1 apple; 1 t sage; 1/2 t fennelseed; 1/2 t salt; 1/4 t pepper; 1 T canola; 4 egg; 4 wwbread
+- Grate the apple and squeeze it dry. Mix with the turkey, sage, fennel seeds, salt and pepper. Shape into 8 small patties.
+- Warm the oil over medium heat. Cook the patties 4 to 5 minutes a side, until they reach 165°F.
+- Fry the eggs in the same pan for 3 minutes, until the whites are set. Serve with the bread, toasted.
+@veggie-hash-eggs|Brussels sprout and potato hash with eggs|b|35|3|hash|
+1 lb potato; 3 c sprouts; 1/2 onion; 3 egg; 2 T oliveoil; 1/2 t paprika; 1/4 t salt; 1/4 t pepper
+- Dice the potatoes and shred the Brussels sprouts. Cook the potatoes in the oil in a big covered pan over medium heat for 12 minutes, stirring.
+- Add the sprouts, onion, chopped, paprika, salt and pepper and cook uncovered 8 minutes, until crisp.
+- Make 3 wells, crack in the eggs, cover, and cook 5 minutes, until set.
+@green-shakshuka|Green shakshuka|bd|30|3|soup:#7CC64B|
+1 leek; 6 c spinach; 3 c kale; 2 garlic; 6 egg; 1/3 c feta; 2 T oliveoil; 1/2 t cumin; 1/2 t corianderseed; 1/4 t salt; 2 T dill; 1 T lemon; 3 sourdough
+- Warm the oil in a wide pan over medium heat. Cook the leek, washed and sliced, for 6 minutes. Add the garlic, chopped, cumin, coriander and salt for 1 minute.
+- Stir in the kale, chopped, and spinach with ¼ cup water and cook 5 minutes. Stir in the lemon juice.
+- Make 6 wells, crack in the eggs, cover, and cook 6 to 8 minutes, until set. Top with the feta and dill. Serve with the sourdough.
+@chilaquiles|Chilaquiles verdes|b|20|3|taco|
+4 oz chips; 1/2 c salsaverde; 6 tomatillo; 4 egg; 1/4 c feta; 1/4 c redonion; 1/2 avocado; 1/4 c cilantro; 2 t canola
+- Warm the oil in a nonstick pan and fry the eggs 3 to 4 minutes, until the whites are set. Set aside.
+- Chop the tomatillos and simmer with the salsa verde for 6 minutes, until soft. Fold in the tortilla chips for 1 minute.
+- Top with the eggs, feta, onion and avocado, sliced, and cilantro.
+@tofu-breakfast-tacos|Tofu and pepper breakfast tacos|b|20|3|taco|
+14 oz tofu; 6 corntort; 1 redpepper; 1/2 onion; 1 T canola; 1 t chilipow; 1/2 t cumin; 1/4 t turmeric; 1/2 t salt; 1/2 c salsa; 1 avocado
+- Crumble the tofu and pat dry. Warm the oil over medium heat and cook the pepper and onion, chopped, for 5 minutes.
+- Add the tofu, chili powder, cumin, turmeric and salt and cook 6 minutes, until golden.
+- Fill the tortillas, warmed, and top with the salsa and avocado, sliced.
+@shredded-wheat-bowl|Shredded wheat with banana and almonds|b|5|1|oats:#FFE27A|
+1 c shredwheat; 1 c milk; 1 banana; 1 T almonds; 1 t honey
+- Pour the milk over the shredded wheat.
+- Top with the banana, sliced, the almonds and honey.
+@citrus-breakfast-salad|Citrus and pistachio yogurt plate|b|10|1|yog|
+1 c greek; 1/2 grapefruit; 1 orange; 2 T pistachios; 2 t honey; 1 T mint
+- Peel and slice the grapefruit and orange.
+- Spread the yogurt on a plate, lay the fruit on top, and finish with the pistachios, honey and mint.

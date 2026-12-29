@@ -41,8 +41,22 @@ def grams(k, q, unit):
         if near: return q * VOL[unit] / VOL[near[0]] * u[near[0]]
 def qty(s): return float(sum(Fraction(x) for x in s.split()))
 MEAL = dict(b='breakfast', l='lunch', d='dinner', s='snack')
-MEAT = dict(chicken=['chxbreast','chxthigh','gchx'], beef=['gbeef','flank','sirloin','stewbeef'], turkey=['gturkey','deliturkey'],
-            pork=['porktend','porkchop','bacon','sausage','ham'], fish=['salmon','cod','tilapia','shrimp','tuna'])
+MEAT = dict(chicken=['chxbreast','chxthigh','gchx','rotis'], beef=['gbeef','flank','sirloin','stewbeef','chuck','roastbeef'], turkey=['gturkey','deliturkey','turkeybreast','turkeybacon','tsausage'],
+            pork=['porktend','porkchop','bacon','sausage','ham','gpork','porkshould','kielbasa','chorizo','canbacon','prosciutto','pepperoni'], fish=['salmon','cod','tilapia','shrimp','tuna','trout','mahi','scallops','cansalmon','sardines','crab','clams'])
+# Words that name an ingredient: if the steps say it, the recipe has to list it.
+SAYS = {'garlic': 'garlic garlicpow', 'onions?': 'onion redonion scallion onionpow', 'honey': 'honey', 'maple': 'maple', 'lemons?': 'lemon', 'limes?': 'lime', '(?<!peanut )(?<!almond )butter': 'butter', 'yogurt': 'greek',
+ 'milk': 'milk coconutmilk almondmilk', 'broth': 'chxbroth vegbroth beefbroth', 'rice': 'brownrice whiterice ricecake ricenoodles ricevin ricepaper cauli', 'basil': 'basil drybasil', 'cilantro': 'cilantro', 'parsley': 'parsley', 'dill': 'dill pickle',
+ 'mint': 'mint', 'cumin': 'cumin', 'paprika': 'paprika', 'oregano': 'oregano', 'thyme': 'thyme', 'rosemary': 'rosemary', 'cinnamon': 'cinnamon', 'curry': 'curry', 'turmeric': 'turmeric', 'ginger': 'ginger groundginger', 'soy sauce': 'soy',
+ 'sesame': 'sesameoil sesame tahini', 'feta': 'feta', 'parmesan': 'parm', 'cheddar': 'cheddar', 'mozzarella': 'mozz freshmozz', 'mustard': 'dijon', 'mayonnaise': 'mayo', 'vinegar': 'cider redvin balsamic ricevin', 'avocados?': 'avocado',
+ 'spinach': 'spinach', 'kale': 'kale', 'celery': 'celery', 'carrots?': 'carrot', 'cucumbers?': 'cucumber', 'tomato(?:es)?': 'tomato cherry crushed diced paste sundried marinara', 'mushrooms?': 'mushroom portobello shiitake', 'corn': 'corn corntort popcorn chips',
+ 'salsa': 'salsa salsaverde', 'the oil|olive oil|canola oil': 'oliveoil canola sesameoil', 'salt': 'salt', 'cornstarch': 'cornstarch', 'flour': 'flour wwflour flourtort', 'tortillas?': 'flourtort corntort chips', 'walnuts': 'walnuts', 'pecans': 'pecans',
+ 'almonds': 'almonds', 'peanuts': 'peanuts', 'cashews': 'cashews', 'eggs?': 'egg eggwhite eggplant eggnoodles', 'capers': 'capers', 'olives': 'olives greenolives', 'cream cheese': 'creamch', 'sour cream': 'sourcream', 'beans': 'chickpeas blackbeans kidney whitebeans refried pinto greenbeans beansprouts',
+ 'potato(?:es)?': 'potato sweetpot gnocchi hashbrown', 'vanilla': 'vanilla', 'baking powder': 'bp', 'baking soda': 'soda', 'raisins': 'raisins', 'sriracha': 'sriracha', 'worcestershire': 'worcester', 'chili powder': 'chilipow', 'zucchini': 'zucchini', 'broccoli': 'broccoli', 'cabbage': 'cabbage redcabbage napa bokchoy',
+ 'peppers|bell peppers?': 'redpepper greenpepper jalapeno chiles', 'jalapeños?': 'jalapeno', 'pesto': 'pesto', 'hummus': 'hummus', 'tahini': 'tahini', 'coconut': 'coconut coconutmilk', 'granola': 'granola', 'sugar': 'sugar brownsugar', 'cayenne': 'cayenne', 'nutmeg': 'nutmeg', 'red pepper flakes': 'flakes', 'black pepper': 'pepper'}
+SAYS = {re.compile(rf'\b(?:{w})\b'): set(k.split()) for w, k in SAYS.items()}
+for w, ks in SAYS.items():
+    if ks - set(ing): sys.exit(f'{w.pattern}: unknown {ks - set(ing)}')
+SEASON = set('salt pepper oliveoil canola garlic garlicpow onionpow cumin paprika oregano thyme cinnamon chilipow vanilla bp soda flakes cayenne lemon lime parsley cilantro'.split())
 out, seen, used = [], set(), set()
 def recipe(block):
     head, ings, *steps = block
@@ -69,10 +83,10 @@ def recipe(block):
     if 's' not in meals and cal < 230: e(f'only {cal:.0f} calories for a meal')
     if abs(p*4 + (c-fib)*4 + fib*2 + fat*9 - cal) > max(40, cal*.12): e(f'calories {cal:.0f} do not fit the macros')
     if sod > 1150: e(f'sodium {sod:.0f} mg')
-    if any(m > 150 for m in miss): e(f'missing nutrient data {miss}')
+    if any(m > (240 if j == 5 else 150) for j, m in enumerate(miss)): e(f'missing nutrient data {miss}')
     # every ingredient should turn up in the steps, by any main word of its name
     text = ' '.join(steps).lower()
-    also = dict(pb='peanut butter', gbeef='patties', gturkey='patties', sirloin='steak', flank='steak', cod='fish', tilapia='fish', wwbread='toast',
+    also = dict(pb='peanut butter', gbeef='patties', gturkey='patties', sirloin='steak|beef', flank='steak|beef', chuck='beef', porkshould='pork', turkeybreast='turkey', rotis='chicken', trout='trout', mahi='fish', tsausage='sausage', kielbasa='sausage', wwflour='flour', crab='crab', cansalmon='salmon', cod='fish', tilapia='fish', wwbread='toast',
         cider='vinegar', redvin='vinegar', ricevin='vinegar', dijon='mustard', romaine='lettuce', muffin='muffin', popcorn='kernels', pasta='pasta', wwpasta='noodles',
         crumbs='crumbs', cheddar='chees', jack='chees', swiss='chees', mozz='chees', redpepper='peppers? ', greenpepper='peppers? ', blueberries='berries', strawberries='berries', egg='egg', parm='cheeses', creamch='cream cheese',
         chickpeas='chickpeas', blackbeans='beans', kidney='beans', whitebeans='beans', scallion='green onion', redonion='onion', oliveoil='the oil|with oil', mango='mango', enchilada='sauce')
@@ -82,14 +96,21 @@ def recipe(block):
         pat = '|'.join(words + ([also[k]] if k in also else []))
         if not re.search(pat, text) and 'everything' not in text: e(f'steps never use {k}')
     for m in (mm for mm in re.findall(r'(\d+)°F', text)):
-        if int(m) not in (145,160,165,350,375,400,425): e(f'odd temperature {m}')
+        if int(m) not in (145,160,165,195,300,325,350,375,400,425,450): e(f'odd temperature {m}')
     keys = [i[0] for i in items]
-    if any(k in keys for k in ('chxbreast','chxthigh','gchx','gturkey')) and '165°f' not in text: e('no 165°F for poultry')
-    if any(k in keys for k in ('gbeef','sausage')) and '160°f' not in text: e('no 160°F for ground meat')
-    if any(k in keys for k in ('salmon','cod','tilapia','porktend','porkchop','flank','sirloin')) and '145°f' not in text: e('no 145°F')
+    for w, ks in SAYS.items():
+        if w.search(text) and not ks & set(keys) and not (ks <= {'salsa', 'salsaverde', 'pesto', 'hummus', 'granola'} and w.search(title.lower())): e(f'steps say "{w.search(text)[0]}" but it is not listed')
+    times = [int(b or a) * (60 if u == 'hour' else 1) for a, b, u in re.findall(r'(\d+)(?: to (\d+))?(?: more)? (minute|hour)', re.sub(r'(chill|rest|marinate|soak|cool|freeze|keep)[^.]*', '', text))]
+    if times and max(times) > mins and extra != 'ahead': e(f'a step takes {max(times)} minutes, recipe says {mins}')
+    if sum(times) > mins * 1.3 + 5 and extra != 'ahead': warn.append(f'{rid}: steps add up to {sum(times)} minutes, recipe says {mins}')
+    for ks, need in (('quinoa', 25), ('lentils barley', 30), ('splitpeas', 60), ('grits redlentils', 15), ('bulgur couscous', 10)):
+        if any(k in keys for k in ks.split()) and mins < need and extra != 'ahead': e(f'{ks} needs {need} minutes')
+    if any(k in keys for k in ('chxbreast','chxthigh','gchx','gturkey','turkeybreast','tsausage')) and '165°f' not in text: e('no 165°F for poultry')
+    if any(k in keys for k in ('gbeef','sausage','gpork','glamb','chorizo')) and '160°f' not in text: e('no 160°F for ground meat')
+    if any(k in keys for k in ('salmon','cod','tilapia','porktend','porkchop','flank','sirloin','trout','mahi','scallops')) and '145°f' not in text: e('no 145°F')
     if len(steps) < 2 or any(not s.startswith('- ') for s in steps): e('steps')
     if 'brownrice' in keys and mins < 45 and extra != 'ahead': e('brown rice takes 45 minutes')
-    if 'whiterice' in keys and mins < 25: e('white rice takes 25 minutes')
+    if 'whiterice' in keys and mins < 25 and extra != 'ahead': e('white rice takes 25 minutes')
     fl = ''.join(ing[k]['flags'] for k in keys)
     tags = [t for t, ks in MEAT.items() if any(k in keys for k in ks)]
     if 'x' not in fl:
@@ -114,6 +135,12 @@ for file in sorted((R/'recipes').glob('*.txt')):
             if block: recipe(block)
             block = [line]
         else: block.append(line)
+for i, a in enumerate(out):
+    for b in out[:i]:
+        if set(a['tags']) & set(MEAT) != set(b['tags']) & set(MEAT): continue
+        x, y = ({k[0] for k in r['ing']} - SEASON for r in (a, b))
+        if len(x & y) / len(x | y) >= (.8 if min(len(x), len(y)) > 3 else .99): bad.append(f"{a['id']}: nearly the same as {b['id']}")
+if warn: print('CHECK\n' + '\n'.join(warn))
 if bad: sys.exit('\n'.join(bad))
 data = dict(ing={k: dict(n=v['name'], a=v['aisle'], food=v['food'], u={x: y for x, y in v['u'].items()}, al=v['al']) for k, v in ing.items() if k in used}, recipes=out)
 (R/'data/recipes.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))

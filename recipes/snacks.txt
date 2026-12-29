@@ -1,0 +1,291 @@
+@cucumber-hummus-bites|Cucumber hummus bites|s|10|2|bites:#8FD16A|
+1 cucumber; 6 T hummus; 1/4 c cherry; 1/8 t paprika
+- Slice the cucumber into thick rounds.
+- Top each with hummus, a quarter of a cherry tomato and a pinch of paprika.
+@classic-hummus|Homemade hummus with carrots|s|10|6|soup:#E9C98F|
+1 can chickpeas; 1/4 c tahini; 1 lemon; 1 garlic; 1 T oliveoil; 1/2 t cumin; 1/4 t salt; 6 carrot
+- Blend the tahini and lemon juice for 1 minute. Add the garlic, oil, cumin and salt and blend again.
+- Add the chickpeas and 3 tablespoons cold water and blend until smooth.
+- Serve with the carrots, cut into sticks.
+@beet-hummus|Pink beet hummus|s|10|6|soup:#D1307A|
+1 can chickpeas; 3/4 c beets; 2 T tahini; 1 T oliveoil; 1 garlic; 2 T lemon; 1/4 t salt; 2 cucumber
+- Blend the chickpeas, beets, tahini, oil, garlic, lemon juice and salt until smooth.
+- Serve with the cucumbers, sliced.
+@tzatziki-pita|Tzatziki with pita wedges|s|15|4|soup:#DDEFD8|
+1 c greek; 1 cucumber; 1 garlic; 1 T dill; 1 T lemon; 1 t oliveoil; 1/4 t salt; 2 pita
+- Grate the cucumber and squeeze it dry. Mix with the yogurt, garlic, crushed, dill, lemon juice, oil and salt.
+- Toast the pitas and cut into wedges for dipping.
+@white-bean-dip|Rosemary white bean dip|s|10|5|soup:#F0E3C0|
+1 can whitebeans; 1 T oliveoil; 1 T lemon; 1 garlic; 1/2 t rosemary; 1/8 t salt; 4 celery; 2 redpepper
+- Blend the beans, oil, lemon juice, garlic, rosemary and salt until smooth.
+- Serve with the celery and peppers, cut into sticks.
+@pico-chips|Pico de gallo and chips|s|10|4|snack|
+4 tomato; 1/2 c onion; 1 jalapeno; 1/3 c cilantro; 1 lime; 1/4 t salt; 4 oz chips
+- Dice the tomatoes, onion and jalapeño and chop the cilantro.
+- Stir with the lime juice and salt. Serve with the tortilla chips.
+@mango-salsa-chips|Mango avocado salsa and chips|s|10|4|snack|
+1 1/2 c mango; 1 avocado; 1/4 c redonion; 1/4 c cilantro; 1 lime; 1/8 t salt; 4 oz chips
+- Thaw and dice the mango. Dice the avocado and onion and chop the cilantro.
+- Stir with the lime juice and salt. Serve with the tortilla chips.
+@seven-layer-cups|Layered bean dip cups|s|15|6|soup:#7CC64B|
+1 1/2 c refried; 1 avocado; 3/4 c greek; 3/4 c salsa; 1/3 c cheddar; 1/2 t chilipow; 3 romaine; 1 T lime
+- Stir the chili powder into the refried beans. Mash the avocado with the lime juice.
+- Layer the beans, avocado, yogurt, salsa and cheese in 6 small cups.
+- Scoop up with the crisp inner leaves of the lettuce.
+@spinach-artichoke-dip|Lighter spinach artichoke dip|s|30|8|bake:#A9D18E|
+4 c spinach; 9 oz artichoke; 1 c greek; 1/2 c creamch; 1/2 c mozz; 1/4 c parm; 2 garlic; 1/4 t pepper; 4 pita
+- Heat the oven to 375°F. Wilt the spinach in a dry pan for 2 minutes, squeeze dry and chop. Thaw and chop the artichokes.
+- Mix both with the yogurt, cream cheese, Parmesan, garlic, chopped, pepper and half the mozzarella.
+- Spread in a small baking dish, top with the rest, and bake 18 to 20 minutes. Serve with the pitas, toasted and cut into wedges.
+@buffalo-chicken-dip|Skinny buffalo chicken dip|s|30|8|bake:#F08A35|
+2 c rotis; 1/2 c creamch; 3/4 c greek; 3 T hotsauce; 1/2 c mozz; 1/4 t garlicpow; 2 scallion; 8 celery
+- Heat the oven to 375°F. Stir the cream cheese, yogurt, hot sauce and garlic powder until smooth. Fold in the chicken, shredded, and half the mozzarella.
+- Spread in a small baking dish, top with the rest, and bake 18 to 20 minutes, until bubbling.
+- Top with the green onions, sliced. Serve with the celery sticks.
+@crab-cucumber-bites|Crab salad cucumber bites|s|15|2|bites:#FF9E7A|
+1 can crab; 2 T greek; 1 T mayo; 1 T lemon; 1 T dill; 1/8 t pepper; 1 cucumber
+- Drain the crab. Mix with the yogurt, mayonnaise, lemon juice, dill and pepper.
+- Slice the cucumber into thick rounds and top with the crab.
+@shrimp-cocktail|Shrimp cocktail|s|15|4|bites:#FF9E7A|
+1 lb shrimp; 1/3 c ketchup; 1 T horseradish; 1 T lemon; 1 t worcester
+- Simmer the shrimp in water for 2 to 3 minutes, until pink and opaque. Cool in ice water and drain.
+- Mix the ketchup, horseradish, lemon juice and Worcestershire for dipping.
+@salmon-crackers|Salmon and cream cheese crackers|s|10|3|toast:#FF9E7A|
+1 can cansalmon; 2 T creamch; 1 T lemon; 1 T dill; 1/8 t pepper; 18 crackers
+- Mash the salmon with the cream cheese, lemon juice, dill and pepper.
+- Spoon onto the crackers.
+@sardine-toasts|Lemon sardine toasts|s|10|2|toast:#8FB8D9|
+1 can sardines; 2 wwbread; 1 T lemon; 1 t dijon; 1 T parsley; 1/2 c arugula
+- Drain the sardines and mash with the lemon juice, mustard and parsley, chopped.
+- Toast the bread, top with the arugula and sardines, and cut into fingers.
+@prosciutto-melon|Prosciutto and melon|s|10|4|fruit|
+3 c cantaloupe; 6 prosciutto; 1 T mint; 1/8 t pepper
+- Tear the prosciutto into strips and wrap around the cantaloupe.
+- Top with the mint and pepper.
+@apple-cheddar|Apple, cheddar and pecan plate|s|5|2|fruit|
+1 apple; 2 cheddar; 2 T pecans
+- Slice the apple and the cheddar.
+- Serve with the pecans.
+@pear-blue-cheese|Pear and blue cheese bites|s|10|3|fruit|
+2 pear; 3 T blue; 2 T walnuts; 2 t honey
+- Slice the pears into thick rounds and take out the cores.
+- Top with the blue cheese and walnuts, then drizzle with the honey.
+@cottage-cheese-peppers|Cottage cheese stuffed mini peppers|s|10|2|bites:#FF5A5F|
+2 redpepper; 1 c cottage; 1 scallion; 1/4 t pepper; 1/4 t garlicpow
+- Cut the peppers into wide wedges and take out the seeds.
+- Mix the cottage cheese with the green onion, chopped, garlic powder and black pepper, and spoon into the wedges.
+@ants-on-log|Ants on a log|s|5|2|bites:#7CC64B|
+4 celery; 3 T pb; 2 T raisins
+- Cut the celery into sticks and fill with the peanut butter.
+- Press the raisins on top.
+@pb-crackers|Peanut butter banana crackers|s|5|2|bites:#D9A25A|
+12 crackers; 2 T pb; 1/2 banana; 1/8 t cinnamon
+- Spread the crackers with the peanut butter.
+- Top each with a slice of banana and a pinch of cinnamon.
+@choc-banana-bites|Frozen chocolate banana bites|s|15|4|bites:#7A3B1E|ahead
+2 banana; 2 oz darkchoc; 2 T peanuts
+- Slice the bananas and lay them on a lined tray. Melt the chocolate in short bursts in the microwave, stirring.
+- Dip each slice halfway into the chocolate and scatter with the peanuts, chopped.
+- Freeze 2 hours, until firm.
+@choc-strawberries|Dark chocolate strawberries|s|15|4|fruit|
+3 c strawberries; 2 oz darkchoc; 1 T pistachios
+- Melt the chocolate in short bursts in the microwave, stirring.
+- Dip the strawberries, scatter with the pistachios, chopped, and chill 15 minutes, until set.
+@frozen-yogurt-berries|Frozen yogurt blueberries|s|10|4|fruit|ahead
+2 c blueberries; 1 c greek; 1 T honey; 1/2 t vanilla
+- Mix the yogurt, honey and vanilla.
+- Stir in the blueberries to coat, then spoon in single berries onto a lined tray.
+- Freeze 2 hours.
+@mango-lassi|Mango lassi|s|5|2|smoothie:#FFB62E|
+1 1/2 c mango; 1 c greek; 1/2 c milk; 1 T honey; 1/8 t cinnamon
+- Add everything to a blender, milk first.
+- Blend until smooth.
+@berry-sorbet|Three ingredient berry sorbet|s|5|3|fruit|
+3 c frozenberries; 1/2 c greek; 1 T honey
+- Blend everything in a food processor, stopping to scrape down, until thick and smooth.
+- Serve right away, or freeze 1 hour for a firmer scoop.
+@banana-ice-cream|Chocolate banana soft serve|s|5|2|yog|ahead
+3 banana; 1 1/2 T cocoa; 1 T pb; 2 T milk
+- Slice the bananas and freeze for at least 3 hours.
+- Blend with the cocoa, peanut butter and milk until thick and creamy, scraping down as you go.
+@fruit-salad-mint|Lime and mint fruit salad|s|15|6|fruit|
+2 c watermelon; 2 c cantaloupe; 1 1/2 c grapes; 2 kiwi; 1 lime; 1 T honey; 2 T mint
+- Cut the fruit into bite sized pieces: watermelon, cantaloupe, grapes and kiwis.
+- Whisk the lime juice and honey, pour over, and toss with the mint, chopped.
+@watermelon-feta|Watermelon and feta bites|s|10|4|fruit|
+4 c watermelon; 1/2 c feta; 2 T mint; 1 T lime; 1/8 t pepper
+- Toss the watermelon with the lime juice.
+- Top with the feta, mint and pepper.
+@cherry-pistachio-yogurt|Cherry pistachio yogurt cup|s|5|1|yog|
+3/4 c greek; 1/2 c cherries; 1 T pistachios; 1 t honey
+- Spoon the yogurt into a cup.
+- Top with the cherries, halved, the pistachios and honey.
+@pomegranate-ricotta|Whipped ricotta with pomegranate|s|10|4|yog|
+1 c ricotta; 1/2 c pomegranate; 1 T honey; 2 T walnuts; 1/2 t vanilla; 2 clementine
+- Beat the ricotta with the vanilla and half the honey until fluffy.
+- Top with the pomegranate, clementines, peeled and split, walnuts and the rest of the honey.
+@plum-ricotta-toast|Roasted plums with ricotta|s|25|4|fruit|
+6 plum; 1 T brownsugar; 1/4 t cinnamon; 3/4 c ricotta; 2 T almonds
+- Heat the oven to 400°F. Halve and pit the plums and toss with the sugar and cinnamon.
+- Roast 15 to 18 minutes, until soft.
+- Serve with the ricotta and the almonds, chopped.
+@baked-apples|Oat stuffed baked apples|s|50|4|fruit|
+4 apple; 1/3 c oats; 2 T brownsugar; 2 T pecans; 1 T butter; 1 t cinnamon; 2 T raisins
+- Heat the oven to 375°F. Core the apples, leaving the bases whole, and stand them in a baking dish with ½ cup water.
+- Mix the oats, sugar, pecans, chopped, butter, cinnamon and raisins and pack into the apples.
+- Bake 35 to 40 minutes, until tender.
+@grilled-peaches|Honey roasted peaches with yogurt|s|25|4|fruit|
+4 peach; 1 T honey; 1/2 t cinnamon; 1 c greek; 1/4 c granola
+- Heat the oven to 400°F. Halve and pit the peaches, brush with the honey, and add the cinnamon.
+- Roast 15 to 18 minutes, until soft.
+- Serve with the yogurt and granola.
+@pineapple-coconut-skewers|Coconut lime pineapple skewers|s|15|4|skewer:#FFD93B|
+3 c pineapple; 1 lime; 1 T honey; 2 T coconut
+- Thread the pineapple onto skewers. Brush with the lime juice and honey.
+- Cook in a hot pan over medium high heat, 3 minutes a side, until browned. Scatter with the coconut.
+@rainbow-fruit-skewers|Rainbow fruit skewers with honey yogurt|s|15|6|skewer|
+1 1/2 c strawberries; 1 1/2 c cantaloupe; 1 1/2 c pineapple; 2 kiwi; 1 c blueberries; 1 c greek; 1 T honey
+- Cut the strawberries, cantaloupe, pineapple and kiwis into chunks. Thread onto skewers with the blueberries.
+- Mix the yogurt and honey for dipping.
+@oat-energy-bars|Chewy date and almond bars|s|20|10|bites:#8A5A33|ahead
+12 dates; 1 1/2 c oats; 1/2 c almonds; 1/4 c almondbutter; 2 T honey; 1/4 t salt
+- Chop the dates in a food processor until they form a paste. Chop the almonds.
+- Warm the almond butter and honey until runny. Mix with everything else.
+- Press into a lined 8 inch dish and chill 1 hour. Cut into 10 bars.
+@choc-chip-bites|Chocolate chip oat bites|s|15|12|bites:#7A3B1E|ahead
+1 1/2 c oats; 1/2 c almondbutter; 1/3 c honey; 1/4 c chocchips; 2 T flax; 1 t vanilla; 1/8 t salt
+- Stir the almond butter, honey and vanilla until smooth. Mix in the oats, chocolate chips, flaxseed and salt.
+- Chill 20 minutes, then roll into 12 balls.
+@apricot-coconut-bites|Apricot coconut bites|s|15|10|bites:#F08A35|ahead
+1 c apricots; 3/4 c cashews; 6 T coconut; 1/2 c oats; 1 T lemon; 1 T honey
+- Blend the cashews and oats in a food processor until crumbly.
+- Add the apricots, lemon juice, honey and half the coconut and blend until it sticks together.
+- Roll into 10 balls and then in the rest of the coconut. Chill 30 minutes.
+@carrot-cake-bites|Carrot cake bites|s|15|10|bites:#F08A35|ahead
+1 carrot; 8 dates; 3/4 c pecans; 3/4 c oats; 1 t cinnamon; 1/8 t nutmeg; 2 T coconut
+- Grate the carrot. Blend the pecans and oats in a food processor until crumbly.
+- Add the dates, carrot, cinnamon and nutmeg and blend until it sticks together.
+- Roll into 10 balls and then in the coconut. Chill 30 minutes.
+@oatmeal-cookies|Banana oat cookies|s|25|12|bites:#C98A45|
+2 banana; 1 1/2 c oats; 1/4 c pb; 1/4 c raisins; 1/2 t cinnamon; 2 T honey
+- Heat the oven to 350°F and line a baking sheet.
+- Mash the bananas with the peanut butter and honey. Stir in the oats, raisins and cinnamon.
+- Shape into 12 cookies and bake 12 to 14 minutes, until golden.
+@pb-cookies|Flourless peanut butter cookies|s|25|14|bites:#D9A25A|
+1 c pb; 1/2 c brownsugar; 1 egg; 1/2 t soda; 1 t vanilla; 1/4 t salt; 2 T peanuts
+- Heat the oven to 350°F and line a baking sheet.
+- Mix the peanut butter, sugar, egg, baking soda, vanilla and salt. Roll into 14 balls, flatten with a fork, and press on the peanuts, chopped.
+- Bake 9 to 11 minutes. Cool on the sheet to firm up.
+@black-bean-brownies|Fudgy black bean brownies|s|40|12|bake:#5A2E1A|
+1 can blackbeans; 3 egg; 3 T canola; 6 T cocoa; 1/2 c brownsugar; 1 t vanilla; 1 t bp; 1/4 t salt; 6 T chocchips
+- Heat the oven to 350°F and grease an 8 inch baking dish.
+- Blend the beans, eggs, oil, cocoa, sugar, vanilla, baking powder and salt until very smooth.
+- Stir in half the chocolate chips, pour into the dish, and top with the rest. Bake 22 to 25 minutes. Cool before cutting into 12.
+@pumpkin-muffins|Mini pumpkin muffins|s|30|12|muffin:#F08A35|
+1 1/2 c wwflour; 1 c pumpkin; 2 egg; 1/3 c maple; 3 T canola; 1/4 c milk; 1 t bp; 1/2 t soda; 1 1/2 t cinnamon; 1/2 t groundginger; 1/4 t salt; 2 T pepitas
+- Heat the oven to 350°F and grease a 24 cup mini muffin tin.
+- Whisk the pumpkin, eggs, maple syrup, oil and milk. Fold in the flour, baking powder, baking soda, cinnamon, ginger and salt.
+- Fill the cups, top with the pumpkin seeds, and bake 12 to 14 minutes. One serving is two mini muffins.
+@cornbread-muffins|Honey cornbread muffins|s|30|12|muffin:#FFC93B|
+1 c cornmeal; 1 c wwflour; 1 1/4 c buttermilk; 2 egg; 1/4 c honey; 1/4 c canola; 1 1/2 t bp; 1/2 t soda; 1/2 t salt; 1/2 c corn
+- Heat the oven to 400°F and line a 12 cup muffin tin.
+- Whisk the cornmeal, flour, baking powder, baking soda and salt. Whisk the buttermilk, eggs, honey and oil, then stir in with the corn, thawed.
+- Bake 15 to 17 minutes, until a toothpick comes out clean.
+@cheddar-zucchini-muffins|Cheddar zucchini muffins|s|35|12|muffin:#7CC64B|
+2 c wwflour; 1 1/2 c zucchini; 1 c cheddar; 1 c buttermilk; 2 egg; 1/4 c oliveoil; 2 t bp; 1/2 t soda; 1/4 t salt; 1/2 t garlicpow; 2 scallion
+- Heat the oven to 375°F and line a 12 cup muffin tin. Grate the zucchini and squeeze it dry.
+- Whisk the buttermilk, eggs and oil. Stir in the zucchini, cheese and green onions, sliced.
+- Fold in the flour, baking powder, baking soda, salt and garlic powder. Bake 20 to 22 minutes, until a toothpick comes out clean.
+@kale-chips|Crispy sesame kale chips|s|25|3|snack|
+6 c kale; 1 1/2 T oliveoil; 1 T sesame; 1/4 t salt; 1/4 t garlicpow
+- Heat the oven to 300°F. Strip the kale from its stems, tear it, and dry it well.
+- Rub with the oil, then toss with the sesame seeds, salt and garlic powder.
+- Bake 18 to 20 minutes on two sheets, until crisp.
+@sweet-potato-fries|Baked sweet potato fries with chipotle style dip|s|40|4|snack|
+3 sweetpot; 1 1/2 T oliveoil; 1 T cornstarch; 1/2 t paprika; 1/4 t salt; 1/3 c greek; 1 t hotsauce; 1 t lime
+- Heat the oven to 425°F. Cut the sweet potatoes into thin sticks. Toss with the cornstarch, then the oil and paprika.
+- Spread on two sheets and roast 25 to 30 minutes, turning once, until crisp. Add the salt.
+- Mix the yogurt, hot sauce and lime juice for dipping.
+@zucchini-fries|Baked Parmesan zucchini fries|s|30|4|snack|
+3 zucchini; 1 egg; 1/2 c crumbs; 1/3 c parm; 1/2 t oregano; 1/4 t garlicpow; 1/2 c marinara
+- Heat the oven to 425°F. Cut the zucchini into sticks. Mix the breadcrumbs, Parmesan, oregano and garlic powder.
+- Dip the zucchini in the beaten egg, then the crumbs. Bake 18 to 20 minutes on a lined sheet, turning once.
+- Serve with the marinara, warmed.
+@buffalo-cauliflower|Buffalo cauliflower bites|s|40|4|snack|
+6 c cauliflower; 1/2 c flour; 1/2 t garlicpow; 1/2 t paprika; 2 T hotsauce; 1 T butter; 1/3 c greek; 1 T blue
+- Heat the oven to 425°F. Whisk the flour, garlic powder and paprika with ½ cup water. Toss in the cauliflower, then spread on a lined sheet.
+- Bake 20 minutes. Melt the butter with the hot sauce, toss with the cauliflower, and bake 10 more minutes.
+- Mash the blue cheese into the yogurt for dipping.
+@potato-skins|Loaded potato skins|s|70|6|potato|
+3 potato; 3/4 c cheddar; 3 turkeybacon; 1/3 c greek; 2 scallion; 1 T oliveoil; 1/4 t pepper
+- Heat the oven to 425°F. Prick the potatoes and bake 45 to 50 minutes, until soft. Cook the turkey bacon until crisp and chop.
+- Halve the potatoes, scoop out most of the middle, and cut in half again. Brush with the oil and add the pepper.
+- Fill with the cheese and bacon and bake 8 to 10 minutes. Top with the yogurt and green onions, sliced.
+@pizza-bites|Pepperoni pita pizza bites|s|15|4|pizza|
+2 pita; 1/3 c marinara; 2/3 c mozz; 16 pepperoni; 1/4 t oregano
+- Heat the oven to 425°F. Cut the pitas into quarters and lay on a baking sheet.
+- Top with the marinara, mozzarella, pepperoni and oregano. Bake 7 to 8 minutes, until bubbling.
+@tortilla-pinwheels|Turkey and spinach pinwheels|s|15|4|wrap|
+2 flourtort; 1/4 c creamch; 4 oz deliturkey; 1 c spinach; 1/4 c redpepper
+- Spread the tortillas with the cream cheese. Layer on the turkey, spinach and pepper, sliced thin.
+- Roll up tightly and cut into rounds.
+@ham-pickle-rolls|Ham and pickle roll ups|s|10|4|wrap:#F6A5A5|
+8 ham; 1/4 c creamch; 2 pickle; 1 t dijon
+- Mix the cream cheese and mustard and spread over the ham.
+- Lay a strip of pickle on each slice, roll up, and cut in half.
+@smoky-almonds|Smoky roasted almonds|s|20|8|snack|
+1 1/2 c almonds; 2 t oliveoil; 1 t paprika; 1/2 t cumin; 1/2 t salt; 1/8 t cayenne
+- Heat the oven to 350°F. Toss the almonds with the oil, paprika, cumin, salt and cayenne.
+- Roast 10 to 12 minutes, stirring once. Cool before eating.
+@curry-cashews|Honey curry cashews|s|20|8|snack|
+1 1/2 c cashews; 1 T honey; 1 1/2 t curry; 1/4 t salt; 1 t canola
+- Heat the oven to 325°F. Toss the cashews with the oil, honey, curry powder and salt.
+- Roast 12 to 14 minutes, stirring twice. Cool on the sheet until crisp.
+@pumpkin-seeds-lime|Chili lime pumpkin seeds|s|15|6|snack|
+1 c pepitas; 1 T lime; 1 t canola; 1 t chilipow; 1/4 t salt
+- Heat the oven to 350°F. Toss the pumpkin seeds with the lime juice, oil, chili powder and salt.
+- Roast 8 to 10 minutes, stirring once, until dry and golden.
+@pretzel-snack-mix|Pretzel peanut snack mix|s|5|6|snack|
+2 c pretzels; 1/2 c peanuts; 1 c shredwheat; 1/4 c chocchips; 1/4 c cranberries
+- Stir everything together: pretzels, peanuts, shredded wheat, chocolate chips and cranberries.
+- Keep in a sealed jar for up to 2 weeks.
+@cinnamon-popcorn|Cinnamon sugar popcorn|s|10|2|snack|
+4 T popcorn; 1 T canola; 1 T sugar; 1/2 t cinnamon; 1/8 t salt
+- Warm the oil and kernels in a big covered pot over medium high heat, shaking, until the popping slows.
+- Toss right away with the sugar, cinnamon and salt.
+@cheesy-popcorn|Spicy lime popcorn|s|10|2|snack|
+4 T popcorn; 1 T oliveoil; 1/2 t chilipow; 1 t lime; 1/8 t salt; 1/8 t cayenne
+- Warm the oil and kernels in a big covered pot over medium high heat, shaking, until the popping slows.
+- Toss with the lime juice, chili powder, salt and cayenne.
+@miso-edamame|Miso butter edamame|s|10|3|snack|
+12 oz edamame; 2 t miso; 2 t butter; 1 t sesame
+- Boil the edamame for 4 minutes and drain.
+- Toss with the miso and butter until coated. Top with the sesame seeds.
+@tofu-nuggets|Crunchy baked tofu nuggets|s|40|4|snack|
+14 oz tofu; 1/2 c crumbs; 1 T soy; 1 T cornstarch; 1/2 t garlicpow; 1/2 t paprika; 1 T oliveoil; 1/4 c bbq
+- Heat the oven to 400°F. Pat the tofu dry, tear into chunks, and toss with the soy sauce and cornstarch.
+- Mix the breadcrumbs, oil, garlic powder and paprika and press onto the tofu.
+- Bake 25 minutes, turning once, until crisp. Serve with the barbecue sauce.
+@summer-rolls|Veggie summer rolls with peanut sauce|s|30|4|wrap:#A9D18E|
+8 ricepaper; 2 c romaine; 1 carrot; 1 cucumber; 1/2 redpepper; 1/4 c cilantro; 3 T pb; 1 T soy; 1 T lime; 1 t honey
+- Cut the lettuce, carrot, cucumber and pepper into thin strips.
+- Dip each rice paper in warm water until soft. Fill with the vegetables and cilantro, fold in the sides, and roll up.
+- Whisk the peanut butter, soy sauce, lime juice and honey with 2 tablespoons warm water for dipping.
+@stuffed-mushrooms|Cheesy stuffed mushrooms|s|35|4|bites:#A98467|
+1 lb mushroom; 1/4 c creamch; 1/4 c parm; 2 garlic; 2 T parsley; 3 T crumbs; 1 T oliveoil; 1/8 t pepper
+- Heat the oven to 400°F. Pull out the mushroom stems and chop them. Cook them in half the oil with the garlic, chopped, for 5 minutes.
+- Mix with the cream cheese, Parmesan, parsley and pepper and fill the caps. Top with the breadcrumbs and the rest of the oil.
+- Bake 18 to 20 minutes, until golden.
+@marinated-olives|Citrus marinated olives and feta|s|10|6|salad|
+1/2 c olives; 1/2 c greenolives; 1/2 c feta; 1 orange; 1 T oliveoil; 1/2 t oregano; 1/8 t flakes; 1 cucumber
+- Grate a little zest from the orange and squeeze out 2 tablespoons of juice. Mix with the oil, oregano and red pepper flakes.
+- Toss with the olives, feta and cucumber, cut into chunks.
+@bruschetta|Tomato basil bruschetta|s|15|4|toast:#EE4B32|
+3 tomato; 1/4 c basil; 1 garlic; 1 T oliveoil; 1 t balsamic; 1/4 t salt; 4 sourdough
+- Dice the tomatoes. Toss with the basil, torn, the oil, balsamic vinegar and salt.
+- Toast the sourdough, rub with the cut garlic, and pile on the tomatoes.
+@devilish-avocado-eggs|Avocado deviled eggs|s|20|4|egg|
+4 egg; 1/2 avocado; 2 t lime; 1/8 t salt; 1/8 t paprika; 1 T cilantro
+- Cover the eggs with cold water, bring to a boil, take off the heat, and leave covered 12 minutes. Cool and peel.
+- Halve the eggs. Mash the yolks with the avocado, lime juice, salt and cilantro.
+- Spoon back into the whites and add the paprika.

@@ -69,7 +69,7 @@ test('hears what is in the kitchen', () => {
   const t = (s, keys, left = []) => a.deepEqual(K.parse(book, s), { keys: keys.split(' ').filter(Boolean), left }, s);
   t('I have eggs, chicken and brown rice', 'egg chxbreast brownrice'); t('eggs chicken rice spinach garlic bread olive oil', 'egg chxbreast whiterice spinach garlic wwbread oliveoil');
   t('peanut butter bananas milk and some oatmeal', 'pb banana milk oats'); t('chicken broth and sour cream in my fridge', 'chxbroth sourcream'); t('salt and pepper', 'salt pepper');
-  t('onion powder and unicorn meat', '', ['onion powder', 'unicorn']); t('half a dozen eggs and two cans of tuna', 'egg tuna'); t('', '');
+  t('onion powder and unicorn meat', 'onionpow', ['unicorn']); t('curry powder, cherries, cherry tomatoes and a pork shoulder', 'curry cherries cherry porkshould'); t('salmon, canned salmon, bacon, turkey bacon, mushrooms and sugar', 'salmon cansalmon bacon turkeybacon mushroom sugar'); t('orange juice, oranges, rotisserie chicken, hot sauce', 'oj orange rotis hotsauce'); t('half and half, sweet corn, cream cheese and greens', 'halfhalf corn creamch greens'); t('polenta, ground lamb, coconut milk, green olives and basil', 'grits glamb coconutmilk greenolives basil'); t('half a dozen eggs and two cans of tuna', 'egg tuna'); t('', '');
   for (const [k, v] of Object.entries(book.ing)) a.ok(K.parse(book, v.n.replace(/,/g, '')).keys.includes(k), v.n);
   for (const [k, v] of Object.entries(book.ing)) a.ok(K.suggest(book, v.n).includes(k), v.n);
 });
@@ -109,4 +109,15 @@ test('walmart packs', () => {
   a.equal(n('lemon', 48 * 3, 'Fresh Lemon, Each'), 3); a.equal(n('gbeef', 453.6 * 2.25, 'All Natural 90% Lean Ground Beef, 1 lb'), 3); a.equal(n('egg', 400, 'Large White Eggs, 12 Count'), 1); a.equal(n('blackbeans', 508, 'Black Beans, 15.5 oz Can'), 2); a.equal(n('soy', 48, 'Less Sodium Soy Sauce, 15 fl oz'), 1); a.equal(n('spinach', 240, 'Baby Spinach 6 oz'), 2); a.equal(n('corntort', 24 * 40, 'Corn Tortillas, 30 ct'), 2);
   for (const s of ['Black Beans, 15 oz, 4 Pack', 'Chicken Breast, 2.25 - 3.2 lb Tray', 'Chicken Breasts', 'Tuna, 5 oz Can, 12 Count']) a.equal(n('blackbeans', 500, s), null, s);
   for (const v of Object.values(book.ing)) a.match(W.searchFor(K.shopName(v.n)), /^[^,]{3,}$/);
+});
+
+test('a full recipe book', () => {
+  a.ok(book.recipes.length >= 500, `${book.recipes.length} recipes`);
+  const n = f => book.recipes.filter(f).length;
+  for (const [m, min] of [['breakfast', 60], ['lunch', 80], ['dinner', 150], ['snack', 60]]) a.ok(n(r => r.m.includes(m)) >= min, m);
+  // the allergy filter still leaves plenty to eat
+  for (const x of 'MEFSTPWYN') for (const m of ['breakfast', 'lunch', 'dinner', 'snack']) a.ok(R.find(book, { avoid: x, meal: m }).list.length >= 20, `${m} without ${x}`);
+  // every allergen an ingredient always has is on the recipe
+  for (const r of book.recipes) for (const [k] of r.ing) for (const c of book.ing[k].al) if (c === c.toUpperCase()) a.ok(r.al.includes(c), r.id); else a.ok(r.al.includes(c.toUpperCase()) || r.chk.includes(c), r.id);
+  for (const r of book.recipes) if (r.tags.includes('vegetarian')) a.ok(!/chicken|beef|pork|turkey|bacon|ham\b|salmon|tuna|shrimp|sausage/i.test(r.ing.map(i => book.ing[i[0]].n).join()), r.id);
 });
