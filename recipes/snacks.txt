@@ -206,7 +206,7 @@
 - Heat the oven to 425°F. Cut the sweet potatoes into thin sticks. Toss with the cornstarch, then the oil and paprika.
 - Spread on two sheets and roast 25 to 30 minutes, turning once, until crisp. Add the salt.
 - Mix the yogurt, hot sauce and lime juice for dipping.
-@zucchini-fries|Baked Parmesan zucchini fries|s|30|4|snack|
+@zucchini-fries|Baked Parmesan zucchini fries|s|30|4|potato|
 3 zucchini; 1 egg; 1/2 c crumbs; 1/3 c parm; 1/2 t oregano; 1/4 t garlicpow; 1/2 c marinara
 - Heat the oven to 425°F. Cut the zucchini into sticks. Mix the breadcrumbs, Parmesan, oregano and garlic powder.
 - Dip the zucchini in the beaten egg, then the crumbs. Bake 18 to 20 minutes on a lined sheet, turning once.
@@ -261,7 +261,7 @@
 12 oz edamame; 2 t miso; 2 t butter; 1 t sesame
 - Boil the edamame for 4 minutes and drain.
 - Toss with the miso and butter until coated. Top with the sesame seeds.
-@tofu-nuggets|Crunchy baked tofu nuggets|s|40|4|snack|
+@tofu-nuggets|Crunchy baked tofu nuggets|s|40|4|bites|
 14 oz tofu; 1/2 c crumbs; 1 T soy; 1 T cornstarch; 1/2 t garlicpow; 1/2 t paprika; 1 T oliveoil; 1/4 c bbq
 - Heat the oven to 400°F. Pat the tofu dry, tear into chunks, and toss with the soy sauce and cornstarch.
 - Mix the breadcrumbs, oil, garlic powder and paprika and press onto the tofu.

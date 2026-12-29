@@ -21,6 +21,8 @@ USDA FoodData Central (public domain): Branded Foods 2026-10-29, FNDDS 2024-10, 
 ## Recipes
 Written for this app in `recipes/*.txt`; `python3 tools/build_recipes.py -v` makes `data/recipes.json`. Nutrition is never typed in: it is added up from the USDA entry named for each raw ingredient in `recipes/ingredients.txt`. The build stops if an ingredient is unknown or never used in the steps, calories don't fit the macros, sodium or serving size is out of range, or meat has no USDA safe temperature. Allergens (the nine major US ones) and tags come from the ingredients too: a capital letter means always present, a small letter means some brands add it, so the app says to check the label.
 
+Kid friendly recipes are `recipes/kids.txt` plus the `KIDS` list in the builder, which stops on whole nuts, popcorn, hot spices, over 700 mg sodium or 12.5 g added sugar a serving. The toddler tips on each one (`toddler` in `js/recipes.js`) follow USDA and CDC choking advice for under 4, and the honey (under 1) and added sugar (under 2) rules.
+
 `recipes/more.txt` (more foods) and `recipes/names.txt` (everyday names for foods, so "soy sauce" means the regular kind) are only for recipes people add themselves.
 
 ## Calorie goal

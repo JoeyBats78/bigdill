@@ -1,0 +1,214 @@
+# Kid friendly recipes: mild, soft, low in salt, sweetened mostly with fruit, no honey, no whole nuts. The builder checks these rules.
+@kid-chicken-nuggets|Baked chicken nuggets and sweet potato|ld|40|4|potato|
+1 lb chxbreast; 1 1/2 lb sweetpot; 3/4 c crumbs; 1/4 c parm; 1 egg; 1 T milk; 1/2 t garlicpow; 2 T oliveoil
+- Heat the oven to 425°F. Peel the sweet potatoes, cut into sticks, toss with half the oil and spread on a baking sheet. Bake 30 minutes, until soft.
+- Beat the egg with the milk. Mix the breadcrumbs, parmesan, garlic powder and the rest of the oil.
+- Cut the chicken into 1 inch pieces. Dip in the egg, then the crumbs, and lay on a second sheet.
+- Bake 14 to 16 minutes, turning once, until the chicken reaches 165°F.
+@kid-turkey-meatballs|Hidden veggie turkey meatballs and pasta|d|40|6|pasta|
+1 1/4 lb gturkey; 1 carrot; 1 zucchini; 1/2 c crumbs; 1 egg; 12 oz pasta; 1 1/2 c marinara; 1/2 c mozz; 1/2 t oregano
+- Heat the oven to 400°F. Grate the carrot and zucchini fine and squeeze dry.
+- Mix with the turkey, breadcrumbs, egg and oregano. Roll into small meatballs on a lined sheet.
+- Bake 16 to 18 minutes, until the middle reaches 165°F. Boil the pasta by the package directions.
+- Warm the marinara, stir in the pasta and meatballs, and top with the mozzarella.
+@kid-chicken-broccoli-rice|Cheesy chicken, broccoli and rice|d|30|5|rice|
+1 1/4 c whiterice; 2 c rotis; 3 c broccoli; 1 1/4 c cheddar; 1 c milk; 1 T butter; 1/4 t garlicpow
+- Cook the rice in 2 1/2 cups water, covered, for 18 minutes.
+- Steam the broccoli for 8 minutes, until very soft, and chop small.
+- Stir the milk, butter, garlic powder and cheddar into the hot rice over low heat until creamy.
+- Fold in the chicken, shredded, and the broccoli and warm through, 3 minutes.
+@kid-cauliflower-carrot-mac|Hidden veggie mac and cheese|ld|30|6|pasta|
+12 oz pasta; 2 c cauliflower; 2 carrot; 1 1/2 c milk; 2 c cheddar; 2 T creamch; 1/2 t onionpow
+- Boil the cauliflower and carrots, sliced thin, for 15 minutes, until very soft. Drain.
+- Boil the pasta by the package directions and drain.
+- Blend the vegetables with the milk, cream cheese and onion powder until smooth.
+- Warm the sauce over low heat, stir in the cheddar until melted, and fold in the pasta.
+@kid-salmon-cakes|Salmon and sweet potato cakes|ld|35|4|fish|
+2 can cansalmon; 1 lb sweetpot; 1 egg; 3/4 c crumbs; 1 c peas; 2 T canola; 1/2 c greek; 1 T lemon
+- Boil the sweet potatoes, peeled and cubed, for 12 minutes, until soft. Drain and mash.
+- Drain the salmon, pick out any bones and flake it. Mix with the sweet potato, egg and breadcrumbs. Shape into 12 small cakes.
+- Cook in the oil over medium heat for 4 minutes a side, until golden and hot through.
+- Cook the peas until soft and squash them. Stir the lemon juice into the yogurt for dipping.
+@kid-fish-sticks|Homemade fish sticks and mashed potatoes|d|40|4|fish|
+1 1/4 lb cod; 1/4 c flour; 1 egg; 1 c crumbs; 2 T oliveoil; 1 1/2 lb potato; 1/2 c milk; 1 T butter; 1/2 t paprika
+- Heat the oven to 425°F. Boil the potatoes, peeled and cubed, for 15 minutes, drain, and mash with the milk and butter.
+- Mix the breadcrumbs with the oil and paprika. Check the fish for bones and cut into short sticks.
+- Dip the fish in the flour, then the egg, beaten, then the crumbs, and lay on a baking sheet.
+- Bake 12 to 14 minutes, until the fish reaches 145°F and flakes.
+@kid-mini-beef-patties|Mini beef and carrot patties with mash|d|40|5|beef|
+1 lb gbeef; 1 carrot; 1/2 c oats; 1 egg; 1/2 t onionpow; 1 T worcester; 2 lb potato; 1/2 c milk; 1 1/2 c peas; 1 T butter
+- Boil the potatoes, peeled and cubed, for 15 minutes, until soft. Drain and mash with the milk and butter.
+- Grate the carrot fine. Mix with the beef, oats, egg, onion powder and Worcestershire and shape into 15 small patties.
+- Cook in a nonstick pan over medium heat for 4 to 5 minutes a side, until the middle reaches 160°F.
+- Cook the peas until soft, squash them a little, and serve on the side.
+@kid-sweet-potato-quesadilla|Sweet potato and bean quesadillas|ld|25|4|wrap|
+8 corntort; 3/4 lb sweetpot; 1 can blackbeans; 1 c jack; 1/4 t cumin; 1 T canola; 1/2 c greek
+- Boil the sweet potato, peeled and cubed, for 12 minutes, until soft. Drain.
+- Mash with the black beans and cumin.
+- Spread over 4 of the tortillas, add the cheese, and top with the other 4.
+- Cook in the oil over medium heat for 2 to 3 minutes a side, until crisp. Cut into thin strips and serve with the yogurt for dipping.
+@kid-little-pasta-soup|Little pasta chicken soup|ld|30|5|soup|
+2 c rotis; 6 oz orzo; 2 carrot; 2 potato; 1 c peas; 3 c chxbroth; 2 T oliveoil; 1/2 t thyme; 1/4 c parm
+- Cook the carrots and potatoes, diced small, in the oil for 4 minutes.
+- Add the broth, thyme and 3 cups water. Simmer 10 minutes.
+- Stir in the orzo and cook 9 minutes, until the pasta and vegetables are very soft.
+- Add the chicken, shredded, and peas and cook 3 minutes. Top with the parmesan.
+@kid-muffin-pizzas|English muffin pizzas with hidden spinach|ls|20|4|pizza|
+4 muffin; 1/2 c marinara; 1 c spinach; 1 c mozz; 1/4 t oregano
+- Heat the oven to 400°F. Split the muffins and toast them for 4 minutes.
+- Blend the marinara with the spinach and oregano and spread over the muffins.
+- Top with the mozzarella and bake 8 minutes, until bubbling. Cool a little and cut into small pieces.
+@kid-ricotta-pea-pasta|Creamy ricotta pasta with peas|ld|20|5|pasta|
+12 oz pasta; 1 1/4 c ricotta; 1 1/2 c peas; 1/3 c parm; 1 T butter; 2 t lemon
+- Boil the pasta by the package directions. Add the peas for the last 4 minutes, until soft. Save 1/2 cup of the water and drain.
+- Stir the ricotta, parmesan, butter and lemon juice in the warm pot with a splash of the water until creamy.
+- Fold in the pasta and squash the peas a little with the back of a spoon.
+@kid-chicken-apple-patties|Chicken and apple patties with couscous|ld|35|5|chicken|
+1 lb gchx; 1 apple; 1 carrot; 1/2 c oats; 1 egg; 1/2 t onionpow; 1/4 t sage; 1 T canola; 1 1/4 c couscous; 1 T butter; 2 c broccoli
+- Grate the apple and carrot fine and squeeze dry. Mix with the chicken, oats, egg, onion powder and sage. Shape into 15 small patties.
+- Cook in the oil over medium heat for 4 to 5 minutes a side, until the middle reaches 165°F.
+- Pour 1 1/2 cups boiling water over the couscous and butter, cover for 10 minutes and fluff.
+- Steam the broccoli for 8 minutes, until very soft, and serve on the side.
+@kid-taco-rice-bowls|Mild taco rice bowls|ld|30|5|bowl|
+1 lb gbeef; 1 c whiterice; 1 c refried; 1 c cheddar; 1 avocado; 2 tomato; 1 t cumin; 1/2 t garlicpow; 1/2 t onionpow; 1/4 c greek
+- Cook the rice in 2 cups water, covered, for 18 minutes.
+- Brown the beef over medium high heat for 7 minutes, breaking it up fine, until it reaches 160°F.
+- Stir in the cumin, garlic powder, onion powder, beans and 1/2 cup water. Simmer 3 minutes.
+- Spoon over the rice with the cheddar, avocado, mashed, tomatoes, diced small, and yogurt.
+@kid-buttery-noodles|Buttery noodles with chicken and broccoli|ld|20|4|pasta|
+8 oz eggnoodles; 2 c rotis; 3 c broccoli; 2 T butter; 1/3 c parm; 1/4 t garlicpow
+- Boil the noodles by the package directions. Add the broccoli, cut small, for the last 6 minutes, until very soft. Drain.
+- Melt the butter in the warm pot with the garlic powder.
+- Toss in the noodles, broccoli, chicken, shredded, and parmesan.
+@kid-turkey-pasta-bake|Turkey and spinach pasta bake|d|50|6|bake|
+1 lb gturkey; 12 oz pasta; 1 can crushed; 2 c spinach; 1 carrot; 1 1/4 c mozz; 1 t oregano; 1/2 t onionpow; 1 T oliveoil
+- Heat the oven to 375°F. Boil the pasta for 2 minutes less than the package says and drain.
+- Cook the turkey and carrot, grated fine, in the oil over medium high heat for 8 minutes, until it reaches 165°F.
+- Add the tomatoes, oregano, onion powder and spinach, chopped, and simmer 8 minutes.
+- Mix with the pasta in a baking dish, top with the mozzarella and bake 15 minutes.
+@kid-tuna-avocado-fingers|Tuna and avocado toast fingers|l|10|2|toast|
+1 can tuna; 1 avocado; 3 wwbread; 2 T greek; 1 t lemon
+- Drain the tuna and flake it fine. Mash the avocado with the yogurt and lemon juice and stir in the tuna.
+- Toast the bread lightly and spread thinly.
+- Cut into finger strips.
+@kid-eggs-toast-fingers|Cheesy scrambled eggs with toast fingers|b|10|2|egg|
+4 egg; 2 T milk; 1/4 c cheddar; 2 wwbread; 2 t butter; 1 c strawberries
+- Beat the eggs with the milk.
+- Melt half the butter in a nonstick pan over medium low heat. Add the eggs and stir for 3 to 4 minutes, until fully set. Fold in the cheddar.
+- Toast the bread, spread with the rest of the butter and cut into fingers.
+- Serve with the strawberries, cut into small pieces.
+@kid-green-pancakes|Green monster pancakes|b|20|4|pancake:#A9D18E|
+1 1/2 c wwflour; 2 c spinach; 2 banana; 2 egg; 1 c milk; 2 t bp; 1 T canola; 1 t vanilla; 1/2 c greek
+- Blend the spinach, bananas, eggs, milk and vanilla until smooth.
+- Stir in the flour and baking powder just until mixed.
+- Cook small pancakes in the oil over medium heat for 2 minutes a side, until they spring back.
+- Cut into strips and serve with the yogurt for dipping.
+@kid-apple-pie-porridge|Apple pie porridge|b|10|2|oats|
+1 c oats; 2 c milk; 1 apple; 1/2 t cinnamon; 1/2 t vanilla; 1/4 c greek
+- Peel the apple and grate it fine.
+- Simmer the oats, milk, apple and cinnamon for 6 minutes, stirring, until thick and soft.
+- Stir in the vanilla, top with the yogurt and let it cool.
+@kid-blueberry-oat-bars|Soft blueberry banana oat bars|bs|35|8|bites|
+2 c oats; 2 banana; 1 c blueberries; 1 egg; 1/3 c pb; 1/2 c milk; 1 t cinnamon; 1 t bp
+- Heat the oven to 350°F. Line an 8 inch square pan.
+- Mash the bananas. Stir in the egg, peanut butter, milk, cinnamon, baking powder and oats.
+- Squash the blueberries a little and fold them in. Press into the pan.
+- Bake 25 minutes, until set. Cool and cut into 8 soft bars.
+@kid-sweet-potato-waffles|Sweet potato waffles|b|30|4|pancake|
+1 1/2 c wwflour; 3/4 lb sweetpot; 2 egg; 1 1/4 c milk; 2 T canola; 2 1/2 t bp; 1 t cinnamon; 1 c raspberries; 1/2 c greek
+- Boil the sweet potato, peeled and cubed, for 12 minutes, until soft. Drain and mash until smooth.
+- Whisk with the eggs, milk and oil. Stir in the flour, baking powder and cinnamon.
+- Cook in a hot waffle iron for 4 to 5 minutes, until crisp outside.
+- Mash the raspberries into the yogurt and spoon over.
+@kid-fruit-dip|Soft fruit with cinnamon yogurt dip|s|10|4|fruit|
+1 c greek; 1/4 c applesauce; 1/2 t cinnamon; 2 banana; 1 c strawberries; 2 peach
+- Stir the yogurt, applesauce and cinnamon together.
+- Peel the peaches. Cut the peaches, bananas and strawberries into small soft pieces.
+- Serve the fruit with the dip.
+@kid-broccoli-egg-bites|Broccoli cheddar egg bites|bs|30|6|muffin:#E9C46A|
+8 egg; 2 c broccoli; 1 c cheddar; 1/3 c cottage; 1 t canola; 1/4 t onionpow
+- Heat the oven to 350°F and oil a 12 cup muffin pan with the canola oil.
+- Steam the broccoli for 7 minutes, until very soft, and chop fine.
+- Blend the eggs, cottage cheese and onion powder. Stir in the broccoli and cheddar and pour into the pan.
+- Bake 18 to 20 minutes, until the eggs are set all the way through.
+@kid-carrot-apple-muffins|Carrot apple muffins|bs|35|12|muffin|
+2 c wwflour; 2 carrot; 1 apple; 2 egg; 3/4 c applesauce; 1/2 c milk; 1/4 c canola; 2 T maple; 2 t bp; 1/2 t soda; 1 1/2 t cinnamon
+- Heat the oven to 350°F and line a 12 cup muffin pan.
+- Peel the carrots and apple and grate them fine.
+- Whisk the eggs, applesauce, milk, oil and maple syrup. Stir in the flour, baking powder, baking soda and cinnamon, then the carrots and apple.
+- Bake 20 to 22 minutes, until a toothpick comes out clean.
+@kid-spinach-banana-muffins|Spinach banana blender muffins|bs|30|12|muffin:#A9D18E|
+2 c oats; 3 banana; 2 c spinach; 2 egg; 3/4 c greek; 3 T canola; 2 t bp; 1 t cinnamon; 1 t vanilla
+- Heat the oven to 350°F and line a 12 cup muffin pan.
+- Blend everything until smooth, starting with the bananas, spinach and eggs, then the oats, yogurt, oil, baking powder, cinnamon and vanilla.
+- Bake 18 to 20 minutes, until a toothpick comes out clean. Cool before eating.
+@kid-sweet-potato-tots|Cheesy sweet potato tots|s|45|6|potato|
+1 1/2 lb sweetpot; 1 c cheddar; 1/2 c crumbs; 1/4 t garlicpow; 1 T oliveoil
+- Heat the oven to 400°F. Boil the sweet potatoes, peeled and cubed, for 12 minutes, drain well and mash.
+- Stir in the cheddar, breadcrumbs and garlic powder and shape into small flat tots.
+- Brush with the oil and bake 22 minutes, turning once, until golden. Break open for little ones, so they cool.
+@kid-broccoli-cheese-bites|Broccoli cheese bites|s|35|6|bites:#A9D18E|
+4 c broccoli; 1 c cheddar; 3/4 c crumbs; 2 egg; 1/2 t onionpow; 1 T oliveoil
+- Heat the oven to 375°F. Steam the broccoli for 7 minutes, until soft, and chop fine.
+- Mix with the cheddar, breadcrumbs, eggs and onion powder. Shape into 18 small flat patties.
+- Brush with the oil and bake 20 minutes, turning once, until set.
+@kid-bean-avocado-pita|Black bean and avocado smash with pita|ls|10|4|toast:#A9D18E|
+1 can blackbeans; 1 avocado; 2 t lime; 1/4 t cumin; 3 pita
+- Mash the black beans until no whole ones are left.
+- Mash in the avocado, lime juice and cumin.
+- Warm the pitas, spread thinly and cut into small strips.
+@kid-strawberry-pops|Strawberry banana yogurt pops|s|10|6|fruit|ahead
+2 c strawberries; 2 banana; 1 1/2 c greek; 1/2 c milk
+- Blend the strawberries, bananas, yogurt and milk until smooth.
+- Pour into 6 pop molds and freeze at least 5 hours.
+- Let a pop soften for a few minutes. For toddlers, scoop it into a bowl and serve it with a spoon.
+@kid-egg-avocado-smash|Egg and avocado smash on toast|bl|15|2|toast|
+3 egg; 1 avocado; 2 wwbread; 1 T greek; 1 t lemon
+- Boil the eggs for 10 minutes, cool in cold water and peel.
+- Mash the eggs with the avocado, yogurt and lemon juice.
+- Toast the bread, spread thinly and cut into fingers.
+@kid-pumpkin-pasta|Creamy pumpkin pasta|ld|20|5|pasta:#F4A261|
+12 oz pasta; 1 1/2 c pumpkin; 1 c milk; 1/4 c creamch; 1/2 c parm; 1/4 t garlicpow; 1 c whitebeans
+- Boil the pasta by the package directions and drain.
+- Blend the pumpkin, milk, white beans, cream cheese and garlic powder until smooth.
+- Warm the sauce over medium low heat for 4 minutes, stir in the parmesan, and fold in the pasta.
+@kid-mild-coconut-curry|Mild coconut chicken curry|d|35|5|curry|
+1 lb chxthigh; 1 c whiterice; 3/4 lb sweetpot; 1 c peas; 1 c coconutmilk; 1 c chxbroth; 1 T canola; 2 t curry; 1/2 t groundginger; 1/4 t salt
+- Cook the rice in 2 cups water, covered, for 18 minutes.
+- Cut the chicken into small pieces and cook in the oil over medium high heat for 5 minutes. Stir in a mild curry powder, the ginger and salt.
+- Add the sweet potato, peeled and cubed small, coconut milk and broth. Simmer 15 minutes, until very soft and the chicken reaches 165°F.
+- Add the peas for the last 4 minutes and serve over the rice.
+@kid-bean-cheese-rollups|Bean and cheese roll ups with avocado dip|l|15|4|wrap|
+4 flourtort; 3/4 c refried; 3/4 c jack; 1 avocado; 1/3 c greek; 2 t lime
+- Heat the oven to 400°F. Spread the tortillas with the beans, add the cheese and roll up tight.
+- Bake seam side down for 8 minutes, until the cheese melts.
+- Mash the avocado with the yogurt and lime juice.
+- Cool a little, cut into short strips and serve with the dip.
+@kid-tomato-soup-toastie|Creamy tomato soup and grilled cheese fingers|l|30|4|soup|
+6 tomato; 1 carrot; 1 c milk; 1 T oliveoil; 1/4 t onionpow; 6 wwbread; 1 1/4 c cheddar; 1 T butter
+- Cook the carrot, grated fine, in the oil for 4 minutes. Add the tomatoes, chopped, onion powder and 1/2 cup water and simmer 14 minutes.
+- Blend until smooth, then stir in the milk off the heat.
+- Butter the outside of the bread and fill with the cheddar to make 3 sandwiches. Cook over medium heat for 3 minutes a side.
+- Cut into fingers for dipping. Let the soup cool before serving.
+@kid-zucchini-fritters|Zucchini cheese fritters|ls|30|4|pancake:#A9D18E|
+2 zucchini; 2/3 c wwflour; 2 egg; 1 c cheddar; 1/2 t bp; 2 T canola; 1/2 c greek
+- Grate the zucchini and squeeze very dry in a towel.
+- Mix with the eggs, cheddar, flour and baking powder.
+- Cook spoonfuls in the oil over medium heat for 3 to 4 minutes a side, until golden and set.
+- Serve in small pieces with the yogurt for dipping.
+@kid-cheeseburger-pasta|One pot cheeseburger pasta|d|30|6|pasta|
+1 lb gbeef; 12 oz pasta; 1 can crushed; 1 onion; 1 carrot; 1 1/4 c cheddar; 1/2 c milk; 1 T worcester
+- Brown the beef, onion, chopped fine, and carrot, grated, over medium high heat for 8 minutes, until the beef reaches 160°F.
+- Add the pasta, tomatoes, Worcestershire and 3 cups water. Simmer, stirring often, for 13 minutes, until the pasta is soft.
+- Stir in the milk and cheddar until creamy.
+@kid-chicken-loaded-potatoes|Broccoli and chicken loaded potatoes|ld|60|4|potato|
+4 potato; 2 c rotis; 2 c broccoli; 1 c cheddar; 1/2 c milk; 1 T butter
+- Heat the oven to 400°F. Prick the potatoes and bake 50 minutes, until soft.
+- Steam the broccoli for 8 minutes, until very soft, and chop small.
+- Scoop out the potatoes and mash with the milk and butter. Stir in the chicken, chopped small, broccoli and half the cheddar.
+- Fill the skins, top with the rest of the cheddar and bake 5 minutes. For toddlers, serve the filling without the skin.
+@kid-lentil-pasta-sauce|Smooth lentil and carrot pasta|ld|35|6|pasta|
+12 oz pasta; 3/4 c redlentils; 2 carrot; 1 can crushed; 1 T oliveoil; 1/2 t oregano; 1/2 t garlicpow; 1/2 c parm
+- Cook the carrots, grated, in the oil for 3 minutes. Add the lentils, tomatoes, oregano, garlic powder and 2 cups water.
+- Simmer 20 minutes, stirring often, until the lentils are very soft. Blend until smooth.
+- Boil the pasta by the package directions, drain, and stir into the sauce with the parmesan.

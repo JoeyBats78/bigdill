@@ -71,7 +71,14 @@ for w, ks in SAYS.items():
     if ks - set(ing): sys.exit(f'{w.pattern}: unknown {ks - set(ing)}')
 SEASON = set('salt pepper oliveoil canola garlic garlicpow onionpow cumin paprika oregano thyme cinnamon chilipow vanilla bp soda flakes cayenne lemon lime parsley cilantro'.split())
 out, seen, used = [], set(), set()
-def recipe(block):
+# Kid friendly: everything in kids.txt, plus these. NOTKID can't be made safe by cutting (whole nuts, popcorn...) or is too hot.
+KIDS = set('''meatloaf shepherds-pie lasagna-skillet turkey-meatloaf-muffins swedish-meatballs spaghetti-bolognese butternut-mac mac-cheese-cauliflower chicken-alfredo
+ banana-pancakes sheet-pan-pancake french-toast oat-waffles blueberry-baked-oats blueberry-muffins cornbread-muffins cheddar-zucchini-muffins egg-muffin-cups
+ beef-tacos sloppy-joes chicken-pot-pie turkey-tetrazzini tuna-noodle-casserole tuna-pasta-salad chicken-and-rice-one-pot beef-stroganoff salmon-pasta-lemon parmesan-tilapia veggie-fried-rice lentil-shepherds-pie ham-cheese-egg-bake
+ zucchini-fries tofu-nuggets banana-ice-cream berry-sorbet peach-smoothie pb-banana-smoothie strawberry-oat-smoothie mango-lassi oatmeal-cookies'''.split())
+NOTKID = set('hotsauce sriracha cayenne jalapeno flakes horseradish chiles chorizo sausage tsausage kielbasa pepperoni popcorn chips pretzels almonds walnuts pecans cashews peanuts pistachios pepitas sunflower'.split())
+SUGAR = dict(honey=.82, maple=.6, sugar=1, brownsugar=.97, jam=.5, chocchips=.5, ketchup=.21, bbq=.33)  # added sugar in each gram
+def recipe(block, kids=False):
     head, ings, *steps = block
     f = head[1:].split('|')
     rid, title, meals, mins, serves, pic, extra = [x.strip() for x in f]
@@ -135,6 +142,13 @@ def recipe(block):
     if cal <= (250 if snack else 550) and sod <= (300 if snack else 700) and (fib >= (3 if snack else 5) or p >= (8 if snack else 25)): tags.append('healthy')
     if p >= (12 if snack else 30): tags.append('protein')
     if extra: tags.append(extra)
+    if kids or rid in KIDS:
+        tags.append('kids'); KIDS.discard(rid)
+        if NOTKID & set(keys): e(f'not for kids: {NOTKID & set(keys)}')
+        if sod > 700: e(f'kids: sodium {sod:.0f} mg')
+        added = sum(SUGAR.get(i[0], 0) * i[3] for i in items) / serves
+        if added > 12.5: e(f'kids: {added:.0f} g added sugar')
+        if kids and 'honey' in keys: e('kids: no honey in kids.txt')
     out.append(dict(id=rid, t=title, m=[MEAL[x] for x in meals], min=mins, n=serves, pic=pic, tags=tags,
         al=''.join(sorted(x for x in al if x.isupper())), chk=''.join(sorted(x for x in al if x.islower() and x.upper() not in al)),
         gap=[KEYS[j] for j in range(8) if miss[j] >= 15],  # USDA has no figure for part of this one
@@ -145,7 +159,7 @@ for file in sorted((R/'recipes').glob('*.txt')):
     for line in file.read_text().splitlines() + ['@']:
         if line.startswith('#') or not line.strip(): continue
         if line[0] == '@':
-            if block: recipe(block)
+            if block: recipe(block, file.name == 'kids.txt')
             block = [line]
         else: block.append(line)
 for i, a in enumerate(out):
@@ -153,6 +167,7 @@ for i, a in enumerate(out):
         if set(a['tags']) & set(MEAT) != set(b['tags']) & set(MEAT): continue
         x, y = ({k[0] for k in r['ing']} - SEASON for r in (a, b))
         if len(x & y) / len(x | y) >= (.8 if min(len(x), len(y)) > 3 else .99): bad.append(f"{a['id']}: nearly the same as {b['id']}")
+if KIDS: bad.append(f'KIDS: no recipe called {KIDS}')
 if warn: print('CHECK\n' + '\n'.join(warn))
 if bad: sys.exit('\n'.join(bad))
 def entry(k, v):

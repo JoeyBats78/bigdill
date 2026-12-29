@@ -1,6 +1,6 @@
 // Recipes: finding them, allergies and kitchen amounts. No page code here, so it can be tested on its own.
 export const ALLERGENS = { M: 'Milk', E: 'Eggs', F: 'Fish', S: 'Shellfish', T: 'Tree nuts', P: 'Peanuts', W: 'Wheat', Y: 'Soy', N: 'Sesame' };
-export const TAGS = [['chicken', 'Chicken'], ['beef', 'Beef'], ['quick', 'Quick'], ['healthy', 'Healthy'], ['protein', 'High protein'], ['vegetarian', 'Vegetarian'], ['fish', 'Fish'], ['turkey', 'Turkey'], ['pork', 'Pork'], ['vegan', 'Vegan']];
+export const TAGS = [['kids', 'Kid friendly'], ['chicken', 'Chicken'], ['beef', 'Beef'], ['quick', 'Quick'], ['healthy', 'Healthy'], ['protein', 'High protein'], ['vegetarian', 'Vegetarian'], ['fish', 'Fish'], ['turkey', 'Turkey'], ['pork', 'Pork'], ['vegan', 'Vegan']];
 const MEATS = ['chicken', 'beef', 'fish', 'turkey', 'pork'];
 const names = s => [...s].map(x => ALLERGENS[x.toUpperCase()].toLowerCase());
 export const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
@@ -21,13 +21,32 @@ export function find(data, { q = '', meal = '', tags = [], avoid = '', saved = n
     if (meal && !r.m.includes(meal) || meats.length && !meats.some(t => r.tags.includes(t)) || rest.some(t => !r.tags.includes(t)) || saved && !saved.includes(r.id)) continue;
     let score = 0;
     if (w.length) {
-      const t = words(r.t), o = words([...r.tags, ...r.m, ...r.ing.map(i => data.ing[i[0]].n)].join(' '));
+      const t = words(r.t), o = words([...r.tags, r.tags.includes('kids') ? 'friendly toddler child children' : '', ...r.m, ...r.ing.map(i => data.ing[i[0]].n)].join(' '));
       const s = w.map(x => t.some(y => y.startsWith(x)) ? 2 : o.some(y => y.startsWith(x)) ? 1 : 0); if (s.includes(0)) continue; score = s.reduce((a, b) => a + b) + (t.at(-1).startsWith(w.at(-1)) ? .5 : 0); // "beef tacos" finds tacos before taco salad
     }
     if (risk(r, avoid) === 'has') { hid++; continue; }
     out.push([score, day(r.id, seed), r]);
   }
   return { hid, list: out.sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]) };
+}
+
+// ---- toddlers: USDA and CDC choking advice for under 4, honey under 1, added sugar under 2
+const TIPS = [
+  ['popcorn chips pretzels almonds walnuts pecans cashews peanuts pistachios pepitas sunflower sausage tsausage kielbasa pepperoni hotdog', n => `Not for under 4: ${n}. ${/sausage|dogs?\b/.test(n) ? 'Cut sausages into short strips, never rounds, and leave out the rest.' : 'Leave out.'}`],
+  ['raisins cranberries apricots dates', n => `Leave out the ${n} for under 4. Dried fruit is a choking risk.`],
+  ['grapes cherry cherries', n => `Cut ${n} into quarters, lengthwise.`],
+  ['blueberries strawberries raspberries', n => `Mash ${n}, or cut into small pieces.`],
+  ['carrot apple celery redpepper greenpepper', n => `Cook ${n} until a fork goes in easily, or grate fine and cook. No raw pieces.`],
+  ['peas corn blackbeans kidney whitebeans pinto chickpeas edamame', n => `Squash ${n} so none are whole.`],
+  ['pb almondbutter', n => `Spread ${n} thin or mix it in. Never give a spoonful.`],
+  ['salmon cod tilapia cansalmon trout mahi sardines', n => `Check the ${n} for bones.`],
+  ['honey', () => 'Contains honey: never for a baby under 1, even baked.'],
+  ['honey maple sugar brownsugar jam chocchips', n => `Leave out the ${n} for under 2. They shouldn’t have added sugar.`],
+];
+/** What to change for a toddler, from the ingredients. */
+export function toddler(data, r) {
+  const keys = new Set(r.ing.map(i => i[0])), low = k => data.ing[k].n.split(/, (?=bone|peel|shred|grat)/)[0].toLowerCase().replace(/^(canned|frozen) /, '').replace(/, rinsed$/, '').replace(' fillets', '');
+  return TIPS.flatMap(([ks, say]) => { const hit = ks.split(' ').filter(k => keys.has(k)); return hit.length ? [say(list(hit.map(low)))] : []; });
 }
 
 // ---- amounts people can measure

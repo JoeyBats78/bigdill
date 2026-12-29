@@ -123,7 +123,7 @@ test('a full recipe book', () => {
 });
 
 // ---- My recipes
-import * as M from '../js/mine.js'; import fs0 from 'node:fs';
+import * as M from '../js/mine.js'; import * as R0 from '../js/recipes.js'; import fs0 from 'node:fs';
 const mb = JSON.parse(fs0.readFileSync(new URL('../data/recipes.json', import.meta.url))), L = s => M.line(mb, s), G = s => Math.round(M.grams(mb, L(s))?.g ?? -1);
 test('own recipes: amounts are read the way people write them', () => {
   for (const [s, k, g] of [['2 lbs chicken breast', 'chxbreast', 907], ['½ cup heavy cream', 'heavycream', 119], ['2 (6 oz) salmon fillets', 'salmon', 340], ['1 (15 oz) can black beans, drained', 'blackbeans', 255], ['2 x 400g tins chickpeas', 'chickpeas', 480], ['2T soy sauce', 'fullsoy', 32], ['1 lb 80/20 ground beef', 'beef80', 454], ['93/7 ground beef - 1 lb', 'beef93', 454], ['4 chicken breasts (about 2 lbs)', 'chxbreast', 907], ['1 cup + 2 tbsp flour', 'flour', 141], ['Chicken breast 500g', 'chxbreast', 500], ['Flour: 1 cup', 'flour', 125], ['1-2 tbsp olive oil', 'oliveoil', 20], ['1 cup/240ml milk', 'milk', 244], ['16 oz box penne', 'pasta', 454], ['1 inch piece ginger, grated', 'ginger', 15]]) { a.equal(L(s).k, k, s); a.equal(G(s), g, s); }
@@ -150,6 +150,14 @@ test('own recipes: allergens and labels stay careful', () => {
 test('own recipes: a light version is never counted as the full-fat one', () => {
   a.equal(L('1 oz light cream cheese').k, 'creamch'); a.equal(L('1 cup lite sour cream').k, 'sourcream'); a.equal(L('2 tbsp light butter').k, undefined); a.equal(L('12 oz shells').k, 'pasta'); a.equal(L('6 taco shells').k === 'pasta', false); a.equal(L('1/4 cup light brown sugar').k, 'brownsugar');
   a.equal(M.readPost(mb, 'Taco pasta\nPrep: 10 min | Cook: 20 min | Serves: 6\n1 lb shells').min, 30);
+});
+test('kid friendly: rules hold, and toddler tips fit the ingredients', () => {
+  const kids = mb.recipes.filter(r => r.tags.includes('kids')), tips = id => R0.toddler(mb, mb.recipes.find(r => r.id === id)).join(' ');
+  a.ok(kids.length >= 75, kids.length + ''); for (const m of ['breakfast', 'lunch', 'dinner', 'snack']) a.ok(kids.filter(r => r.m.includes(m)).length >= 15, m);
+  for (const r of kids) { a.ok(r.per.sod <= 700, r.id); for (const t of R0.toddler(mb, r)) a.ok(!/undefined|Not for under 4/.test(t), r.id + ': ' + t); if (r.ing.some(i => i[0] === 'honey')) a.match(tips(r.id), /baby under 1/, r.id); }
+  a.match(tips('kid-ricotta-pea-pasta'), /Squash peas/); a.match(tips('kid-fish-sticks'), /bones/); a.equal(tips('kid-buttery-noodles'), '');
+  for (const q of ['toddler', 'kid friendly dinner', 'kids pasta']) { const l = R0.find(mb, { q }).list; a.ok(l.length > 5 && l[0].tags.includes('kids'), q); }
+  const own = M.build(mb, { id: 'my-1', v: 1, n: 2, m: ['snack'], t: 'X', min: null, steps: [], kids: true, lines: [L('1 cup grapes'), L('1/4 cup almonds')] }); a.ok(own.tags.includes('kids')); const o = R0.toddler(mb, own).join(' '); a.match(o, /quarters/); a.match(o, /Not for under 4: almonds/);
 });
 test('own recipes: only safe web links', () => {
   a.equal(M.link('see https://www.instagram.com/reel/ABC/?igsh=MT&utm_source=x'), 'https://www.instagram.com/reel/ABC/'); a.equal(M.link('javascript:alert(1)'), ''); a.equal(M.link('https://u:p@evil.com/x'), ''); a.equal(M.link('2.5 cups of milk'), ''); a.equal(M.site('https://vm.tiktok.com/x'), 'TikTok');
