@@ -14,7 +14,9 @@ KEYS = ['cal', 'p', 'c', 'f', 'fib', 'sug', 'sod', 'fe']
 VOL = {'t': 1, 'T': 3, 'c': 48}
 WT = {'g': 1, 'oz': 28.35, 'lb': 453.6}
 ing = {}
-for line in (R/'recipes/ingredients.txt').read_text().splitlines():
+lines = lambda f: (R/'recipes'/f).read_text().splitlines()
+own = {x.split('|')[0] for x in lines('ingredients.txt')}  # more.txt is only for recipes people add themselves
+for line in lines('ingredients.txt') + lines('more.txt'):
     if not line or line[0] == '#': continue
     f = line.split('|')
     if len(f) != 7: bad.append(f'{f[0]}: {len(f)} columns'); continue
@@ -26,10 +28,20 @@ for line in (R/'recipes/ingredients.txt').read_text().splitlines():
         if len(hit) != 1: bad.append(f'{k}: {len(hit)} USDA matches for "{food}" {hit[:4]}'); continue
         i = usda[hit[0]]
     if k in ing: bad.append(f'{k}: listed twice')
+    if set(al.upper()) - set('MEFSTPWYN'): bad.append(f'{k}: allergens {al}')
     u = {}
     for x in filter(None, units.split(',')): a, b = x.split('='); u[a] = float(b)
     ing[k] = dict(name=name, food=cols[0][i], aisle=aisle, al=al, u=u, flags=flags, per=[num(5+j, i) for j in range(8)])
-    if k == 'beefbroth': ing[k]['per'][4] = 0  # USDA leaves fiber blank; clear broth has none
+    if k in ('beefbroth', 'fullbeefbroth'): ing[k]['per'][4] = 0  # USDA leaves fiber blank; clear broth has none
+also, said = {}, {}
+for line in lines('names.txt'):
+    if not line or line[0] == '#': continue
+    k, names = line.split(': ')
+    if k not in ing: bad.append(f'names.txt: no {k}')
+    for n in names.split(', '):
+        if n in said: bad.append(f'names.txt: "{n}" is {said[n]} and {k}')
+        said[n] = k
+    also[k] = names
 if bad: sys.exit('\n'.join(bad))
 
 def grams(k, q, unit):
@@ -43,6 +55,7 @@ def qty(s): return float(sum(Fraction(x) for x in s.split()))
 MEAL = dict(b='breakfast', l='lunch', d='dinner', s='snack')
 MEAT = dict(chicken=['chxbreast','chxthigh','gchx','rotis'], beef=['gbeef','flank','sirloin','stewbeef','chuck','roastbeef'], turkey=['gturkey','deliturkey','turkeybreast','turkeybacon','tsausage'],
             pork=['porktend','porkchop','bacon','sausage','ham','gpork','porkshould','kielbasa','chorizo','canbacon','prosciutto','pepperoni'], fish=['salmon','cod','tilapia','shrimp','tuna','trout','mahi','scallops','cansalmon','sardines','crab','clams'])
+MORE_MEAT = {'chicken ': 'wings drumsticks thighskin breastskin canchx'.split(), 'beef ': 'beef80 beef85 beef93 beef95 ribeye nystrip skirt shortribs hotdog'.split(), 'turkey ': ['turkey85', 'turkey99'], 'pork ': 'porkbelly salami baconbits'.split(), 'fish ': ['lobster', 'tunaoil']}
 # Words that name an ingredient: if the steps say it, the recipe has to list it.
 SAYS = {'garlic': 'garlic garlicpow', 'onions?': 'onion redonion scallion onionpow', 'honey': 'honey', 'maple': 'maple', 'lemons?': 'lemon', 'limes?': 'lime', '(?<!peanut )(?<!almond )butter': 'butter', 'yogurt': 'greek',
  'milk': 'milk coconutmilk almondmilk', 'broth': 'chxbroth vegbroth beefbroth', 'rice': 'brownrice whiterice ricecake ricenoodles ricevin ricepaper cauli', 'basil': 'basil drybasil', 'cilantro': 'cilantro', 'parsley': 'parsley', 'dill': 'dill pickle',
@@ -86,14 +99,14 @@ def recipe(block):
     if any(m > (240 if j == 5 else 150) for j, m in enumerate(miss)): e(f'missing nutrient data {miss}')
     # every ingredient should turn up in the steps, by any main word of its name
     text = ' '.join(steps).lower()
-    also = dict(pb='peanut butter', gbeef='patties', gturkey='patties', sirloin='steak|beef', flank='steak|beef', chuck='beef', porkshould='pork', turkeybreast='turkey', rotis='chicken', trout='trout', mahi='fish', tsausage='sausage', kielbasa='sausage', wwflour='flour', crab='crab', cansalmon='salmon', cod='fish', tilapia='fish', wwbread='toast',
+    word = dict(pb='peanut butter', gbeef='patties', gturkey='patties', sirloin='steak|beef', flank='steak|beef', chuck='beef', porkshould='pork', turkeybreast='turkey', rotis='chicken', trout='trout', mahi='fish', tsausage='sausage', kielbasa='sausage', wwflour='flour', crab='crab', cansalmon='salmon', cod='fish', tilapia='fish', wwbread='toast',
         cider='vinegar', redvin='vinegar', ricevin='vinegar', dijon='mustard', romaine='lettuce', muffin='muffin', popcorn='kernels', pasta='pasta', wwpasta='noodles',
         crumbs='crumbs', cheddar='chees', jack='chees', swiss='chees', mozz='chees', redpepper='peppers? ', greenpepper='peppers? ', blueberries='berries', strawberries='berries', egg='egg', parm='cheeses', creamch='cream cheese',
         chickpeas='chickpeas', blackbeans='beans', kidney='beans', whitebeans='beans', scallion='green onion', redonion='onion', oliveoil='the oil|with oil', mango='mango', enchilada='sauce')
     dull = set('canned ground fresh dried dry black green white whole wheat reduced sodium light lower plain large red rinsed boneless baby mixed frozen brown rolled extra firm smoked cubed'.split())
     for k, *_ in items:
         words = [w[:max(4, len(w) - 2)] for w in re.findall(r'[a-zñ]+', ing[k]['name'].lower()) if w not in dull]
-        pat = '|'.join(words + ([also[k]] if k in also else []))
+        pat = '|'.join(words + ([word[k]] if k in word else []))
         if not re.search(pat, text) and 'everything' not in text: e(f'steps never use {k}')
     for m in (mm for mm in re.findall(r'(\d+)°F', text)):
         if int(m) not in (145,160,165,195,300,325,350,375,400,425,450): e(f'odd temperature {m}')
@@ -127,7 +140,7 @@ def recipe(block):
         gap=[KEYS[j] for j in range(8) if miss[j] >= 15],  # USDA has no figure for part of this one
         per=dict(zip(KEYS, [round(v, 1) for v in per])), ing=items, steps=[s[2:] for s in steps]))
 for file in sorted((R/'recipes').glob('*.txt')):
-    if file.name == 'ingredients.txt': continue
+    if file.name in ('ingredients.txt', 'more.txt', 'names.txt'): continue
     block = []
     for line in file.read_text().splitlines() + ['@']:
         if line.startswith('#') or not line.strip(): continue
@@ -142,11 +155,17 @@ for i, a in enumerate(out):
         if len(x & y) / len(x | y) >= (.8 if min(len(x), len(y)) > 3 else .99): bad.append(f"{a['id']}: nearly the same as {b['id']}")
 if warn: print('CHECK\n' + '\n'.join(warn))
 if bad: sys.exit('\n'.join(bad))
-data = dict(ing={k: dict(n=v['name'], a=v['aisle'], food=v['food'], u={x: y for x, y in v['u'].items()}, al=v['al']) for k, v in ing.items() if k in used}, recipes=out)
+def entry(k, v):
+    e = dict(n=v['name'], a=v['aisle'], food=v['food'], u=v['u'], al=v['al'], per=v['per'])
+    mt = next((t for t, ks in list(MEAT.items()) + list(MORE_MEAT.items()) if k in ks), '') if 'x' in v['flags'] else ''
+    if mt: e['mt'] = mt.strip()  # kind of meat
+    if v['flags']: e['fl'] = v['flags']
+    return e
+data = dict(ing={k: entry(k, v) for k, v in ing.items() if k in used}, more={k: entry(k, v) for k, v in ing.items() if k not in used}, also=also, recipes=out)
 (R/'data/recipes.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 if '-v' in sys.argv:
     for r in out: print(f"{r['t'][:42]:42} {r['per']['cal']:5.0f} cal {r['per']['p']:4.0f}p {r['per']['c']:4.0f}c {r['per']['f']:4.0f}f {r['per']['fib']:4.0f}fib {r['per']['sod']:5.0f}na {r['al']:6}{r['chk']:7}", *r['tags'])
 from collections import Counter
 print(len(out), 'recipes;', dict(Counter(t for r in out for t in r['tags'] + r['m'])))
 print('blank in USDA:', *[f'{k}:' + ','.join(KEYS[j] for j, v in enumerate(ing[k]['per']) if v is None) for k in ing if None in ing[k]['per']])
-print('unused ingredients:', *[k for k in ing if k not in used])
+print('unused ingredients:', *[k for k in own if k in ing and k not in used])

@@ -1,4 +1,4 @@
-// node tests/e2e.cjs [screenshot folder]   Starts its own server. Flows run side by side in separate phone-sized browsers.
+// node tests/e2e.cjs [screenshot folder] [words in a flow's name]   Starts its own server. Flows run side by side in separate phone-sized browsers.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), a = require('assert/strict');
 const root = path.join(__dirname, '..'), out = process.argv[2], T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
 const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, b) => e ? r.writeHead(404).end() : r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }).end(b)); });
@@ -7,6 +7,7 @@ const seeded = JSON.stringify({ v: 1, foods: {}, log: {}, weights: {}, water: {}
 (async () => {
   await new Promise(r => srv.listen(0, r)); const url = `http://localhost:${srv.address().port}/`, b = await chromium.launch(); let bad = 0;
   const flow = async (name, fn, { seed = seeded, init, w = 412, sw } = {}) => {
+    if (process.argv[3] && !name.includes(process.argv[3])) return;
     const c = await b.newContext({ viewport: { width: w, height: 892 }, deviceScaleFactor: out ? 2 : 1, hasTouch: true, isMobile: true, acceptDownloads: true, serviceWorkers: sw ? 'allow' : 'block' }), p = await c.newPage(), errs = [];
     p.setDefaultTimeout(15000); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && !/ERR_|404/.test(m.text()) && errs.push(m.text()));
     if (seed) await p.addInitScript(s => { if (!localStorage.getItem('bigdill.v1')) localStorage.setItem('bigdill.v1', s); }, seed); if (init) await p.addInitScript(init);
@@ -97,8 +98,28 @@ const seeded = JSON.stringify({ v: 1, foods: {}, log: {}, weights: {}, water: {}
       await p.click('text="No"'); await p.waitForSelector('text=one at a time'); await shot('walmart-trouble'); await p.click('text="Add Lemons"'); a.match((await opened()).at(-1), /items=41752773_2$/); await p.goto(url + '#list'); await p.click('text=/Shop \\d+ items/'); await p.click('text=Add 2 to Walmart cart'); await p.click('text="Yes"'); await p.waitForSelector('h2:text("Sent to Walmart")');
       await p.reload(); await p.waitForSelector('text=Send these again'); a.equal(await p.locator('[data-a=wmsend]').count(), 0); await p.goto(url + '#list'); await p.click('[data-a=newlist]'); await p.goto(url + '#recipe/beef-tacos'); await p.goto(url + '#recipe/lemon-herb-chicken'); await p.click('[data-a=tolist]'); await p.goto(url + '#walmart'); await p.waitForSelector('text=Add 3 to Walmart cart');
     }, { init: () => { window.__open = []; window.open = u => { window.__open.push(u); }; } }),
+    flow('my recipes', async (p, shot) => {
+      const link = 'https://www.instagram.com/reel/ABC123/', cap = 'Gochujang Chicken Bowls 🔥\nSave this!\n\nIngredients:\n- 1.5 lb chicken thighs\n- 2 tbsp gochujang\n- 2 cups cooked rice\n- olive oil\n- 1 cup shredded cheddar\n- 1 tsp garlic powder\n\nInstructions:\n1. Toss the chicken in the sauce.\n2. Air fry 15 minutes.\n\n#dinner';
+      await p.goto(url + '#meals'); await p.click('text="My recipes"'); await p.waitForSelector('text=From Instagram'); await shot('mine-empty');
+      await p.goto(`${url}?st=Reel&sx=${encodeURIComponent('Look ' + link + '?igsh=abc')}`); await p.waitForSelector('h1:text("Add a recipe")'); a.equal(await p.inputValue('#pl'), link); a.equal(await p.evaluate(() => location.search), '');
+      await p.reload(); await p.waitForSelector('#pl'); a.equal(await p.inputValue('#pl'), link); await p.fill('#pt', cap); await shot('mine-post'); await p.click('text="Next"');
+      await p.waitForSelector('h1:text("Check your recipe")'); await p.waitForSelector('text="Is this right?"', { timeout: 40000 }); a.equal(await p.inputValue('[data-d=t]'), 'Gochujang Chicken Bowls'); a.equal(await p.locator('.ln').count(), 6); await shot('mine-check');
+      await p.click('text="Save recipe"'); await p.waitForSelector('text=How many does it serve?'); await p.fill('#dn', '4'); await p.waitForSelector('text="For 1 serving"');
+      await p.click('.ln >> text="olive oil"'); await shot('mine-line'); await p.fill('#lr', '2 tbsp olive oil'); await p.press('#lr', 'Tab'); await p.waitForFunction(() => /Olive oil, 2\d g/.test(document.querySelector('main').textContent)); await p.reload(); await p.waitForSelector('text="2 tbsp olive oil"');
+      await p.click('.ln >> text="2 tbsp gochujang"'); await p.click('[data-a=lnyes]'); await p.waitForFunction(() => !document.querySelector('.ln.odd')); await p.fill('#la', 'salt and pepper'); await p.press('#la', 'Enter'); await p.waitForSelector('text="How much?"'); a.equal(await p.locator('.ln').count(), 8); await p.click('.ln >> text="salt"'); await p.fill('#lg', '3'); await p.press('#lg', 'Tab'); await p.waitForFunction(() => !document.querySelector('.ln.odd'));
+      await p.click('text="Save recipe"'); await p.waitForSelector('h1:text("Gochujang Chicken Bowls")'); a.equal(await p.getAttribute('a.card', 'href'), link); a.match(await p.getAttribute('a.card', 'rel'), /noopener/); await p.waitForSelector('text=instagram.com/reel/ABC123'); await p.waitForSelector('text="1½ lb"'); await p.waitForTimeout(300); await shot('mine-recipe');
+      const cal = +(await p.locator('.facts b').first().textContent()).replace(/\D/g, ''); a.ok(cal > 350 && cal < 700, 'calories ' + cal); await p.click('[data-a=tolist]'); await p.click('text="Log this meal"'); await p.click('[data-a=log]'); await p.goto(url + '#today'); await p.waitForSelector('text=Gochujang Chicken Bowls');
+      await p.goto(url + '#list'); await p.waitForSelector('text=Gochujang'); await shot('mine-list'); await p.goto(url + '#meals'); await p.fill('#rq', 'gochujang chicken'); await p.waitForSelector('.rec >> text="Gochujang Chicken Bowls"');
+      await p.click('.rec >> text="Gochujang Chicken Bowls"'); await p.click('[data-a=editmine]'); await p.waitForSelector('h1:text("Change recipe")'); await p.fill('[data-d=t]', 'My <b>Bowls</b>'); await p.click('text="Save recipe"'); await p.waitForSelector('h1:text("My <b>Bowls</b>")'); await p.goto(url + '#mine'); await p.waitForSelector('.rec'); await shot('mine-full');
+      await p.click('.rec'); await p.click('[data-a=editmine]'); await p.click('[data-a=delmine]'); await p.waitForSelector('text=From Instagram'); a.equal((await store(p)).list.meals.length, 0); await p.click('#toast >> text=Undo'); await p.waitForSelector('.rec'); a.equal((await store(p)).mine.length, 1);
+      await p.goto(url + '#today'); await p.waitForSelector('text=Gochujang Chicken Bowls'); // logged days keep what was eaten
+      // the allergy filter hides it, and a backup brings it back
+      await p.goto(url + '#goal'); const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-a=backup]')]), file = await dl.path();
+      await p.evaluate(() => { const d = JSON.parse(localStorage['bigdill.v1']); d.allergy = { on: true, set: 'M' }; localStorage['bigdill.v1'] = JSON.stringify(d); }); await p.goto(url + '?a=1#meals'); await p.waitForSelector('.rec'); await p.fill('#rq', 'my bowls'); await p.waitForTimeout(400); a.equal(await p.locator('.rec', { hasText: 'My <b>Bowls' }).count(), 0);
+      await p.evaluate(() => localStorage.clear()); await p.goto(url + '?a=2#goal'); const [ch] = await Promise.all([p.waitForEvent('filechooser'), p.click('[data-a=restore]')]); await ch.setFiles(file); await p.waitForSelector('text=Backup loaded'); await p.goto(url + '#mine'); await p.click('.rec'); a.equal(await p.getAttribute('a.card', 'href'), link);
+    }),
     flow('opens data saved before Walmart', async p => {
-      await p.goto(url + '#recipe/beef-tacos'); await p.click('[data-a=tolist]'); await p.evaluate(() => { for (const k of Object.keys(localStorage)) { const v = JSON.parse(localStorage[k]); if (v?.list) { delete v.wm; localStorage[k] = JSON.stringify(v); } } });
+      await p.goto(url + '#recipe/beef-tacos'); await p.click('[data-a=tolist]'); await p.evaluate(() => { for (const k of Object.keys(localStorage)) { const v = JSON.parse(localStorage[k]); if (v?.list) { delete v.wm; delete v.mine; delete v.draft; localStorage[k] = JSON.stringify(v); } } });
       await p.goto(url + '?old=1#list'); await p.click('text=/Shop \\d+ items/'); await p.click('[data-a=wmfind] >> nth=0'); await p.waitForSelector('#wl');
     }, { init: () => { window.open = () => {}; } }),
     flow('works offline', async (p, shot, c) => {

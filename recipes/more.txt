@@ -1,0 +1,138 @@
+# Foods that only recipes people add themselves use. Same columns as ingredients.txt.
+wholemilk|Whole milk|Milk, whole|Dairy and eggs|M|c=244,T=15|
+skimmilk|Skim milk|Milk, fat free (skim)|Dairy and eggs|M|c=244,T=15|
+onemilk|1% milk|Milk, low fat (1%)|Dairy and eggs|M|c=244,T=15|
+oatmilk|Oat milk|Oat milk|Dairy and eggs|w|c=244,T=15|
+soymilk|Soy milk, unsweetened|Soy milk, unsweetened|Dairy and eggs|Y|c=244,T=15|
+heavycream|Heavy cream|Cream, fluid, heavy whipping|Dairy and eggs|M|c=238,T=15|
+whippedcream|Whipped cream, from a can|Cream, whipped, cream topping, pressurized|Dairy and eggs|M|c=60,T=3|
+whippedtop|Whipped topping|Whipped topping|Frozen|M|c=75,T=4.7|
+evapmilk|Evaporated milk|Milk, evaporated, whole|Pantry|M|c=252,T=15.8,can=354|
+condmilk|Sweetened condensed milk|Milk, canned, condensed, sweetened|Pantry|M|c=306,T=19.1,can=397|
+fullsour|Sour cream|Cream, sour, cultured|Dairy and eggs|M|c=230,T=14.4|
+fullcreamch|Cream cheese|Cheese, cream|Dairy and eggs|M|c=232,T=14.5|
+fullmayo|Mayonnaise|Mayonnaise, regular|Pantry|Ey|c=220,T=13.8|
+fullsoy|Soy sauce|Soy sauce|Pantry|WY|c=255,T=16,t=5.3|
+teriyaki|Teriyaki sauce|Teriyaki sauce|Pantry|WY|T=16|
+fullgreek|Greek yogurt, plain whole milk|Yogurt, Greek, plain, whole milk|Dairy and eggs|M|c=245,T=15|
+lowgreek|Greek yogurt, plain low fat|Yogurt, Greek, plain, lowfat|Dairy and eggs|M|c=245,T=15|
+yogurt|Plain yogurt, whole milk|Yogurt, plain, whole milk|Dairy and eggs|M|c=245,T=15|
+fullricotta|Ricotta, whole milk|Cheese, ricotta, whole milk|Dairy and eggs|M|c=246,T=15|
+fullcottage|Cottage cheese, 4%|Cheese, cottage, creamed, large or small curd|Dairy and eggs|M|c=225,T=14|
+american|American cheese|Cheese, American|Dairy and eggs|My|c=113,e=21|
+gouda|Gouda|Cheese, gouda|Dairy and eggs|M|c=113,e=21|
+gruyere|Gruyère|Cheese, gruyere|Dairy and eggs|M|c=108,e=28|
+brie|Brie|Cheese, brie|Dairy and eggs|M|c=144,e=28|
+colbyjack|Colby Jack|Cheese, Colby Jack|Dairy and eggs|M|c=113,T=7,e=21|
+mexcheese|Mexican blend cheese|Cheese, Mexican blend|Dairy and eggs|M|c=113,T=7|
+quesofresco|Queso fresco|Cheese, fresh, queso fresco|Dairy and eggs|M|c=122,T=7.6|
+cotija|Cotija|Queso cotija|Dairy and eggs|M|c=100,T=6.2|
+velveeta|Velveeta|KRAFT VELVEETA Pasteurized Process Cheese Spread|Dairy and eggs|My||
+yolk|Egg yolks|Egg, yolk, raw, fresh|Dairy and eggs|E|e=17|
+unsalted|Unsalted butter|Butter, without salt|Dairy and eggs|M|T=14.2,t=4.7|
+ghee|Ghee|Ghee, clarified butter|Pantry|M|T=14,t=4.7|
+lard|Lard|Lard|Pantry||T=12.8|x
+coconutoil|Coconut oil|Oil, coconut|Pantry||T=13.6,t=4.5|
+avocadooil|Avocado oil|Oil, avocado|Pantry||T=14,t=4.5|
+vegoil|Vegetable oil|Vegetable oil, NFS|Pantry||T=14,t=4.5,c=218|
+beef80|Ground beef, 80% lean|Beef, ground, 80% lean meat / 20% fat, raw|Meat and fish|||x
+beef85|Ground beef, 85% lean|Beef, ground, 85% lean meat / 15% fat, raw|Meat and fish|||x
+beef93|Ground beef, 93% lean|Beef, ground, 93% lean meat / 7% fat, raw|Meat and fish|||x
+beef95|Ground beef, 95% lean|Beef, ground, 95% lean meat / 5% fat, raw|Meat and fish|||x
+turkey85|Ground turkey, 85% lean|Turkey, ground, 85% lean, 15% fat, raw|Meat and fish|||x
+turkey99|Ground turkey, 99% fat free|Turkey, ground, fat free, raw|Meat and fish|||x
+ribeye|Ribeye steak|Beef, rib eye steak, boneless, lip off, separable lean and fat, trimmed to 0" fat, choice, raw|Meat and fish|||x
+nystrip|New York strip steak|Beef, short loin, top loin, steak, separable lean and fat, trimmed to 1/8" fat, all grades, raw|Meat and fish|||x
+skirt|Skirt steak|Beef, plate steak, boneless, outside skirt, separable lean and fat, trimmed to 0" fat, choice, raw|Meat and fish|||x
+shortribs|Beef short ribs, boneless|Beef, chuck, short ribs, boneless, separable lean and fat, trimmed to 0" fat, choice, raw|Meat and fish|||x
+porkbelly|Pork belly|Pork, fresh, belly, raw|Meat and fish|||x
+wings|Chicken wings|Chicken, broilers or fryers, wing, meat and skin, raw|Meat and fish||e=107|x
+drumsticks|Chicken drumsticks|Chicken, broilers or fryers, drumstick, meat and skin, raw|Meat and fish||e=133|x
+thighskin|Chicken thighs, with skin|Chicken, broilers or fryers, thigh, meat and skin, raw|Meat and fish||e=193|x
+breastskin|Chicken breast, with skin|Chicken, broilers or fryers, breast, meat and skin, raw|Meat and fish|||x
+canchx|Canned chicken|Chicken, canned, meat only, with broth|Pantry||can=142|x
+lobster|Lobster|Crustaceans, lobster, northern, raw|Meat and fish|S||x
+hotdog|Hot dogs|Hot dog, beef|Meat and fish|myw|e=57|x
+salami|Salami|Salami, NFS|Meat and fish|myw|e=28|x
+baconbits|Bacon bits|Bacon bits|Pantry|yw|T=7|x
+tunaoil|Canned tuna in oil|Fish, tuna, light, canned in oil, drained solids|Pantry|Fy|can=113|x
+silkentofu|Silken tofu|MORI-NU, Tofu, silken, soft|Produce|Y||
+almondflour|Almond flour|Nuts, almonds, blanched|Pantry|Tp|c=100,T=6.3|
+breadflour|Bread flour|Wheat flour, white, bread, enriched|Pantry|W|c=130,T=8|
+selfrising|Self-rising flour|Wheat flour, white, all-purpose, self-rising, enriched|Pantry|W|c=125,T=8|
+oatflour|Oat flour|Oat flour, partially debranned|Pantry|w|c=104,T=6.5|
+panko|Panko breadcrumbs|Bread, crumbs, dry, grated, plain|Pantry|Wmyen|c=60,T=3.8|
+powsugar|Powdered sugar|Sugars, powdered|Pantry||c=120,T=8,t=2.5|
+agave|Agave syrup|Sweetener, syrup, agave|Pantry||c=330,T=20.7,t=6.9|
+cornsyrup|Corn syrup|Syrups, corn, light|Pantry||c=341,T=22|
+molasses|Molasses|Molasses|Pantry||c=337,T=20|
+stevia|Stevia or monk fruit sweetener|Sugar substitute, monk fruit, powder|Pantry||t=0.5|
+whey|Whey protein powder|Nutritional powder mix, protein, NFS|Pantry|My|e=31,T=8,c=96|
+gelatin|Unsweetened gelatin|Gelatins, dry powder, unsweetened|Pantry||T=9,t=3,e=7|x
+yeast|Active dry yeast|Leavening agents, yeast, baker's, active dry|Pantry||t=3.1,T=9.4,e=7.2|
+tartar|Cream of tartar|Leavening agents, cream of tartar|Spices||t=3|
+ranch|Ranch dressing|Salad dressing, ranch dressing, regular|Pantry|MEy|c=240,T=15|
+caesar|Caesar dressing|Caesar dressing|Pantry|MFEyw|c=235,T=14.7|x
+italiandr|Italian dressing|Salad dressing, italian dressing, commercial, regular|Pantry|y|T=14.7,c=235|
+honeymustard|Honey mustard dressing|Honey mustard dressing|Pantry|e|c=250,T=15.6|h
+buffalo|Buffalo sauce|Buffalo sauce|Pantry|m|c=256,T=16|
+alfredo|Alfredo sauce|Alfredo sauce|Pantry|Mew|c=260,T=16|
+tomsauce|Canned tomato sauce|Tomato products, canned, sauce|Pantry||c=245,T=15.3,can=425|
+pizzasauce|Pizza sauce|Sauce, pizza, canned, ready-to-serve|Pantry|m|c=252,T=15.8|
+fullchxbroth|Chicken broth|Soup, chicken broth, ready-to-serve|Pantry|wym|c=249,can=411|x
+fullbeefbroth|Beef broth|Soup, beef broth, cubed, prepared with water|Pantry|wym|c=240,can=411|x
+bouillon|Chicken bouillon cubes|Soup, chicken broth cubes, dry|Pantry|wymse|e=4.8|x
+bouillonpow|Chicken bouillon powder|Soup, chicken broth or bouillon, dry|Pantry|wymse|t=2|x
+beefbouillon|Beef bouillon cubes|Soup, beef broth, cubed, dry|Pantry|wyme|e=3.6|x
+creamchx|Condensed cream of chicken soup|Soup, cream of chicken, canned, condensed|Pantry|MWye|c=252,can=305|x
+creammush|Condensed cream of mushroom soup|Soup, cream of mushroom, canned, condensed|Pantry|MWye|c=252,can=305|
+tacoseas|Taco seasoning|Seasoning mix, dry, taco, original|Spices|wmy|t=2.85,T=8.5|
+poultryseas|Poultry seasoning|Spices, poultry seasoning|Spices||t=1.5,T=4.4|
+italianseas|Italian seasoning|Spices, oregano, dried|Spices||t=1,T=3|
+bay|Bay leaves|Spices, bay leaf|Spices||e=0.2|
+drydill|Dried dill|Spices, dill weed, dried|Spices||t=1,T=3.1|
+dryparsley|Dried parsley|Spices, parsley, dried|Spices||t=0.5,T=1.6|
+cardamom|Cardamom|Spices, cardamom|Spices||t=2,T=5.8|
+cloves|Ground cloves|Spices, cloves, ground|Spices||t=2.1|
+whitepepper|White pepper|Spices, pepper, white|Spices||t=2.4|
+pumpkinspice|Pumpkin pie spice|Spices, pumpkin pie spice|Spices||t=1.7,T=5.6|
+mustardseed|Ground mustard|Spices, mustard seed, ground|Spices||t=2|
+whitewine|White wine|Alcoholic beverage, wine, table, white|Pantry||c=235,T=14.7|
+redwine|Red wine|Alcoholic beverage, wine, table, red|Pantry||c=235,T=14.7|
+beer|Beer|Beer|Pantry|W|c=240,can=360,e=360|
+marshmallows|Mini marshmallows|Candies, marshmallows|Pantry||c=50,T=3.1|x
+graham|Graham crackers|Graham crackers|Pantry|Wym|e=15,c=84|h
+oreo|Oreo cookies|Cookie, chocolate sandwich|Pantry|WYm|e=11|
+nutella|Chocolate hazelnut spread|Chocolate hazelnut spread|Pantry|TMYpw|T=20|
+milkchoc|Milk chocolate|Candies, milk chocolate|Pantry|MYtpw|c=168,T=10.5|
+whitechoc|White chocolate chips|Candies, white chocolate|Pantry|MYtpw|c=170,T=10.6|
+coconutcream|Sweetened coconut cream|Nuts, coconut cream, canned, sweetened|Pantry||c=296,T=19|
+hotdogbun|Hot dog buns|Roll, white, hot dog bun|Bakery|Wmyen|e=45|
+whitebun|Burger buns|Roll, white, hamburger bun|Bakery|Wmyen|e=52|
+brioche|Brioche|Brioche|Bakery|WMEyn|e=60|
+whitepita|Pitas|Bread, pita, white, enriched|Bakery|Wyn|e=60|
+whitemuffin|English muffins|Muffin, English|Bakery|Wmy|e=58|
+whitebagel|Bagels|Bagel|Bakery|Wyn|e=105|
+biscuitdough|Refrigerated biscuit dough|Biscuits, plain or buttermilk, refrigerated dough, higher fat|Dairy and eggs|Wmy|e=58|
+puffpastry|Puff pastry|Puff pastry, frozen, ready-to-bake|Frozen|Wym|e=245|
+saltines|Saltine crackers|Crackers, saltine|Pantry|Wmyn|e=3,c=50|
+ritz|Butter crackers (Ritz)|Crackers, butter (Ritz)|Pantry|Wmyn|e=3,c=60|
+cornflakes|Corn flakes|Cereal, corn flakes, plain|Pantry|w|c=30|
+shallot|Shallots|Shallots, raw|Produce||e=40,T=10,c=160|
+serrano|Serrano peppers|Peppers, serrano, raw|Produce||e=6.1,c=105|
+canpine|Canned pineapple|Pineapple, canned, juice pack|Pantry||c=245,can=432|
+frozenspin|Frozen spinach|Spinach, frozen, chopped or leaf, unprepared|Frozen||c=156|
+mixedveg|Frozen mixed vegetables|Vegetables, mixed, frozen, unprepared|Frozen||c=140|
+fries|Frozen French fries|Potatoes, french fried, steak fries, salt added in processing, frozen, as purchased|Frozen|wmy||
+hazelnuts|Hazelnuts|Nuts, hazelnuts or filberts|Pantry|Tp|c=135,T=8|
+macadamia|Macadamia nuts|Nuts, macadamia nuts, raw|Pantry|Tp|c=134,T=8.4|
+pinenuts|Pine nuts|Nuts, pine nuts, dried|Pantry|Tp|c=135,T=8.4|
+relish|Sweet pickle relish|Pickle relish, sweet|Pantry||T=15|
+guac|Guacamole|Guacamole, NFS|Produce||T=15,c=240|
+cransauce|Cranberry sauce|Cranberry sauce, canned, sweetened|Pantry||c=277|
+applecider|Apple cider|Apple cider|Produce||c=248|
+coffee|Brewed coffee|Coffee, brewed|Pantry||c=240,T=15|
+espresso|Espresso|Coffee, espresso|Pantry||c=240,T=15,e=30|
+bakedbeans|Baked beans|Baked beans|Pantry|wy|c=260,can=454|x
+canolaspray|Cooking spray|Oil, PAM cooking spray, original|Pantry|y|e=0.3,t=4.5|
+water|Water|Water, tap|Pantry||c=237,T=14.8,t=4.9,e=240|

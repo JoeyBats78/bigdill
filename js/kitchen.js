@@ -1,6 +1,7 @@
 // What you have, what you can make with it, and what's left to buy. No page code here.
 import { words, risk, frac, EACH } from './recipes.js';
-export const AISLES = [['Produce', 'var(--l)'], ['Meat and fish', '#FFD9CF'], ['Dairy and eggs', '#E8DDFF'], ['Bakery', '#FFEFB0'], ['Frozen', '#D3EEFF'], ['Pantry', '#FFEFB0'], ['Spices', '#FFD9CF']];
+import { amountText } from './mine.js';
+export const AISLES = [['Produce', 'var(--l)'], ['Meat and fish', '#FFD9CF'], ['Dairy and eggs', '#E8DDFF'], ['Bakery', '#FFEFB0'], ['Frozen', '#D3EEFF'], ['Pantry', '#FFEFB0'], ['Spices', '#FFD9CF'], ['Other', '#fff']];
 export const BASICS = 'salt pepper oliveoil canola butter garlic onion honey brownsugar flour cornstarch soy dijon ketchup chilipow cumin paprika oregano garlicpow cinnamon'.split(' ');
 // Things that stand in for each other without adding a main allergen or needing a hotter safe temperature
 // (so never ground turkey for beef: those steps say 160°F and turkey needs 165°F).
@@ -46,7 +47,7 @@ export function parse(data, text) {
 // ---- matching recipes
 /** What a recipe still needs. One thing you have can stand in for one missing thing, never for two. */
 export function match(r, kit) {
-  const need = r.ing.map(i => i[0]), used = new Set(need), miss = [], swaps = [];
+  const need = [...new Set(r.ing.map(i => i[0]))], used = new Set(need), miss = [], swaps = [];
   for (const k of need) { if (kit.includes(k)) continue; const s = group[k]?.find(x => kit.includes(x) && !used.has(x)); if (s) { used.add(s); swaps.push([k, s]); } else miss.push(k); }
   return { r, miss, swaps, total: need.length, have: need.length - miss.length };
 }
@@ -86,9 +87,9 @@ export const shopName = n => n.replace(/, (rinsed|shredded|crumbled|cubed|grated
 /** Everything the chosen meals need, added together, by aisle. meals: [{ id, n }] where n is servings. */
 export function shopping(data, meals) {
   const need = {};
-  for (const { id, n } of meals) { const r = data.recipes.find(x => x.id === id); if (!r) continue; for (const [k, , unit, g] of r.ing) { const x = need[k] ||= { k, g: 0, units: [], from: [] }; x.g += g * n / r.n; x.units.push(unit); x.from.push(r.t); } }
+  for (const { id, n } of meals) { const r = data.recipes.find(x => x.id === id); if (!r) continue; for (const [k, , unit, g, own] of r.ing) { const x = need[k] ||= { k, g: 0, units: [], from: [], say: [] }; if (!g && own) x.say.push(amountText(own.l, n / r.n)); x.g += g * n / r.n; x.units.push(unit); x.from.push(r.t); } }
   const order = AISLES.map(a => a[0]);
-  return Object.values(need).map(x => ({ ...x, n: shopName(data.ing[x.k].n), a: data.ing[x.k].a, qty: buy(data.ing[x.k], x.k, x.g, x.units) })).sort((a, b) => order.indexOf(a.a) - order.indexOf(b.a) || a.n.localeCompare(b.n));
+  return Object.values(need).map(x => ({ ...x, n: shopName(data.ing[x.k].n), a: data.ing[x.k].a, qty: x.g ? buy(data.ing[x.k], x.k, x.g, x.units) : x.say.join(' + ') })).sort((a, b) => order.indexOf(a.a) - order.indexOf(b.a) || a.n.localeCompare(b.n));
 }
 /** Something you have that would do instead. */
 export const standIn = (k, kit) => group[k]?.find(x => x !== k && kit.includes(x));

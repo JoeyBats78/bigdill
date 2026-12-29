@@ -1,0 +1,378 @@
+# What people call things in the recipes they save. id: phrase, phrase
+# Plain names mean the regular version ("soy sauce" is not the reduced sodium one).
+fullsoy: soy sauce, light soy sauce, dark soy sauce, tamari, shoyu
+soy: low sodium soy sauce, less sodium soy sauce, lite soy sauce
+fullmayo: mayo, mayonnaise, kewpie mayo, kewpie, japanese mayo, duke mayo
+mayo: light mayo, lite mayo, low fat mayo
+fullsour: sour cream, full fat sour cream
+sourcream: reduced fat sour cream, low fat sour cream, light sour cream
+fullcreamch: cream cheese, full fat cream cheese, philadelphia cream cheese
+creamch: reduced fat cream cheese, low fat cream cheese, neufchatel, 1/3 fat cream cheese
+heavycream: heavy cream, heavy whipping cream, whipping cream, double cream, cream, thickened cream
+whippedtop: cool whip, whipped topping
+whippedcream: whipped cream, whip cream
+wholemilk: whole milk, full fat milk
+skimmilk: skim milk, nonfat milk, fat free milk
+onemilk: 1% milk, low fat milk
+milk: milk, 2% milk, reduced fat milk, dairy milk
+almondmilk: almond milk, unsweetened almond milk, nut milk
+coconutmilk: coconut milk, full fat coconut milk, canned coconut milk
+condmilk: condensed milk, sweetened condensed milk
+evapmilk: evaporated milk
+greek: greek yogurt, nonfat greek yogurt, non fat greek yogurt, fat free greek yogurt, 0% greek yogurt, plain greek yogurt, skyr
+fullgreek: full fat greek yogurt, whole milk greek yogurt, 5% greek yogurt
+lowgreek: low fat greek yogurt, 2% greek yogurt
+yogurt: yogurt, plain yogurt, natural yogurt, full fat yogurt
+fullricotta: ricotta, ricotta cheese, whole milk ricotta, full fat ricotta
+ricotta: part skim ricotta, low fat ricotta, light ricotta
+cottage: low fat cottage cheese, 2% cottage cheese, light cottage cheese
+fullcottage: cottage cheese, full fat cottage cheese, 4% cottage cheese
+cheddar: cheddar, cheddar cheese, sharp cheddar, sharp cheddar cheese, shredded cheese, cheese
+mozz: mozzarella, mozzarella cheese, part skim mozzarella, low moisture mozzarella
+freshmozz: fresh mozzarella, mozzarella ball, burrata, mozzarella pearl, bocconcini
+parm: parmesan, parmesan cheese, parmigiano reggiano, parm, parmigiano, pecorino, pecorino romano
+feta: feta, feta cheese
+goat: goat cheese
+swiss: swiss, swiss cheese
+provolone: provolone, provolone cheese
+blue: blue cheese, gorgonzola, gorgonzola cheese
+american: american cheese
+gouda: gouda, smoked gouda, gouda cheese
+gruyere: gruyere, gruyere cheese
+brie: brie, brie cheese
+jack: monterey jack, monterey jack cheese, pepper jack, pepper jack cheese, pepperjack
+colbyjack: colby jack, colby jack cheese, colby, colby cheese
+mexcheese: mexican cheese, mexican blend cheese, mexican cheese blend, mexican style cheese, fiesta blend cheese, taco cheese, fiesta cheese
+quesofresco: queso fresco
+cotija: cotija, cotija cheese
+velveeta: velveeta, velveeta cheese
+butter: butter, salted butter
+unsalted: unsalted butter
+ghee: ghee, clarified butter
+oliveoil: olive oil, extra virgin olive oil, evoo, virgin olive oil, light olive oil
+canola: canola oil, neutral oil
+vegoil: oil, vegetable oil, cooking oil, sunflower oil, peanut oil, frying oil, grapeseed oil
+coconutoil: coconut oil
+avocadooil: avocado oil
+sesameoil: sesame oil, toasted sesame oil
+canolaspray: cooking spray, oil spray, olive oil spray, avocado oil spray, nonstick spray, non stick spray, spray oil, nonstick cooking spray, spray
+chxbreast: chicken breast, chicken, breast, chicken tenderloin, chicken tender, boneless skinless chicken breast, chicken cutlet, raw chicken
+chxthigh: chicken thigh, boneless chicken thigh, boneless skinless chicken thigh
+thighskin: bone in chicken thigh, skin on chicken thigh, bone in skin on chicken thigh
+breastskin: bone in chicken breast, skin on chicken breast
+rotis: cooked chicken, shredded chicken, rotisserie chicken, leftover chicken, cooked chicken breast, cooked shredded chicken, pulled chicken, grilled chicken
+canchx: canned chicken
+wings: chicken wing, wing
+drumsticks: chicken drumstick, drumstick
+gchx: ground chicken, chicken mince
+gturkey: ground turkey, lean ground turkey, turkey mince, 93/7 ground turkey, 93% lean ground turkey, turkey
+turkey85: 85/15 ground turkey, 85% lean ground turkey
+turkey99: 99/1 ground turkey, 99% lean ground turkey, 99% fat free ground turkey, extra lean ground turkey
+deliturkey: deli turkey, sliced turkey, turkey slice, turkey breast deli meat
+turkeybreast: turkey breast, turkey cutlet
+beef80: ground beef, beef mince, minced beef, 80/20 ground beef, 80% lean ground beef, ground chuck, beef
+beef85: 85/15 ground beef, 85% lean ground beef
+gbeef: lean ground beef, 90/10 ground beef, 90% lean ground beef, lean beef mince
+beef93: 93/7 ground beef, 93% lean ground beef
+beef95: 95/5 ground beef, 96/4 ground beef, 95% lean ground beef, extra lean ground beef, 96% lean ground beef
+sirloin: sirloin, sirloin steak, top sirloin, steak, steak tip, sirloin tip
+flank: flank steak
+skirt: skirt steak
+ribeye: ribeye, ribeye steak, rib eye, rib eye steak, shaved ribeye, shaved steak
+nystrip: new york strip, ny strip, strip steak, new york strip steak
+stewbeef: stew meat, beef stew meat, stewing beef
+chuck: chuck roast, beef chuck, beef chuck roast, beef roast, pot roast, chuck
+shortribs: short rib, beef short rib
+gpork: ground pork, pork mince
+porkchop: pork chop, boneless pork chop, pork loin chop, pork loin
+porktend: pork tenderloin
+porkshould: pork shoulder, pork butt, boston butt
+porkbelly: pork belly
+bacon: bacon, thick cut bacon, streaky bacon
+baconbits: bacon bit
+turkeybacon: turkey bacon
+canbacon: canadian bacon
+sausage: italian sausage, sausage, hot italian sausage, mild italian sausage, sweet italian sausage, ground sausage, breakfast sausage, pork sausage
+tsausage: turkey sausage, chicken sausage, italian turkey sausage
+kielbasa: kielbasa, smoked sausage, andouille, andouille sausage
+chorizo: chorizo, mexican chorizo
+ham: ham, deli ham, diced ham, cooked ham
+hotdog: hot dog, frankfurter
+salami: salami, genoa salami
+pepperoni: pepperoni, pepperoni slice, mini pepperoni
+prosciutto: prosciutto
+glamb: ground lamb, lamb, lamb mince
+salmon: salmon, salmon fillet, atlantic salmon
+cansalmon: canned salmon
+cod: cod, cod fillet, white fish, white fish fillet, halibut, haddock
+tilapia: tilapia, tilapia fillet
+shrimp: shrimp, prawn, jumbo shrimp, raw shrimp, king prawn
+tuna: tuna, canned tuna, tuna in water, albacore tuna
+tunaoil: tuna in oil
+crab: crab, crab meat, lump crab meat, lump crab
+tofu: tofu, extra firm tofu, firm tofu
+silkentofu: silken tofu, soft tofu
+tempeh: tempeh
+egg: egg, whole egg
+eggwhite: egg white, liquid egg white
+yolk: egg yolk, yolk
+whey: protein powder, whey protein, whey protein powder, vanilla protein powder, chocolate protein powder, vanilla whey protein, vanilla whey protein powder, scoop protein powder, protein
+gelatin: gelatin, gelatin powder
+flour: flour, all purpose flour, ap flour, plain flour, white flour
+wwflour: whole wheat flour, wheat flour
+breadflour: bread flour
+selfrising: self rising flour, self raising flour
+almondflour: almond flour, almond meal, blanched almond flour, ground almond
+oatflour: oat flour
+cornstarch: cornstarch, corn starch, corn flour, cornflour, arrowroot, arrowroot powder, tapioca starch, potato starch
+crumbs: breadcrumb, bread crumb, italian breadcrumb, italian style breadcrumb
+panko: panko, panko breadcrumb, panko bread crumb
+sugar: sugar, granulated sugar, white sugar, cane sugar, caster sugar
+brownsugar: brown sugar, light brown sugar, dark brown sugar, coconut sugar
+powsugar: powdered sugar, icing sugar, confectioner sugar
+stevia: stevia, monk fruit, monk fruit sweetener, erythritol, sweetener, swerve, allulose, zero calorie sweetener, sugar free sweetener, splenda
+maple: maple syrup, pure maple syrup
+agave: agave, agave syrup, agave nectar
+honey: honey, hot honey, raw honey
+bp: baking powder
+soda: baking soda, bicarbonate of soda, bicarb soda
+yeast: yeast, active dry yeast, instant yeast, dry yeast
+tartar: cream of tartar
+vanilla: vanilla, vanilla extract, pure vanilla extract, vanilla essence
+cocoa: cocoa powder, unsweetened cocoa powder, cacao powder, cocoa
+chocchips: chocolate chip, semi sweet chocolate chip, dark chocolate chip, mini chocolate chip, chocolate chunk, semisweet chocolate
+darkchoc: dark chocolate, chocolate, dark chocolate bar
+milkchoc: milk chocolate, milk chocolate chip
+whitechoc: white chocolate, white chocolate chip
+nutella: nutella, hazelnut spread, chocolate hazelnut spread
+oreo: oreo, oreo cookie
+graham: graham cracker, graham cracker crumb
+marshmallows: marshmallow, mini marshmallow
+oats: oat, rolled oat, old fashioned oat, quick oat, oatmeal, porridge oat, gluten free oat
+whiterice: rice, white rice, jasmine rice, basmati rice, long grain rice, uncooked rice, sushi rice, arborio rice, short grain rice, uncooked white rice, dry rice
+brownrice: brown rice
+quinoa: quinoa
+pasta: pasta, penne, spaghetti, rigatoni, fettuccine, linguine, macaroni, elbow macaroni, rotini, fusilli, farfalle, bow tie pasta, shell, medium shell, small shell, shell pasta, pasta shell, cavatappi, angel hair, angel hair pasta, bucatini, tagliatelle, lasagna noodle, lasagna sheet, orecchiette, elbow pasta, penne pasta, short pasta, ditalini, jumbo shell, noodle, campanelle, gemelli
+wwpasta: whole wheat pasta, whole grain pasta, whole wheat spaghetti, whole wheat penne
+orzo: orzo, orzo pasta
+eggnoodles: egg noodle, wide egg noodle
+ricenoodles: rice noodle, vermicelli, rice vermicelli, vermicelli noodle, pad thai noodle
+gnocchi: gnocchi, potato gnocchi
+couscous: couscous, pearl couscous, israeli couscous
+whitebread: bread, white bread, sandwich bread, bread slice, toast, texas toast
+wwbread: whole wheat bread, wheat bread, whole grain bread, dave killer bread, ezekiel bread, multigrain bread
+sourdough: sourdough, sourdough bread, french bread, baguette, crusty bread, italian bread, ciabatta, sourdough toast
+brioche: brioche, brioche bun, brioche bread
+whitebun: burger bun, bun, hamburger bun, slider bun, dinner roll, hawaiian roll, sandwich bun, roll, hawaiian sweet roll
+bun: whole wheat bun, whole wheat burger bun
+hotdogbun: hot dog bun, hoagie roll, sub roll, hoagie bun
+whitepita: pita, pita bread
+pita: whole wheat pita
+naan: naan, naan bread, mini naan, flatbread
+whitemuffin: english muffin
+muffin: whole wheat english muffin
+whitebagel: bagel, everything bagel, plain bagel
+bagel: whole wheat bagel
+flourtort: tortilla, flour tortilla, wrap, large tortilla, burrito tortilla, tortilla wrap, street taco tortilla
+corntort: corn tortilla
+chips: tortilla chip
+biscuitdough: biscuit dough, canned biscuit, refrigerated biscuit, biscuit
+puffpastry: puff pastry, puff pastry sheet
+saltines: saltine, saltine cracker
+ritz: ritz cracker, butter cracker, ritz
+crackers: cracker, whole wheat cracker
+wonton: wonton wrapper, egg roll wrapper, dumpling wrapper
+ricepaper: rice paper, rice paper wrapper, rice paper sheet
+onion: onion, yellow onion, white onion, sweet onion, brown onion, vidalia onion
+redonion: red onion, pickled red onion
+shallot: shallot
+scallion: green onion, scallion, spring onion, chive
+garlic: garlic, garlic clove, clove garlic, clove of garlic, garlic paste
+ginger: ginger, fresh ginger, ginger root, ginger paste
+tomato: tomato, roma tomato, plum tomato, beefsteak tomato, vine tomato
+cherry: cherry tomato, grape tomato
+crushed: crushed tomato, tomato passata, passata, tomato puree
+diced: diced tomato, canned tomato, canned diced tomato, fire roasted tomato, fire roasted diced tomato, rotel, stewed tomato, petite diced tomato, whole peeled tomato, san marzano tomato
+tomsauce: tomato sauce
+paste: tomato paste
+marinara: marinara, marinara sauce, pasta sauce, spaghetti sauce, rao marinara, rao marinara sauce, jarred marinara
+pizzasauce: pizza sauce
+alfredo: alfredo, alfredo sauce
+sundried: sun dried tomato, sundried tomato
+spinach: spinach, baby spinach, fresh spinach
+frozenspin: frozen spinach
+kale: kale, lacinato kale, tuscan kale, curly kale, baby kale
+romaine: romaine, romaine lettuce, lettuce, iceberg lettuce, iceberg, shredded lettuce, butter lettuce, lettuce leaf, bibb lettuce
+greens: mixed green, salad green, spring mix, mixed salad green, salad mix
+arugula: arugula, rocket, baby arugula
+cabbage: cabbage, green cabbage, coleslaw mix, slaw mix, shredded cabbage
+redcabbage: red cabbage, purple cabbage
+broccoli: broccoli, broccoli floret, frozen broccoli
+cauliflower: cauliflower, cauliflower floret
+cauli: cauliflower rice, riced cauliflower, frozen cauliflower rice
+carrot: carrot, baby carrot, matchstick carrot, shredded carrot
+celery: celery, celery stalk, celery rib
+cucumber: cucumber, english cucumber, persian cucumber, mini cucumber
+redpepper: bell pepper, red bell pepper, yellow bell pepper, orange bell pepper, red pepper, sweet pepper, capsicum, mini pepper, mini sweet pepper, roasted red pepper, pepper red, tri color bell pepper
+greenpepper: green bell pepper, green pepper, poblano, poblano pepper
+jalapeno: jalapeno, jalapeno pepper, pickled jalapeno, red chili, green chili, chili, chilli
+serrano: serrano, serrano pepper, thai chili
+chiles: green chile, canned green chile, diced green chile
+zucchini: zucchini, courgette
+yellowsquash: yellow squash, summer squash
+butternut: butternut squash
+mushroom: mushroom, white mushroom, cremini mushroom, baby bella mushroom, button mushroom, baby bella, cremini, mushroom slice
+greenbeans: green bean, string bean, haricot vert
+sprouts: brussels sprout, brussel sprout, brussels
+sweetpot: sweet potato, yam
+potato: potato, russet potato, yukon gold potato, gold potato, red potato, baby potato, yellow potato, white potato, baby gold potato, yukon potato
+hashbrown: hash brown, frozen hash brown, shredded hash brown, tater tot
+fries: french fry, frozen fry, frozen french fry
+corn: corn, sweet corn, frozen corn, corn kernel, canned corn, sweetcorn, can corn, corn on the cob, fire roasted corn
+peas: pea, frozen pea, green pea, sweet pea
+mixedveg: mixed vegetable, frozen mixed vegetable, frozen vegetable, pea and carrot
+edamame: edamame, shelled edamame, frozen edamame
+avocado: avocado, ripe avocado
+guac: guacamole
+lemon: lemon, lemon juice
+lime: lime, lime juice
+oj: orange juice
+basil: basil, fresh basil, basil leaf, thai basil
+drybasil: dried basil, dry basil
+cilantro: cilantro, fresh cilantro, coriander leaf, fresh coriander
+parsley: parsley, fresh parsley, italian parsley, flat leaf parsley
+dryparsley: dried parsley, dry parsley, parsley flake
+dill: dill, fresh dill
+drydill: dried dill, dry dill, dill weed
+mint: mint, fresh mint, mint leaf
+thyme: thyme, dried thyme, fresh thyme, thyme leaf
+rosemary: rosemary, dried rosemary, fresh rosemary
+oregano: oregano, dried oregano, fresh oregano, mexican oregano
+sage: sage, dried sage, fresh sage, sage leaf
+bay: bay leaf
+italianseas: italian seasoning, italian herb, mixed herb, herb de provence, italian blend
+tacoseas: taco seasoning, fajita seasoning, taco seasoning packet, taco seasoning mix
+poultryseas: poultry seasoning
+salt: salt, sea salt, kosher salt, table salt, pink salt, himalayan salt, flaky salt, flaky sea salt, maldon salt, seasoned salt, garlic salt, celery salt, onion salt, lawry seasoned salt
+pepper: pepper, black pepper, ground black pepper, cracked pepper, cracked black pepper, fresh cracked pepper, ground pepper
+whitepepper: white pepper
+garlicpow: garlic powder, granulated garlic
+onionpow: onion powder, granulated onion
+chilipow: chili powder, chilli powder, ancho chili powder, chipotle powder, chipotle chili powder
+paprika: paprika, smoked paprika, sweet paprika, hungarian paprika
+cumin: cumin, ground cumin, cumin powder, cumin seed
+cayenne: cayenne, cayenne pepper
+flakes: red pepper flake, chili flake, crushed red pepper, crushed red pepper flake, chilli flake, red chili flake, gochugaru
+cinnamon: cinnamon, ground cinnamon, cinnamon stick
+nutmeg: nutmeg, ground nutmeg
+groundginger: ground ginger, ginger powder
+turmeric: turmeric, ground turmeric, turmeric powder
+curry: curry powder, garam masala, yellow curry powder
+corianderseed: ground coriander, coriander, coriander powder
+cloves: ground clove, whole clove
+cardamom: cardamom, ground cardamom
+pumpkinspice: pumpkin pie spice, pumpkin spice
+allspice: allspice, ground allspice
+mustardseed: ground mustard, dry mustard, mustard powder, mustard seed
+dijon: dijon, dijon mustard, mustard, yellow mustard, whole grain mustard, spicy brown mustard, grainy mustard
+honeymustard: honey mustard
+ketchup: ketchup, tomato ketchup, sugar free ketchup
+bbq: bbq sauce, barbecue sauce, bbq
+hotsauce: hot sauce, frank red hot, frank hot sauce, tabasco, red hot sauce, cholula, frank redhot
+buffalo: buffalo sauce, wing sauce
+sriracha: sriracha, sriracha sauce, sambal, sambal oelek, chili garlic sauce, chilli garlic sauce
+worcester: worcestershire, worcestershire sauce, worcester sauce
+fishsauce: fish sauce
+oyster: oyster sauce
+hoisin: hoisin, hoisin sauce
+teriyaki: teriyaki, teriyaki sauce
+ricevin: rice vinegar, rice wine vinegar, seasoned rice vinegar
+cider: apple cider vinegar, cider vinegar, vinegar, white vinegar, distilled white vinegar, acv
+redvin: red wine vinegar, white wine vinegar, sherry vinegar
+balsamic: balsamic vinegar, balsamic
+fullchxbroth: chicken broth, chicken stock, chicken bone broth, bone broth, broth, stock
+chxbroth: low sodium chicken broth, reduced sodium chicken broth, unsalted chicken broth, low sodium chicken stock, low sodium broth
+vegbroth: vegetable broth, vegetable stock, veggie broth, veggie stock, low sodium vegetable broth, veg stock
+fullbeefbroth: beef broth, beef stock, beef bone broth
+beefbroth: low sodium beef broth, reduced sodium beef broth, low sodium beef stock
+bouillon: chicken bouillon, chicken bouillon cube, bouillon cube, stock cube, chicken stock cube
+bouillonpow: chicken bouillon powder, better than bouillon, chicken bouillon paste
+beefbouillon: beef bouillon, beef bouillon cube, beef stock cube
+creamchx: cream of chicken, cream of chicken soup
+creammush: cream of mushroom, cream of mushroom soup
+ranch: ranch, ranch dressing, light ranch
+caesar: caesar dressing, caesar
+pesto: pesto, basil pesto, pesto sauce
+salsa: salsa, chunky salsa, red salsa, pico de gallo
+salsaverde: salsa verde, green salsa, tomatillo salsa
+enchilada: enchilada sauce, red enchilada sauce
+hummus: hummus
+tahini: tahini, tahini paste
+pb: peanut butter, creamy peanut butter, natural peanut butter, crunchy peanut butter, smooth peanut butter
+almondbutter: almond butter
+olives: olive, black olive, kalamata olive, sliced black olive
+greenolives: green olive, castelvetrano olive
+pickle: pickle, dill pickle, pickle spear, pickle slice, pickle chip
+relish: relish, sweet relish, pickle relish
+capers: caper
+blackbeans: black bean, canned black bean
+kidney: kidney bean, red kidney bean
+whitebeans: white bean, cannellini bean, great northern bean, navy bean, butter bean
+pinto: pinto bean
+chickpeas: chickpea, garbanzo bean, garbanzo, canned chickpea
+refried: refried bean
+bakedbeans: baked bean
+lentils: lentil, green lentil, brown lentil, dry lentil
+redlentils: red lentil
+apple: apple, green apple, honeycrisp apple, granny smith apple, gala apple
+applesauce: applesauce, unsweetened applesauce, apple sauce
+banana: banana, ripe banana, frozen banana
+blueberries: blueberry, fresh blueberry
+frozenberries: frozen blueberry, frozen berry, frozen mixed berry, mixed berry, berry
+strawberries: strawberry, frozen strawberry
+raspberries: raspberry, frozen raspberry
+cherries: cherry, fresh cherry
+frozencherries: frozen cherry
+mango: mango, frozen mango, mango chunk
+pineapple: pineapple, pineapple chunk, fresh pineapple
+canpine: canned pineapple, pineapple tidbit, crushed pineapple
+raisins: raisin, golden raisin
+cranberries: dried cranberry, craisin
+dates: date, medjool date
+almonds: almond, sliced almond, slivered almond
+walnuts: walnut
+pecans: pecan
+cashews: cashew, raw cashew, roasted cashew
+peanuts: peanut, roasted peanut
+pistachios: pistachio
+hazelnuts: hazelnut
+macadamia: macadamia, macadamia nut
+pinenuts: pine nut
+chia: chia, chia seed
+flax: flax, flaxseed, ground flax, flax meal, flaxseed meal, ground flaxseed, flax seed
+hemp: hemp seed, hemp heart
+pepitas: pumpkin seed, pepita
+sunflower: sunflower seed
+sesame: sesame seed, toasted sesame seed
+coconut: shredded coconut, coconut flake, coconut, desiccated coconut, unsweetened coconut
+granola: granola
+jam: jam, strawberry jam, jelly, grape jelly, raspberry jam, preserve, fig jam
+cornmeal: cornmeal, yellow cornmeal
+cornflakes: corn flake, cornflake
+whitewine: white wine, dry white wine, cooking wine, shaoxing wine, sake
+redwine: red wine, dry red wine
+beer: beer
+coffee: coffee, brewed coffee, cold brew
+espresso: espresso
+sardines: sardine
+grits: grit, polenta
+pumpkin: pumpkin, pumpkin puree, canned pumpkin
+water: water, warm water, hot water, cold water, boiling water, ice, ice cube, pasta water, reserved pasta water, starchy pasta water, ice water, tap water, lukewarm water
+asparagus: asparagus, asparagus spear
+eggplant: eggplant, aubergine
+bokchoy: bok choy, baby bok choy, pak choi
+beansprouts: bean sprout
+snowpeas: snow pea, sugar snap pea, snap pea
+leek: leek
+beets: beet, beetroot
+artichoke: artichoke heart, artichoke

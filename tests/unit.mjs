@@ -121,3 +121,37 @@ test('a full recipe book', () => {
   for (const r of book.recipes) for (const [k] of r.ing) for (const c of book.ing[k].al) if (c === c.toUpperCase()) a.ok(r.al.includes(c), r.id); else a.ok(r.al.includes(c.toUpperCase()) || r.chk.includes(c), r.id);
   for (const r of book.recipes) if (r.tags.includes('vegetarian')) a.ok(!/chicken|beef|pork|turkey|bacon|ham\b|salmon|tuna|shrimp|sausage/i.test(r.ing.map(i => book.ing[i[0]].n).join()), r.id);
 });
+
+// ---- My recipes
+import * as M from '../js/mine.js'; import fs0 from 'node:fs';
+const mb = JSON.parse(fs0.readFileSync(new URL('../data/recipes.json', import.meta.url))), L = s => M.line(mb, s), G = s => Math.round(M.grams(mb, L(s))?.g ?? -1);
+test('own recipes: amounts are read the way people write them', () => {
+  for (const [s, k, g] of [['2 lbs chicken breast', 'chxbreast', 907], ['½ cup heavy cream', 'heavycream', 119], ['2 (6 oz) salmon fillets', 'salmon', 340], ['1 (15 oz) can black beans, drained', 'blackbeans', 255], ['2 x 400g tins chickpeas', 'chickpeas', 480], ['2T soy sauce', 'fullsoy', 32], ['1 lb 80/20 ground beef', 'beef80', 454], ['93/7 ground beef - 1 lb', 'beef93', 454], ['4 chicken breasts (about 2 lbs)', 'chxbreast', 907], ['1 cup + 2 tbsp flour', 'flour', 141], ['Chicken breast 500g', 'chxbreast', 500], ['Flour: 1 cup', 'flour', 125], ['1-2 tbsp olive oil', 'oliveoil', 20], ['1 cup/240ml milk', 'milk', 244], ['16 oz box penne', 'pasta', 454], ['1 inch piece ginger, grated', 'ginger', 15]]) { a.equal(L(s).k, k, s); a.equal(G(s), g, s); }
+  a.ok(G('2 cups cooked rice') > 100 && G('2 cups cooked rice') < 125); a.equal(G('2 cups rice'), 370); // cooked rice is mostly water
+});
+test('own recipes: nothing is guessed silently', () => {
+  a.equal(M.state(mb, L('olive oil')), 'amt'); a.equal(M.state(mb, L('salt to taste')), 'amt'); a.equal(M.state(mb, L('oregano')), 'little'); a.equal(M.state(mb, L('1 cup water')), 'free');
+  for (const s of ['2 tbsp gochujang', '1 cup sugar free maple syrup', '1 cup unicorn dust']) a.equal(M.state(mb, L(s)), 'food', s);
+  a.equal(M.pickFood({ plain: [], brands: [{ name: 'Vegan Butternut Squash Bisque', per: { cal: 38 } }] }, 'vegan butter'), null); a.equal(M.pickFood({ dropped: 'x', plain: [{ name: 'Cottage cheese', per: { cal: 82 } }], brands: [] }, 'cottage cheese wrap'), null);
+});
+const posts = ["HIGH PROTEIN LASAGNA SOUP 🍝🔥\n\nSave this one for later! It's SO good.\n\nServes 4 | 480 cals | 42g protein\n\nIngredients:\n- 1 lb 93/7 ground beef\n- 1 yellow onion, diced\n- 4 cloves garlic, minced\n- 1 (24 oz) jar marinara sauce\n- 4 cups low sodium beef broth\n- 8 oz lasagna noodles, broken\n- 1 cup cottage cheese\n- 1/2 cup shredded mozzarella\n- 1 tsp Italian seasoning\n- Salt & pepper to taste\n\nInstructions:\n1. Brown the beef with the onion and garlic.\n2. Add marinara and broth. Bring to a boil.\n3. Add noodles and cook 12 minutes.\n4. Top with cottage cheese and mozzarella.\n\nFollow @fitfoodie for more! 💪\n#highprotein #lasagnasoup", "Hot Honey Chicken Bowls 🍯🌶️\n\n✨What you’ll need:\nFor the chicken:\n• 1.5 lbs chicken thighs\n• 2 tbsp avocado oil\n• 1 tsp each: smoked paprika, garlic powder, onion powder, salt\nFor the bowls:\n• 2 cups cooked rice\n• 1 avocado\n• 1 cucumber\nHot honey sauce:\n• ¼ cup honey\n• 1 tbsp hot sauce\n\nHow to make it:\n1️⃣ Toss the chicken with oil and spices.\n2️⃣ Air fry at 400F for 15 min.\n3️⃣ Mix honey and hot sauce, drizzle over and serve!\n\nMakes 4 bowls\nPer bowl: 520 calories, 38P 45C 20F", "3 Ingredient Banana Pancakes\n\n2 ripe bananas\n4 eggs\n1/2 cup oats\n\nBlend everything until smooth. Cook on a greased pan over medium heat 2 min per side. Top with berries!", "Viral Marry Me Chicken! Ingredients: 2 chicken breasts, 1 tbsp olive oil, 3 cloves garlic, 1/2 cup heavy cream, 1/2 cup chicken broth, 1/3 cup sun dried tomatoes, 1/2 cup parmesan, 1 tsp oregano. Instructions: 1. Sear the chicken 5 min per side. 2. Remove it and cook the garlic. 3. Add cream, broth, parmesan and tomatoes. 4. Return the chicken and simmer until 165F.", "Overnight oats\n40g oats\n200ml almond milk\n1 tbsp chia seeds\n30g vanilla protein powder\n100g blueberries\nMix it all, leave in the fridge overnight", "the easiest weeknight dinner you'll make all month\n\ncreamy tuscan shrimp pasta\nserves 4 (25 min)\n\n8oz pasta\n1lb shrimp\nolive oil\nsalt, pepper, paprika\n3 garlic cloves\n1 cup half + half\nhandful spinach\n\nboil pasta. season shrimp and sear 2 min each side in oil. add garlic, half and half, spinach. toss it together."];
+test('own recipes: whole captions', () => {
+  const [soup, bowl, pan, marry, oats, pasta] = posts.map(p => M.readPost(mb, p)), shape = d => [d.t, d.n, d.min, d.said, d.lines.length, d.steps.length];
+  a.deepEqual(shape(soup), ['High protein lasagna soup', 4, null, 480, 11, 4]); a.deepEqual(shape(bowl), ['Hot Honey Chicken Bowls', 4, null, 520, 11, 3]); a.deepEqual(shape(pan).slice(0, 5), ['3 Ingredient Banana Pancakes', null, null, null, 3]);
+  a.deepEqual(shape(marry), ['Viral Marry Me Chicken', null, null, null, 8, 4]); a.equal(oats.lines.length, 5); a.equal(pasta.n, 4); a.equal(pasta.min, 25); a.equal(pasta.lines.length, 9);
+  const b = M.build(mb, { id: 'my-1', v: 1, ...bowl }); a.ok(Math.abs(b.per.cal - 520) < 26, 'near the stated 520: ' + b.per.cal); a.deepEqual(b.off, []); a.deepEqual(M.readPost(mb, '').lines, []);
+});
+test('own recipes: allergens and labels stay careful', () => {
+  const mk = t => M.build(mb, { id: 'x', v: 1, n: 1, m: ['dinner'], t: 'X', min: null, steps: [], lines: t.split('|').map(L) });
+  const o = mk('1 cup mystery cashew cream|1 cup broccoli'); a.match(o.al, /T/); a.ok(!o.tags.includes('vegan') && !o.tags.includes('vegetarian')); a.match(o.chk, /m/); a.deepEqual(o.gap.length, 8);
+  a.ok(mk('1 cup broccoli|1 tbsp olive oil').tags.includes('vegan')); a.ok(!mk('1 cup broccoli|1 tbsp honey').tags.includes('vegan')); a.ok(!mk('2 eggs').tags.includes('vegan'));
+  a.equal(M.allergens('butternut squash'), ''); a.equal(M.allergens('almond milk'), 'T'); a.match(M.allergens('peanut butter'), /P/); a.ok(!M.allergens('peanut butter').includes('M'));
+});
+test('own recipes: a light version is never counted as the full-fat one', () => {
+  a.equal(L('1 oz light cream cheese').k, 'creamch'); a.equal(L('1 cup lite sour cream').k, 'sourcream'); a.equal(L('2 tbsp light butter').k, undefined); a.equal(L('12 oz shells').k, 'pasta'); a.equal(L('6 taco shells').k === 'pasta', false); a.equal(L('1/4 cup light brown sugar').k, 'brownsugar');
+  a.equal(M.readPost(mb, 'Taco pasta\nPrep: 10 min | Cook: 20 min | Serves: 6\n1 lb shells').min, 30);
+});
+test('own recipes: only safe web links', () => {
+  a.equal(M.link('see https://www.instagram.com/reel/ABC/?igsh=MT&utm_source=x'), 'https://www.instagram.com/reel/ABC/'); a.equal(M.link('javascript:alert(1)'), ''); a.equal(M.link('https://u:p@evil.com/x'), ''); a.equal(M.link('2.5 cups of milk'), ''); a.equal(M.site('https://vm.tiktok.com/x'), 'TikTok');
+});
+test('own recipes: a damaged one never breaks the book', () => { const w = console.warn; console.warn = () => {}; const b = M.merge(mb, [{ id: 'my-bad' }]); console.warn = w; a.equal(b.recipes.length, mb.recipes.length); });

@@ -46,5 +46,5 @@ export function amount([k, q, unit], times = 1) {
   const many = x > 1.06, f = frac(x);
   return u === 'c' ? `${f} cup${many ? 's' : ''}` : u === 'T' ? `${f} tbsp` : u === 't' ? `${f} tsp` : u === 'can' ? `${f} can${many ? 's' : ''}` : u === 'e' ? f + (EACH[k] ? ` ${EACH[k]}${many ? 's' : ''}` : '') : `${f} ${u}`;
 }
-/** A recipe as a food the log understands: one serving. The calories are in the key, so a corrected recipe never changes old days. */
-export const asFood = r => ({ key: `r${r.id}.${Math.round(r.per.cal)}`, name: r.t, brand: '', unit: 'serving', ss: 100, hh: '', per: r.per, src: 'recipe' });
+/** A recipe as a food the log understands: one serving. The calories are in the key, so a corrected recipe never changes old days (r.v is when someone last changed their own). */
+export const asFood = r => ({ key: `r${r.id}.${r.v || Math.round(r.per.cal)}`, name: r.t, brand: '', unit: 'serving', ss: 100, hh: '', per: r.per, src: 'recipe' });

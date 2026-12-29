@@ -11,6 +11,7 @@ Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice
 - `js/recipes.js`: recipe search, allergies, kitchen amounts. `js/plates.js`: recipe pictures.
 - `js/kitchen.js`: what you have, what you can make with it, and the shopping list. An item is "already have" on the list exactly when it is in the Kitchen.
 - `js/walmart.js`: Walmart product links and the add-to-cart link. Nothing is fetched from Walmart; the app only opens its pages.
+- `js/mine.js`: My recipes. Reads a pasted caption, matches each ingredient to a USDA food and adds it up. A line with no match or amount says so and is never guessed; totals with something missing show a +.
 - `js/store.js`: the log, in localStorage. `js/app.js`: screens.
 - `sw.js`: works offline. **Bump `VERSION` on every release.**
 
@@ -19,6 +20,8 @@ USDA FoodData Central (public domain): Branded Foods 2026-10-29, FNDDS 2024-10, 
 
 ## Recipes
 Written for this app in `recipes/*.txt`; `python3 tools/build_recipes.py -v` makes `data/recipes.json`. Nutrition is never typed in: it is added up from the USDA entry named for each raw ingredient in `recipes/ingredients.txt`. The build stops if an ingredient is unknown or never used in the steps, calories don't fit the macros, sodium or serving size is out of range, or meat has no USDA safe temperature. Allergens (the nine major US ones) and tags come from the ingredients too: a capital letter means always present, a small letter means some brands add it, so the app says to check the label.
+
+`recipes/more.txt` (more foods) and `recipes/names.txt` (everyday names for foods, so "soy sauce" means the regular kind) are only for recipes people add themselves.
 
 ## Calorie goal
 Mifflin-St Jeor resting energy × activity (1.2, 1.375, 1.55, 1.725), 3,500 calories a pound to set the pace, and a week-by-week forecast that lets burn fall with weight. Never plans below 1,200 (women) or 1,500 (men), more than 2 lb a week, a goal under BMI 18.5, or for anyone under 18. After two weeks of logs and weigh-ins, it blends in the burn they show.
