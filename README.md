@@ -10,6 +10,7 @@ Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice
 - `js/foods.worker.js`: food search and barcode lookup, over `data/*.gz`.
 - `js/recipes.js`: recipe search, allergies, kitchen amounts. `js/plates.js`: recipe pictures.
 - `js/kitchen.js`: what you have, what you can make with it, and the shopping list. An item is "already have" on the list exactly when it is in the Kitchen.
+- `js/walmart.js`: Walmart product links and the add-to-cart link. Nothing is fetched from Walmart; the app only opens its pages.
 - `js/store.js`: the log, in localStorage. `js/app.js`: screens.
 - `sw.js`: works offline. **Bump `VERSION` on every release.**
 

@@ -3,6 +3,7 @@ import * as N from './nutrition.js';
 import * as R from './recipes.js';
 import { pic } from './plates.js';
 import * as K from './kitchen.js';
+import * as W from './walmart.js';
 import { db, save, reload, dayKey, toDate, shift, dayNo, restore, backup } from './store.js';
 
 const $ = s => document.querySelector(s), app = $('#app');
@@ -41,7 +42,7 @@ const latest = () => { const k = Object.keys(db.weights).sort().pop(); return k 
 // ---- navigation: the phone's back button works
 function go(v, x = {}) { Object.assign(S, x); if (location.hash.slice(1) === v) draw(); else location.hash = v; }
 const back = () => history.length > 1 ? history.back() : go('today');
-const VIEWS = { today, add, food, meal, goal, weight, custom, meals, recipe, allergies, kitchen, stock, list: shop };
+const VIEWS = { today, add, food, meal, goal, weight, custom, meals, recipe, allergies, kitchen, stock, list: shop, walmart };
 function route() {
   let [v, x] = (location.hash.slice(1) || 'today').split('/'); const tab = v, was = S.view;
   if (v === 'recipe' && (S.rid !== x || was !== 'food')) { S.rid = x; S.serves = onList(x)?.n || 0; }
@@ -307,8 +308,8 @@ function weight() {
 
 // ---- Meals: recipe ideas
 let book = null, bookErr = false;
-const loadBook = () => { bookErr = false; return fetch(new URL('../data/recipes.json', import.meta.url)).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { book = d; }, () => { bookErr = true; }).then(() => { if (['meals', 'recipe', 'kitchen', 'stock', 'list'].includes(S.view)) draw(); }); };
-loadBook(); addEventListener('online', () => bookErr && loadBook());
+const loadBook = () => { bookErr = false; return fetch(new URL('../data/recipes.json', import.meta.url)).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { book = d; }, () => { bookErr = true; }).then(() => { if (['meals', 'recipe', 'kitchen', 'stock', 'list', 'walmart'].includes(S.view)) draw(); }); };
+const loaded = loadBook(); addEventListener('online', () => bookErr && loadBook());
 const avoid = () => db.allergy.on ? db.allergy.set : '';
 const mins = r => `${r.min} min${r.tags.includes('ahead') ? ', plus time ahead' : ''}`;
 const heart = r => `<button class="rnd" data-a="save" data-id="${r.id}" aria-pressed="${db.saved.includes(r.id)}" aria-label="Save recipe">${ic('heart')}</button>`;
@@ -399,10 +400,45 @@ function shop() {
   ${ms.length ? '' : '<p>Open a recipe and tap “Add to list”. Everything it needs shows up here, added together.</p><button class="big yel" data-a="tab" data-v="meals">Find meals</button>'}
   ${need.length ? '<p class="sm mut">Untick what you already have or pick up. It goes into your Kitchen.</p>' : ''}
   ${K.AISLES.map(([a, c]) => grp(a, c, need.filter(x => x.a === a).map(x => { const s = K.standIn(x.k, db.kit); return li(x.k, x.n, x.qty, true, 'k', s ? `Or use your ${low(s)}` : ''); }).join(''))).join('')}${grp('Other', '#fff', own.map(x => li(x.id, x.t, '', true, 'o')).join(''))}
-  ${n ? `<div class="row"><button class="big lt" data-a="sendlist">Send list</button><button class="big yel" data-a="bought">I got it all</button></div>` : ''}
+  ${n ? `<div class="row"><button class="big lt" data-a="sendlist">Send list</button><button class="big lt" data-a="bought">I got it all</button></div><button class="big yel" data-a="walmart">${ic('cart')}Shop ${n} item${n === 1 ? '' : 's'} at Walmart</button>` : ''}
   ${grp('Already have', '#fff', have.map(x => li(x.k, x.n, x.qty, false, 'k')).join('') + got.map(x => li(x.id, x.t, '', false, 'o')).join(''))}
   ${ms.length || own.length || got.length ? '<button class="big lt" data-a="newlist">Start a new list</button>' : ''}</main>`;
 }
+// ---- Walmart: pick a product once per item, then fill the cart in one tap
+const ownKey = t => 'own:' + t.toLowerCase().trim();
+function wmItems() {
+  const { need, own } = toBuy(), L = db.list;
+  return [...need.map(x => ({ ...x, ing: book.ing[x.k] })), ...own.map(x => ({ k: ownKey(x.t), n: x.t, qty: '' }))].filter((x, i, a) => a.findIndex(y => y.k === x.k) === i).map(x => {
+    const p = db.wm.items[x.k], auto = p && x.ing ? W.packs(x.g, W.packGrams(p.name, x.ing)) : null; return { ...x, p, auto, q: L.q?.[x.k] || auto || 1, sent: !!p && L.sent?.[x.k] === p.id };
+  });
+}
+function walmart() {
+  if (!book) return `<header class="b">${top('Shop at Walmart')}</header><main>${waitBook()}</main>`;
+  const all = wmItems(), got = S.shared, find = all.filter(x => !x.p), set = all.filter(x => x.p && !x.sent), sent = all.filter(x => x.sent), wait = db.wm.wait;
+  if (got) return `<header class="b">${top('Which item is this?', 'wmskip')}<p class="b7" style="margin-top:10px">${esc(got.name)}</p></header><main>${all.length ? [...find, ...all.filter(x => x.p)].map(x => `<button class="res" data-a="wmis" data-k="${esc(x.k)}"><span class="grow"><span class="b8">${esc(x.n)}</span>${x.p ? `<span class="sm" style="display:block">Now: ${esc(x.p.name)}</span>` : ''}</span>${esc(x.qty)}</button>`).join('') : '<p>Your shopping list is empty, so there’s nothing to match this to.</p>'}<button class="big lt" data-a="wmskip">Skip this one</button></main>`;
+  const need = x => x.qty ? `Need ${esc(x.qty)}` : '';
+  const card = x => `<div class="card wm"><div class="row"><span class="grow"><h3>${esc(x.n)}</h3><button class="sm lk" data-a="wmpage" data-id="${x.p.id}">${esc(x.p.name)}</button></span><button class="pill lt" data-a="wmfind" data-k="${esc(x.k)}">Change</button></div>
+    <div class="row"><span class="sm b7 grow">${need(x)}${x.ing && !x.auto && !db.list.q?.[x.k] ? `${x.qty ? '. ' : ''}Check how many` : ''}</span><button class="rnd lt" data-a="wmq" data-k="${esc(x.k)}" data-n="-1" aria-label="Fewer">${ic('minus')}</button><b class="d" style="font-size:20px;min-width:26px;text-align:center">${x.q}</b><button class="rnd lt" data-a="wmq" data-k="${esc(x.k)}" data-n="1" aria-label="More">${ic('plus')}</button></div>${wait === x.k ? help(x) : ''}</div>`;
+  const help = x => `<div class="note"><p>In Walmart, open the one you want, tap <b>Share</b>, then <b>Big Dill</b>. Or copy its link and paste it here.</p><form class="box" style="margin-top:10px" data-f="wmlink"><label class="vh" for="wl">Walmart product link</label><input id="wl" autocomplete="off" inputmode="url" placeholder="Paste link"><button class="pill dark">Save</button></form></div>`;
+  return `<header class="b">${top('Shop at Walmart')}<p class="b7" style="margin-top:10px">${find.length ? 'Pick a product for each item. Big Dill remembers it for next time.' : all.length ? 'Every item has a product.' : 'Nothing left to buy.'}</p></header><main>
+  ${S.asked ? `<div class="note col"><h3>Did everything land in your cart?</h3><div class="row"><button class="big" data-a="wmyes">Yes</button><button class="big yel" data-a="wmno">No</button></div></div>` : ''}
+  ${S.trouble ? `<div class="note warn col"><p>One product Walmart can’t sell you right now can stop the whole cart. Check your cart first, then add these one at a time to find it.</p>${set.map(x => `<button class="big yel" data-a="wmone" data-k="${esc(x.k)}">Add ${esc(x.n)}</button>`).join('')}<button class="big lt" data-a="wmcopy">Copy the cart link</button></div>` : ''}
+  ${set.length && !S.trouble ? `<button class="big yel" data-a="wmsend">${ic('cart')}Add ${set.length} to Walmart cart</button><p class="sm mut">This adds to what’s already in your cart. Check sizes and prices there before you pay.</p>` : ''}
+  ${find.length ? `<h2>Pick a product</h2>${find.map(x => `<div class="card wm"><div class="row"><span class="grow"><h3>${esc(x.n)}</h3><span class="sm">${need(x)}</span></span><button class="pill dark" data-a="wmfind" data-k="${esc(x.k)}">Find</button></div>${wait === x.k ? help(x) : ''}</div>`).join('')}` : ''}
+  ${set.length ? `<h2>Ready for your cart</h2>${set.map(card).join('')}` : ''}
+  ${sent.length ? `<h2>Sent to Walmart</h2><div class="card">${sent.map(x => `<div class="nut" style="padding:6px 0"><span>${esc(x.n)}</span><b>${x.q}</b></div>`).join('')}</div><button class="big lt" data-a="wmagain">Send these again</button>` : ''}</main>`;
+}
+function wmSave(k, p) {
+  const old = structuredClone(db.wm), q = structuredClone(db.list.q), x = wmItems().find(i => i.k === k); db.wm.items[k] = p; db.wm.wait = ''; if (db.list.q) delete db.list.q[k];
+  S.shared = null; commit(`Saved for ${x ? x.n.split(',')[0].toLowerCase() : 'your list'}`, () => { db.wm = old; db.list.q = q; }); draw(); scrollTo(0, 0);
+}
+function wmGot(text, title) {
+  const p = W.product(text, title); if (!p) return toast(/walmart/i.test(text) ? 'That link doesn’t show the product number. Open the product in Chrome and share it from there.' : 'That isn’t a Walmart product link');
+  if (db.wm.wait && book && wmItems().some(x => x.k === db.wm.wait)) return wmSave(db.wm.wait, p); S.shared = p; draw(); scrollTo(0, 0);
+}
+const redraw = () => { const y = scrollY; draw(); scrollTo(0, y); };
+const leave = url => window.open(url, '_blank', 'noopener');
+function wmSend(xs) { if (!xs.length) return; leave(W.cartUrl(xs.map(x => ({ id: x.p.id, q: x.q })))); db.list.sent = { ...db.list.sent, ...Object.fromEntries(xs.map(x => [x.k, x.p.id])) }; S.last = xs.map(x => x.k); commit(); }
 app.addEventListener('change', e => {
   const c = e.target.dataset.c, id = e.target.dataset.id; if (!c) return; const on = e.target.checked;
   if (c === 'k') setList(() => { db.kit = on ? db.kit.filter(k => k !== id) : [...db.kit, id]; }, on ? `${nameOf(id).split(',')[0]} is back on your list` : `${nameOf(id).split(',')[0]} is in your Kitchen`);
@@ -435,6 +471,13 @@ const A = {
   unlist: d => setList(l => { l.meals = l.meals.filter(m => m.id !== d.id); }, 'Taken off your list'),
   bought: () => { const { need, own } = toBuy(); setList(l => { db.kit = [...new Set([...db.kit, ...need.map(x => x.k)])]; own.forEach(x => x.got = true); }, need.length ? 'Put away in your Kitchen' : 'All done'); },
   newlist: () => setList(l => { db.list = { meals: [], own: [] }; }, 'List cleared'),
+  walmart: () => { S.asked = S.trouble = false; go('walmart'); }, wmpage: d => leave(W.pageUrl(d.id)),
+  wmfind: d => { const x = wmItems().find(i => i.k === d.k); db.wm.wait = d.k; commit(); redraw(); leave(W.searchUrl(W.searchFor(x.n))); },
+  wmq: d => { const x = wmItems().find(i => i.k === d.k); (db.list.q ||= {})[d.k] = Math.max(1, Math.min(20, x.q + +d.n)); commit(); redraw(); app.querySelector(`[data-a=wmq][data-k="${CSS.escape(d.k)}"][data-n="${d.n}"]`)?.focus({ preventScroll: true }); },
+  wmis: d => wmSave(d.k, S.shared), wmskip: () => { S.shared = null; draw(); },
+  wmsend: () => { wmSend(wmItems().filter(x => x.p && !x.sent)); S.asked = true; draw(); scrollTo(0, 0); }, wmone: d => { wmSend(wmItems().filter(x => x.k === d.k)); redraw(); if (!wmItems().some(x => x.p && !x.sent)) { S.trouble = false; draw(); } },
+  wmyes: () => { S.asked = false; draw(); toast('Tick things off your list when you have them'); }, wmno: () => { for (const k of S.last || []) delete db.list.sent[k]; S.asked = false; S.trouble = true; commit(); draw(); }, wmagain: () => { delete db.list.sent; S.trouble = false; commit(); draw(); },
+  wmcopy: () => navigator.clipboard.writeText(W.cartUrl(wmItems().filter(x => x.p && !x.sent).map(x => ({ id: x.p.id, q: x.q })))).then(() => toast('Link copied. Paste it into Chrome.'), () => toast('Couldn’t copy the link')),
   sendlist: async () => {
     const { need, own } = toBuy(), text = ['Shopping list', ...K.AISLES.flatMap(([a]) => { const l = need.filter(x => x.a === a); return l.length ? ['', a, ...l.map(x => `- ${x.n}: ${x.qty}`)] : []; }), ...(own.length ? ['', 'Other', ...own.map(x => `- ${x.t}`)] : [])].join('\n');
     try { if (navigator.share) await navigator.share({ title: 'Shopping list', text }); else { await navigator.clipboard.writeText(text); toast('List copied'); } } catch (e) { if (e.name !== 'AbortError') toast('Couldn’t send the list'); }
@@ -448,10 +491,14 @@ app.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.dataset.f;
   if (f === 'recipes') $('#rq').blur();
   if (f === 'kitchen' && $('#kq').value.trim()) hear($('#kq').value, true);
+  if (f === 'wmlink' && $('#wl').value.trim()) wmGot($('#wl').value);
   if (f === 'own') { const t = $('#lq').value.trim(); if (!t) return; setList(l => { l.own.push({ id: 'x' + Date.now().toString(36), t, got: false }); }); $('#lq').focus(); }
   if (f === 'search') { $('#q').blur(); clearTimeout(deb); search(); } if (f === 'custom') saveCustom(e.target); if (f === 'goal') document.activeElement?.blur();
   if (f === 'weight') { const v = Math.round(num($('#w').value) * 10) / 10; if (!(v >= 60 && v <= 900)) return toast('Enter your weight in pounds'); db.weights[dayKey()] = v; commit('Weight saved'); draw(); }
 });
+// Something shared to Big Dill from another app
+const shared = new URLSearchParams(location.search), sharedText = [shared.get('su'), shared.get('sx')].filter(Boolean).join(' ');
+if (sharedText) { history.replaceState(null, '', location.pathname + '#walmart'); loaded.then(() => book && wmGot(sharedText, shared.get('st') || '')); }
 if (!db.goal && !Object.keys(db.log).length && !location.hash) history.replaceState(null, '', '#goal');
 route();
 if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('nosw')) navigator.serviceWorker.register('sw.js').catch(() => {});

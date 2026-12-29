@@ -93,3 +93,20 @@ test('shopping list adds meals together', () => {
     else a.ok(v * (W[out] ?? U.e) >= x.g * .96 - .3 - (x.a === 'Produce' && !W[out] ? .1 * U.e : 0), `${r.id} for ${n}: ${x.n} ${x.qty} < ${x.g} g`);
   }
 });
+
+// ---- walmart
+import * as W from '../js/walmart.js';
+test('walmart links', () => {
+  const id = (t, x) => W.product(t, x)?.id ?? null;
+  a.equal(id('https://www.walmart.com/ip/Fresh-Lemon-Each/41752773?athbdg=L1&from=/search'), '41752773'); a.equal(id('Great Value Black Beans https://walmart.com/ip/10534083'), '10534083'); a.equal(id('www.walmart.com/ip/123456789'), '123456789');
+  for (const t of ['https://notwalmart.com/ip/x/12345678', 'https://walmart.com.evil.io/ip/12345678', 'https://www.walmart.com/search?q=12345678', 'https://www.walmart.com/ip/x', '', 'lemons', 'https://evil.io/?u=walmart.com/ip/x']) a.equal(id(t), null, t);
+  a.equal(W.product('https://www.walmart.com/ip/GV-Diced-Tomatoes-14-5-oz/10415307').name, 'GV Diced Tomatoes 14.5 oz'); a.equal(W.product('Check this out! https://www.walmart.com/ip/Fresh-Lime-Each/44391100').name, 'Fresh Lime Each'); a.equal(W.product('https://www.walmart.com/ip/a/44391100', 'Fresh Lime, Each - Walmart.com').name, 'Fresh Lime, Each');
+  a.equal(W.cartUrl([{ id: '41752773', q: 2 }, { id: '10534083', q: 1 }]), 'https://www.walmart.com/sc/cart/addToCart?items=41752773_2,10534083_1');
+});
+test('walmart cart adds up a product used twice', () => a.match(W.cartUrl([{ id: '11111', q: 1 }, { id: '22222', q: 1 }, { id: '11111', q: 2 }]), /items=11111_3,22222_1$/));
+test('walmart packs', () => {
+  const n = (k, g, name) => W.packs(g, W.packGrams(name, book.ing[k]));
+  a.equal(n('lemon', 48 * 3, 'Fresh Lemon, Each'), 3); a.equal(n('gbeef', 453.6 * 2.25, 'All Natural 90% Lean Ground Beef, 1 lb'), 3); a.equal(n('egg', 400, 'Large White Eggs, 12 Count'), 1); a.equal(n('blackbeans', 508, 'Black Beans, 15.5 oz Can'), 2); a.equal(n('soy', 48, 'Less Sodium Soy Sauce, 15 fl oz'), 1); a.equal(n('spinach', 240, 'Baby Spinach 6 oz'), 2); a.equal(n('corntort', 24 * 40, 'Corn Tortillas, 30 ct'), 2);
+  for (const s of ['Black Beans, 15 oz, 4 Pack', 'Chicken Breast, 2.25 - 3.2 lb Tray', 'Chicken Breasts', 'Tuna, 5 oz Can, 12 Count']) a.equal(n('blackbeans', 500, s), null, s);
+  for (const v of Object.values(book.ing)) a.match(W.searchFor(K.shopName(v.n)), /^[^,]{3,}$/);
+});
