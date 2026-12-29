@@ -1,0 +1,391 @@
+@chicken-burrito-bowl|Chicken burrito bowl|ld|50|4|bowl|
+1 lb chxbreast; 1 c brownrice; 1 can blackbeans; 1 c corn; 3/4 c salsa; 1 avocado; 1/2 c cheddar; 1 T oliveoil; 2 t chilipow; 1 t cumin; 1/4 t salt; 1 lime
+- Cook the rice by the package directions.
+- Cut the chicken into small pieces and toss with the chili powder, cumin and salt.
+- Warm the oil over medium high heat. Cook the chicken 7 to 8 minutes, until it reaches 165°F. Stir in the beans and corn until hot.
+- Share the rice between bowls. Top with the chicken mix, salsa, cheese, sliced avocado and a squeeze of lime.
+@lemon-herb-chicken|Lemon herb chicken and asparagus|d|30|4|chicken|
+1.5 lb chxbreast; 1 lb asparagus; 2 lemon; 2 T oliveoil; 3 garlic; 1 t oregano; 1/2 t salt; 1/4 t pepper
+- Heat the oven to 425°F. Mix the oil, the juice of the lemons, the garlic, chopped, and the oregano, salt and pepper.
+- Toss the chicken in most of the mix on a baking sheet and roast 12 minutes.
+- Toss the asparagus in the rest, add to the sheet, and roast 10 to 12 more minutes, until the chicken reaches 165°F.
+@chicken-stir-fry|Chicken and broccoli stir fry|d|25|4|bowl|
+1 lb chxbreast; 5 c broccoli; 1 redpepper; 1 c whiterice; 3 T soy; 1 T honey; 1 T cornstarch; 1 T canola; 1 t sesameoil; 3 garlic; 1 T ginger
+- Cook the rice by the package directions.
+- Whisk the soy sauce, honey, cornstarch, sesame oil and ½ cup water.
+- Heat the canola oil in a large pan over high heat. Cook the chicken, sliced thin, for 5 minutes, until it reaches 165°F. Move it to a plate.
+- Cook the broccoli and pepper, sliced, for 4 minutes with a splash of water. Add the garlic and ginger, chopped, for 30 seconds.
+- Add the chicken and sauce and stir 1 to 2 minutes, until glossy. Serve over the rice.
+@chicken-tacos|Lime chicken tacos|ld|25|4|taco|
+1.25 lb chxthigh; 8 corntort; 2 c cabbage; 2 lime; 1/2 c greek; 1/4 c cilantro; 1 T oliveoil; 2 t chilipow; 1 t cumin; 1/2 t salt
+- Toss the chicken with the oil, chili powder, cumin, salt and the juice of 1 lime.
+- Cook in a hot pan over medium high heat, 5 to 6 minutes a side, until it reaches 165°F. Rest 5 minutes and slice.
+- Mix the yogurt with the rest of the lime juice.
+- Warm the tortillas and fill with the chicken, shredded cabbage, yogurt sauce and cilantro.
+@chicken-noodle-soup|Chicken noodle soup|ld|40|6|noodlesoup|
+1.25 lb chxthigh; 6 oz eggnoodles; 8 c chxbroth; 3 carrot; 3 celery; 1 onion; 3 garlic; 1 T oliveoil; 1 t thyme; 1/4 t pepper; 1/4 c parsley
+- Warm the oil in a big pot over medium heat. Cook the onion, carrots and celery, chopped, for 8 minutes. Add the garlic, chopped, and thyme for 1 minute.
+- Add the broth, chicken and pepper. Simmer 15 to 18 minutes, until the chicken reaches 165°F, then take it out and shred it.
+- Boil the noodles in the soup for the time on the package.
+- Return the chicken and stir in the parsley.
+@greek-chicken-pita|Greek chicken pitas|ld|25|4|wrap|
+1 lb chxbreast; 4 pita; 1 c greek; 1 cucumber; 1 c cherry; 1/4 c redonion; 1/4 c feta; 1 lemon; 1 T oliveoil; 1 t oregano; 2 garlic; 1/4 t salt; 1 T dill
+- Toss the chicken, sliced, with the oil, oregano, salt and half the lemon juice.
+- Cook over medium high heat 7 to 8 minutes, until it reaches 165°F.
+- Grate half the cucumber and squeeze it dry. Mix with the yogurt, garlic, crushed, dill and the rest of the lemon juice.
+- Fill the pitas with the chicken, sauce, tomatoes, onion, feta and the rest of the cucumber, sliced.
+@chicken-parm|Baked chicken Parmesan|d|35|4|chicken|
+1.25 lb chxbreast; 1/2 c crumbs; 1/4 c parm; 1 egg; 1 1/2 c marinara; 3/4 c mozz; 1 T oliveoil; 1 t oregano; 1/2 t garlicpow; 8 oz wwpasta
+- Heat the oven to 425°F. Mix the breadcrumbs, Parmesan, oregano, garlic powder and oil.
+- Cut the chicken into 4 thin pieces. Dip in the beaten egg, then press into the crumbs.
+- Bake on a lined sheet for 15 minutes. Top with half the marinara and the mozzarella and bake 5 to 7 more minutes, until it reaches 165°F.
+- Boil the pasta by the package directions and toss with the rest of the marinara.
+@chicken-fajitas|Sheet pan chicken fajitas|d|30|4|taco|
+1.25 lb chxbreast; 2 redpepper; 1 greenpepper; 1 onion; 8 corntort; 2 T oliveoil; 1 T chilipow; 1 t cumin; 1/2 t paprika; 1/2 t salt; 1 lime; 1/4 c sourcream
+- Heat the oven to 425°F. Slice the chicken, peppers and onion into strips.
+- Toss everything with the oil, chili powder, cumin, paprika and salt on a big baking sheet.
+- Roast 18 to 20 minutes, stirring once, until the chicken reaches 165°F. Squeeze over the lime.
+- Serve in the warm tortillas with the sour cream.
+@chicken-caesar-wrap|Lighter chicken Caesar wrap|l|20|2|wrap:#F0A84E|
+10 oz chxbreast; 2 flourtort; 3 c romaine; 1/4 c greek; 3 T parm; 1 T lemon; 1 t dijon; 1 t worcester; 1 garlic; 2 t oliveoil; 1/8 t pepper
+- Warm the oil over medium high heat. Cook the chicken 5 to 6 minutes a side, until it reaches 165°F. Rest and slice.
+- Mix the yogurt, Parmesan, lemon juice, mustard, Worcestershire, garlic, crushed, and pepper.
+- Toss with the lettuce, chopped, and the chicken. Roll up in the tortillas.
+@chicken-tikka|Weeknight chicken tikka|d|35|4|curry:#F07A35|
+1.5 lb chxthigh; 3/4 c greek; 2 c crushed; 1 onion; 4 garlic; 1 T ginger; 1 1/2 T curry; 1 t cumin; 1 t paprika; 1 T canola; 1/2 t salt; 1 c whiterice; 1/4 c cilantro
+- Cook the rice by the package directions.
+- Cut the chicken into chunks and toss with ¼ cup of the yogurt and half the curry powder.
+- Warm the oil over medium heat. Cook the onion, chopped, for 6 minutes, then the garlic, ginger, cumin, paprika and the rest of the curry powder for 1 minute.
+- Add the chicken and cook 5 minutes. Add the tomatoes and salt and simmer 12 minutes, until the chicken reaches 165°F.
+- Take off the heat and stir in the rest of the yogurt. Serve over the rice with the cilantro.
+@bbq-chicken-sweet-potato|BBQ chicken stuffed sweet potatoes|d|50|4|potato|
+1 lb chxbreast; 4 sweetpot; 1/2 c bbq; 1/2 c cheddar; 2 scallion; 1/4 c greek
+- Heat the oven to 425°F. Prick the sweet potatoes and bake 40 to 45 minutes, until soft.
+- Cover the chicken with water in a pot, simmer 12 to 15 minutes, until it reaches 165°F, then drain and shred.
+- Warm the chicken with the barbecue sauce.
+- Split the potatoes and fill with the chicken, cheese, yogurt and green onions.
+@chicken-salad-grape|Creamy grape chicken salad|l|25|4|sandwich:#B57BE0|
+1 lb chxbreast; 1/2 c greek; 2 T mayo; 1 c grapes; 2 celery; 1/4 c walnuts; 1 T lemon; 1/4 t salt; 1/4 t pepper; 8 wwbread; 2 c romaine
+- Simmer the chicken in water for 12 to 15 minutes, until it reaches 165°F. Cool and chop.
+- Mix the yogurt, mayonnaise, lemon juice, salt and pepper.
+- Fold in the chicken, the grapes, halved, and the celery and walnuts, chopped.
+- Build sandwiches with the bread and lettuce.
+@pesto-chicken-pasta|Pesto chicken pasta|d|25|4|pasta:#5DBB4F|
+1 lb chxbreast; 8 oz wwpasta; 1/3 c pesto; 2 c cherry; 3 c spinach; 2 t oliveoil; 2 T parm
+- Boil the pasta by the package directions. Save ½ cup of the water, then drain.
+- Warm the oil over medium high heat. Cook the chicken, cut small, for 7 to 8 minutes, until it reaches 165°F.
+- Add the tomatoes, halved, for 2 minutes, then the spinach until it wilts.
+- Take off the heat and toss with the pasta, pesto and a splash of the pasta water. Top with the Parmesan.
+@white-chicken-chili|White chicken chili|d|40|6|soup:#F3DFAE|
+1.5 lb chxbreast; 2 can whitebeans; 1 can chiles; 1 c corn; 4 c chxbroth; 1 onion; 3 garlic; 1 T oliveoil; 2 t cumin; 1 t oregano; 1/2 c sourcream; 1 lime
+- Warm the oil in a big pot over medium heat. Cook the onion, chopped, for 6 minutes. Add the garlic, chopped, with the cumin and oregano for 1 minute.
+- Add the broth, chicken and green chiles. Simmer 15 to 18 minutes, until the chicken reaches 165°F, then take it out and shred it.
+- Mash a cup of the beans. Add all the beans, the corn and the chicken and simmer 5 minutes.
+- Take off the heat and stir in the sour cream and lime juice.
+@honey-garlic-thighs|Honey garlic chicken and green beans|d|30|4|chicken|
+1.5 lb chxthigh; 1 lb greenbeans; 3 T honey; 2 T soy; 4 garlic; 1 T cider; 1 T oliveoil; 1/4 t pepper
+- Warm the oil in a large pan over medium high heat. Season the chicken with the pepper and cook 5 to 6 minutes a side, until it reaches 165°F. Move it to a plate.
+- Add the garlic, chopped, for 30 seconds, then the honey, soy sauce and vinegar. Bubble 2 minutes.
+- Steam the green beans 5 minutes.
+- Turn the chicken in the sauce and serve with the green beans.
+@chicken-quinoa-salad|Lemon chicken quinoa salad|l|30|4|salad|
+1 lb chxbreast; 1 c quinoa; 1 cucumber; 2 c cherry; 1/2 c feta; 1/2 c parsley; 2 lemon; 2 T oliveoil; 1/4 t salt; 1/4 t pepper
+- Rinse the quinoa and simmer in 2 cups water for 15 minutes. Cover for 5 minutes, then fluff.
+- Season the chicken with the salt and pepper. Cook in 1 tablespoon of the oil over medium high heat, 5 to 6 minutes a side, until it reaches 165°F. Slice.
+- Toss the quinoa with the cucumber, tomatoes and parsley, all chopped, the lemon juice and the rest of the oil.
+- Top with the chicken and feta.
+@thai-chicken-lettuce|Thai basil chicken lettuce cups|ld|20|4|wrap|
+1.25 lb gchx; 1 romaine; 1 redpepper; 4 garlic; 1 jalapeno; 2 T soy; 1 T oyster; 2 t brownsugar; 1 T canola; 1/2 c basil; 1 lime
+- Heat the oil over high heat. Cook the garlic and jalapeño, chopped, for 30 seconds.
+- Add the chicken and cook 6 minutes, breaking it up, until it reaches 165°F.
+- Add the pepper, chopped, the soy sauce, oyster sauce and brown sugar and cook 2 minutes.
+- Stir in the basil and lime juice. Spoon into the lettuce leaves.
+@chicken-enchiladas|Chicken and black bean enchiladas|d|45|5|taco|
+1 lb chxbreast; 10 corntort; 2 c enchilada; 1 can blackbeans; 1 c jack; 1 c spinach; 1/2 onion; 1 t cumin
+- Heat the oven to 375°F. Simmer the chicken in water for 12 to 15 minutes, until it reaches 165°F, then shred.
+- Mix the chicken with the beans, cumin, the spinach and onion, chopped, a third of the sauce and a third of the cheese.
+- Warm the tortillas so they bend. Fill, roll, and set in a baking dish.
+- Pour over the rest of the sauce and cheese. Bake 20 minutes, until bubbling. One serving is two enchiladas.
+@beef-broccoli|Beef and broccoli|d|25|4|beef|
+1.25 lb flank; 5 c broccoli; 1 c whiterice; 3 T soy; 1 T oyster; 1 T brownsugar; 1 T cornstarch; 4 garlic; 1 T ginger; 1 T canola
+- Cook the rice by the package directions.
+- Slice the steak thin, across the grain. Toss with the cornstarch and 1 tablespoon of the soy sauce.
+- Heat the oil over high heat. Sear the beef in two batches, 2 minutes each, until browned and at least 145°F. Move it to a plate.
+- Add the broccoli and ⅓ cup water, cover, and steam 3 minutes. Add the garlic and ginger, chopped, for 30 seconds.
+- Return the beef with the rest of the soy sauce, the oyster sauce and brown sugar. Toss 1 minute and serve over the rice.
+@beef-tacos|Classic beef tacos|d|20|4|taco|
+1 lb gbeef; 8 corntort; 2 c romaine; 1 tomato; 1/2 c cheddar; 1/2 c salsa; 1 T chilipow; 1 t cumin; 1/2 t garlicpow; 1/4 t salt
+- Brown the beef over medium high heat for 7 minutes, breaking it up, until it reaches 160°F. Drain.
+- Add the chili powder, cumin, garlic powder, salt and ⅓ cup water. Simmer 3 minutes.
+- Warm the tortillas. Fill with the beef, the lettuce, shredded, the tomato, chopped, and the cheese and salsa.
+@beef-chili|Hearty beef and bean chili|d|45|6|soup:#B83A24|
+1.25 lb gbeef; 1 can kidney; 1 can blackbeans; 1 can crushed; 1 onion; 1 greenpepper; 3 garlic; 3 T chilipow; 1 T cumin; 1 t paprika; 1 c beefbroth; 1/4 t salt
+- Brown the beef in a big pot over medium high heat for 7 minutes, until it reaches 160°F. Drain.
+- Add the onion and pepper, chopped, and cook 6 minutes. Add the garlic, chopped, with the chili powder, cumin and paprika for 1 minute.
+- Add the tomatoes, beans, broth and salt. Simmer 25 minutes, stirring now and then.
+@turkey-burgers|Juicy turkey burgers|ld|25|4|burger|
+1.25 lb gturkey; 4 bun; 1 egg; 1/4 c crumbs; 1 T worcester; 1/2 t garlicpow; 1/4 t salt; 1/4 t pepper; 1 T oliveoil; 1 tomato; 1 c romaine; 1/4 c greek; 1 T dijon
+- Mix the turkey, egg, breadcrumbs, Worcestershire, garlic powder, salt and pepper. Shape 4 patties.
+- Warm the oil over medium heat. Cook the patties 5 to 6 minutes a side, until they reach 165°F.
+- Stir the yogurt and mustard together and spread on the buns.
+- Add the burgers, sliced tomato and lettuce.
+@cheeseburgers|Skillet cheeseburgers|d|20|4|burger|
+1.25 lb gbeef; 4 bun; 4 cheddar; 1 tomato; 1 c romaine; 1 pickle; 1/2 t salt; 1/2 t pepper; 2 T ketchup; 1 T dijon
+- Shape the beef into 4 patties a little wider than the buns. Season with the salt and pepper.
+- Cook in a hot pan over medium high heat, 4 minutes a side, until they reach 160°F. Add the cheese for the last minute.
+- Toast the buns and add the ketchup, mustard, burgers, lettuce, tomato and sliced pickle.
+@steak-potatoes|Garlic butter steak and potatoes|d|35|4|beef|
+1.5 lb sirloin; 1.5 lb potato; 2 T butter; 4 garlic; 1 T oliveoil; 1 t rosemary; 3/4 t salt; 1/2 t pepper; 4 c arugula
+- Heat the oven to 425°F. Cube the potatoes, toss with the oil, rosemary and half the salt, and roast 28 to 30 minutes, turning once.
+- Pat the steak dry and season with the pepper and the rest of the salt. Sear in a very hot pan 4 to 5 minutes a side, until it reaches 145°F.
+- Take the pan off the heat. Melt in the butter with the garlic, chopped, and spoon it over the steak. Rest 5 minutes.
+- Slice and serve with the potatoes and arugula.
+@steak-salad|Balsamic steak salad|ld|25|4|salad:#8A3B2B|
+1 lb flank; 8 c greens; 2 c cherry; 1 avocado; 1/2 c feta; 1/4 c redonion; 3 T balsamic; 2 T oliveoil; 1 t dijon; 1/2 t salt; 1/4 t pepper
+- Season the steak with the salt and pepper. Sear over high heat 4 to 5 minutes a side, until it reaches 145°F. Rest 5 minutes and slice thin across the grain.
+- Whisk the vinegar, oil and mustard.
+- Toss the greens, the tomatoes, halved, and the onion, sliced, with the dressing. Top with the steak, avocado and feta.
+@spaghetti-bolognese|Spaghetti and meat sauce|d|40|6|pasta|
+1 lb gbeef; 12 oz pasta; 1 can crushed; 2 T paste; 1 onion; 2 carrot; 4 garlic; 1 T oliveoil; 2 t oregano; 1 t drybasil; 1/2 t salt; 1/4 c parm
+- Warm the oil over medium heat. Cook the onion and carrots, chopped small, for 8 minutes.
+- Add the beef and brown 7 minutes, until it reaches 160°F. Stir in the garlic, chopped, the tomato paste, oregano and basil for 1 minute.
+- Add the tomatoes and salt and simmer 18 minutes.
+- Boil the pasta by the package directions, drain, and toss with the sauce. Top with the Parmesan.
+@beef-stew|Cozy beef stew|d|120|6|soup:#9A5230|slow
+1.75 lb stewbeef; 1.5 lb potato; 4 carrot; 2 celery; 1 onion; 3 garlic; 4 c beefbroth; 2 T paste; 3 T flour; 2 T oliveoil; 1 T worcester; 1 t thyme; 3/4 t salt; 1/2 t pepper; 1 c peas
+- Toss the beef with the flour, salt and pepper. Brown in the oil in a big pot over medium high heat, in two batches.
+- Add the onion, chopped, and cook 5 minutes. Stir in the garlic, chopped, the tomato paste and thyme for 1 minute.
+- Add the broth and Worcestershire. Cover and simmer on low for 60 minutes.
+- Add the potatoes, carrots and celery, cut in chunks. Simmer 35 minutes, until everything is tender. Stir in the peas for 3 minutes.
+@korean-beef-bowl|Korean style beef bowls|d|25|4|rice:#8A3B2B|
+1 lb gbeef; 1 c whiterice; 3 T soy; 2 T brownsugar; 1 T sesameoil; 4 garlic; 1 T ginger; 2 t sriracha; 3 scallion; 1 cucumber; 1 T sesame
+- Cook the rice by the package directions.
+- Brown the beef over medium high heat for 7 minutes, until it reaches 160°F. Drain.
+- Add the garlic and ginger, chopped, for 1 minute. Stir in the soy sauce, brown sugar, sesame oil and sriracha and simmer 2 minutes.
+- Serve over the rice with the cucumber, sliced, the green onions and the sesame seeds.
+@stuffed-peppers|Beef stuffed peppers|d|55|4|potato|
+1 lb gbeef; 4 redpepper; 1/2 c whiterice; 1 can diced; 1/2 onion; 2 garlic; 3/4 c mozz; 1 t oregano; 1/2 t salt; 1/4 t pepper
+- Heat the oven to 375°F. Cook the rice by the package directions.
+- Brown the beef with the onion and garlic, chopped, for 8 minutes, until it reaches 160°F. Drain.
+- Stir in the tomatoes, rice, oregano, salt and pepper.
+- Halve and seed the peppers, fill, and set in a baking dish with ¼ cup water. Cover and bake 30 minutes.
+- Uncover, add the mozzarella, and bake 5 more minutes.
+@philly-skillet|Philly cheesesteak skillet|d|25|4|beef|
+1.25 lb sirloin; 2 greenpepper; 1 onion; 2 c mushroom; 4 swiss; 1 1/2 T oliveoil; 1 T worcester; 1/2 t garlicpow; 1/2 t salt; 1/4 t pepper
+- Slice the steak very thin and season with the garlic powder, salt and pepper.
+- Heat half the oil over high heat. Sear the steak 3 minutes, until it reaches 145°F, and move it to a plate.
+- Cook the peppers, onion and mushrooms, sliced, in the rest of the oil for 8 minutes.
+- Return the steak with the Worcestershire, top with the cheese, and cover 1 minute to melt.
+@turkey-meatballs|Turkey meatballs and zucchini noodles|d|35|4|pasta|
+1.25 lb gturkey; 1/3 c crumbs; 1 egg; 1/4 c parm; 2 garlic; 1 t oregano; 1/4 t salt; 2 c marinara; 4 zucchini; 1 T oliveoil
+- Heat the oven to 400°F. Mix the turkey, breadcrumbs, egg, Parmesan, garlic, crushed, oregano and salt. Roll into 20 balls.
+- Bake on a lined sheet 16 to 18 minutes, until they reach 165°F.
+- Warm the marinara and add the meatballs.
+- Cut the zucchini into ribbons with a peeler. Cook in the oil over medium high heat for 2 minutes and top with the meatballs.
+@turkey-chili-mac|One pot turkey taco pasta|d|30|5|pasta|
+1 lb gturkey; 8 oz wwpasta; 1 can blackbeans; 1 can diced; 3/4 c salsa; 2 1/2 c chxbroth; 1 c cheddar; 1 onion; 1 T chilipow; 1 t cumin
+- Brown the turkey with the onion, chopped, in a big pot for 8 minutes, until it reaches 165°F.
+- Stir in the chili powder and cumin for 1 minute. Add the tomatoes, salsa, broth and dry pasta.
+- Cover and simmer 12 minutes, stirring often, until the pasta is tender.
+- Stir in the beans and cheese until hot and melted.
+@turkey-lettuce-sandwich|Turkey avocado sandwich|l|10|1|sandwich|
+2 wwbread; 3 deliturkey; 1/4 avocado; 1/2 tomato; 1/2 c romaine; 2 t dijon
+- Spread the bread with the mustard and mashed avocado.
+- Layer on the turkey, sliced tomato and lettuce.
+@turkey-soup|Turkey, white bean and kale soup|ld|35|5|soup:#E9A24B|
+1 lb gturkey; 1 can whitebeans; 4 c kale; 2 carrot; 1 onion; 3 garlic; 5 c chxbroth; 1 can diced; 1 T oliveoil; 1 t oregano; 1/2 t rosemary
+- Warm the oil in a big pot. Cook the onion and carrots, chopped, for 6 minutes.
+- Add the turkey and garlic, chopped, and cook 7 minutes, until the turkey reaches 165°F.
+- Add the broth, tomatoes, beans, oregano and rosemary. Simmer 12 minutes.
+- Stir in the kale, chopped, for 4 minutes.
+@pork-tenderloin-apples|Roast pork tenderloin with apples|d|40|4|pork|
+1.25 lb porktend; 2 apple; 1 onion; 1.5 T oliveoil; 1 T dijon; 1 T maple; 1 t thyme; 1/2 t salt; 1/4 t pepper; 1 lb sprouts
+- Heat the oven to 425°F. Mix the mustard, maple syrup, thyme and half the oil.
+- Season the pork with the salt and pepper. Sear in the rest of the oil in an ovenproof pan, 5 minutes in all, and brush with the mustard mix.
+- Add the apples and onion, cut in wedges, and the sprouts, halved.
+- Roast 18 to 20 minutes, until the pork reaches 145°F. Rest 5 minutes before slicing.
+@pork-chops-green-beans|Garlic pork chops and green beans|d|25|4|pork|
+1.5 lb porkchop; 1 lb greenbeans; 4 garlic; 1 T oliveoil; 1 T butter; 1/2 c chxbroth; 1 t paprika; 1/2 t thyme; 1/2 t salt; 1/4 t pepper
+- Season the pork with the paprika, thyme, salt and pepper.
+- Warm the oil over medium high heat. Cook the pork 4 to 5 minutes a side, until it reaches 145°F. Rest on a plate.
+- Cook the garlic, chopped, for 30 seconds. Add the broth and green beans, cover, and cook 5 minutes.
+- Stir in the butter and serve with the pork.
+@pork-carnitas-bowl|Pork and pineapple rice bowls|d|50|4|rice:#E9A78C|
+1.25 lb porktend; 1 c brownrice; 2 c pineapple; 1 redpepper; 1/2 redonion; 2 T soy; 1 T honey; 1 T canola; 2 garlic; 1 lime; 1/4 c cilantro
+- Cook the rice by the package directions.
+- Cut the pork into small cubes. Cook in the oil over medium high heat for 6 minutes, until it reaches 145°F.
+- Add the pepper and onion, chopped, for 4 minutes, then the garlic, chopped, and the pineapple for 2 minutes.
+- Stir in the soy sauce and honey. Serve over the rice with the lime juice and cilantro.
+@sausage-peppers|Sheet pan sausage and peppers|d|35|4|pork|
+4 sausage; 2 redpepper; 1 greenpepper; 1 onion; 1 lb potato; 1 T oliveoil; 1 t oregano; 1/4 t pepper
+- Heat the oven to 425°F. Cube the potatoes small and slice the peppers and onion.
+- Toss the vegetables with the oil, oregano and pepper on a big baking sheet. Set the sausages on top.
+- Roast 25 to 28 minutes, turning once, until the sausages reach 160°F.
+@ham-pea-pasta|Ham and pea pasta|d|20|4|pasta:#F6A5A5|
+8 oz pasta; 8 oz ham; 1 1/2 c peas; 1/2 c creamch; 1/2 c milk; 1/4 c parm; 2 garlic; 2 t oliveoil; 1/4 t pepper; 1 T lemon
+- Boil the pasta by the package directions, adding the peas for the last 2 minutes. Drain.
+- Warm the oil over medium heat. Cook the ham, chopped, and the garlic, chopped, for 3 minutes.
+- Stir in the cream cheese and milk until smooth. Add the pasta, peas, Parmesan, lemon juice and pepper and toss.
+@blt-avocado|BLT with avocado|l|15|2|sandwich|
+4 bacon; 4 wwbread; 1 tomato; 1 c romaine; 1/2 avocado; 1 T mayo
+- Cook the bacon in a cold pan over medium heat for 8 to 10 minutes, turning, until crisp. Drain on paper towels.
+- Toast the bread and spread with the mayonnaise and mashed avocado.
+- Fill with the bacon, sliced tomato and lettuce.
+@lemon-salmon|Lemon salmon and green beans|d|25|4|fish|
+1.25 lb salmon; 1 lb greenbeans; 1 lemon; 1 1/2 T oliveoil; 2 garlic; 1 T dill; 1/2 t salt; 1/4 t pepper
+- Heat the oven to 425°F. Toss the green beans with half the oil and half the salt on a baking sheet and roast 5 minutes.
+- Mix the rest of the oil and salt with the lemon juice, garlic, chopped, and pepper.
+- Push the beans aside, add the salmon, and spoon over the mix. Roast 12 to 14 minutes, until the salmon reaches 145°F. Finish with the dill.
+@teriyaki-salmon-bowl|Sticky salmon rice bowls|d|50|4|fish|
+1.25 lb salmon; 1 c brownrice; 1 1/2 c edamame; 1 cucumber; 1 carrot; 3 T soy; 2 T honey; 1 T ricevin; 1 t cornstarch; 1 T ginger; 1 T sesame; 1 avocado
+- Cook the rice by the package directions. Boil the edamame 4 minutes and drain.
+- Simmer the soy sauce, honey, vinegar, ginger, grated, and the cornstarch mixed with 2 tablespoons water for 2 minutes, until thick.
+- Heat the oven to 400°F. Brush the salmon with half the sauce and bake 12 to 14 minutes, until it reaches 145°F.
+- Fill bowls with the rice, edamame, the cucumber, carrot and avocado, sliced, and the salmon. Add the rest of the sauce and the sesame seeds.
+@fish-tacos|Chili lime fish tacos|ld|25|4|taco|
+1.25 lb cod; 8 corntort; 3 c redcabbage; 1/2 c greek; 2 lime; 1 avocado; 1 1/2 T oliveoil; 2 t chilipow; 1/2 t cumin; 1/2 t salt; 1/4 c cilantro
+- Pat the fish dry and rub with the chili powder, cumin and salt.
+- Warm the oil over medium high heat. Cook the fish 3 to 4 minutes a side, until it flakes and reaches 145°F.
+- Toss the cabbage, shredded, with the juice of 1 lime. Mix the yogurt with the rest of the lime juice.
+- Fill the warm tortillas with the cabbage, fish, sliced avocado, yogurt sauce and cilantro.
+@garlic-shrimp-pasta|Garlic shrimp pasta|d|20|4|pasta:#FF9E7A|
+1 lb shrimp; 8 oz pasta; 5 garlic; 2 T oliveoil; 1 T butter; 1 lemon; 4 c spinach; 1/4 c parm; 1/4 t pepper; 1/4 c parsley
+- Boil the pasta by the package directions. Save ½ cup of the water, then drain.
+- Warm the oil over medium high heat. Cook the shrimp 2 minutes a side, until pink and firm, and move to a plate.
+- Cook the garlic, chopped, in the butter for 30 seconds. Add the lemon juice, spinach and a splash of pasta water until the spinach wilts.
+- Toss with the pasta, shrimp, Parmesan, pepper and parsley.
+@shrimp-stir-fry|Shrimp and veggie stir fry|d|25|4|rice:#FF9E7A|
+1.25 lb shrimp; 1 c whiterice; 2 c greenbeans; 2 redpepper; 1 carrot; 1 1/2 T soy; 1 T honey; 2 t cornstarch; 3 garlic; 1 T ginger; 1 T canola; 1/4 c cashews
+- Cook the rice by the package directions.
+- Mix the soy sauce, honey, cornstarch and ⅓ cup water.
+- Heat the oil over high heat. Cook the green beans, peppers and carrot, sliced thin, for 5 minutes.
+- Add the garlic and ginger, chopped, and the shrimp. Cook 3 to 4 minutes, until the shrimp are pink and firm.
+- Stir in the sauce for 1 minute, until glossy. Serve over the rice with the cashews.
+@baked-cod-tomatoes|Baked cod with tomatoes and olives|d|30|4|fish|
+1.5 lb cod; 3 c cherry; 1/3 c olives; 1 T capers; 3 garlic; 2 T oliveoil; 1 t oregano; 1 lemon; 1/4 t salt; 1/4 t pepper; 1 c couscous
+- Heat the oven to 400°F. Toss the tomatoes, olives, capers and garlic, sliced, with the oil and oregano in a baking dish. Roast 10 minutes.
+- Season the cod with the salt and pepper, set it on top, and squeeze over the lemon. Bake 12 to 15 minutes, until it flakes and reaches 145°F.
+- Pour 1¼ cups boiling water over the couscous, cover 5 minutes, and fluff. Serve with the fish and juices.
+@tilapia-corn-salsa|Tilapia with corn and avocado salsa|d|20|4|fish|
+5 tilapia; 1 1/2 c corn; 1 avocado; 1 c cherry; 1/4 c redonion; 1 lime; 2 T cilantro; 1 T oliveoil; 1 t paprika; 1/2 t cumin; 1/2 t salt
+- Thaw the corn under warm water. Mix with the avocado, tomatoes and onion, all chopped, the lime juice, cilantro and half the salt.
+- Season the fish with the paprika, cumin and the rest of the salt.
+- Warm the oil over medium high heat. Cook the fish 3 minutes a side, until it flakes and reaches 145°F. Top with the salsa.
+@tuna-melt|Open faced tuna melt|l|15|2|sandwich:#F6B5A0|
+2 can tuna; 2 wwbread; 2 T mayo; 2 T greek; 1 celery; 2 t dijon; 1 tomato; 1/3 c cheddar; 1/8 t pepper
+- Drain the tuna. Mix with the mayonnaise, yogurt, mustard, pepper and celery, chopped.
+- Toast the bread, then top with the sliced tomato, tuna and cheese.
+- Broil 2 to 3 minutes, watching closely, until bubbling.
+@tuna-white-bean|Tuna and white bean salad|l|10|3|salad|
+2 can tuna; 1 can whitebeans; 1 c cherry; 1/4 c redonion; 3 c arugula; 1/4 c parsley; 2 T oliveoil; 1 lemon; 1/4 t pepper
+- Whisk the oil, lemon juice and pepper in a big bowl.
+- Add the drained tuna, the beans, the tomatoes, halved, and the onion and parsley, chopped.
+- Toss and serve over the arugula.
+@shrimp-tacos-mango|Mango shrimp tacos|ld|20|4|taco|
+1.25 lb shrimp; 8 corntort; 1 1/2 c mango; 2 c cabbage; 1 avocado; 1 jalapeno; 1 lime; 1 T oliveoil; 2 t chilipow; 1/2 t garlicpow; 1/4 c cilantro
+- Thaw and chop the mango. Mix with the jalapeño, chopped, the lime juice and cilantro.
+- Toss the shrimp with the chili powder and garlic powder. Cook in the oil over medium high heat, 2 minutes a side, until pink and firm.
+- Fill the warm tortillas with the shredded cabbage, shrimp, mango and sliced avocado.
+@lentil-soup|Golden lentil soup|ld|40|5|curry:#F2B02E|
+1 1/2 c redlentils; 1 onion; 3 carrot; 3 garlic; 1 T ginger; 1 T curry; 1 t turmeric; 1 T oliveoil; 6 c vegbroth; 1 c coconutmilk; 1 lemon; 2 c spinach
+- Warm the oil in a big pot over medium heat. Cook the onion and carrots, chopped, for 8 minutes.
+- Add the garlic and ginger, chopped, with the curry powder and turmeric for 1 minute.
+- Add the lentils, rinsed, and the broth. Simmer 18 to 20 minutes, until soft.
+- Stir in the coconut milk, spinach and lemon juice for 2 minutes.
+@chickpea-curry|Coconut chickpea curry|d|50|4|curry|
+2 can chickpeas; 1 c coconutmilk; 1 can diced; 1 onion; 4 c spinach; 3 garlic; 1 T ginger; 1 1/2 T curry; 1 T canola; 1/4 t salt; 1 c brownrice
+- Cook the rice by the package directions.
+- Warm the oil over medium heat. Cook the onion, chopped, for 7 minutes. Add the garlic and ginger, chopped, with the curry powder for 1 minute.
+- Add the chickpeas, tomatoes, coconut milk and salt. Simmer 12 minutes.
+- Stir in the spinach until it wilts. Serve over the rice.
+@black-bean-tacos|Crispy black bean tacos|ld|25|4|taco|
+2 can blackbeans; 8 corntort; 1 c jack; 1/2 c salsa; 1 t cumin; 1 t chilipow; 1 1/2 T canola; 2 c romaine; 1 avocado; 1 lime
+- Mash the beans with the salsa, cumin and chili powder.
+- Warm the tortillas so they bend. Spread half of each with the beans and cheese and fold.
+- Heat the oil over medium heat and cook the tacos 3 minutes a side, until crisp.
+- Serve with the lettuce, shredded, the avocado, sliced, and the lime.
+@veggie-chili|Three bean veggie chili|d|40|6|soup:#D9482B|
+1 can blackbeans; 1 can kidney; 1 can chickpeas; 1 can crushed; 1 c corn; 1 onion; 1 redpepper; 1 zucchini; 3 garlic; 1 T oliveoil; 3 T chilipow; 2 t cumin; 1 c vegbroth
+- Warm the oil in a big pot over medium heat. Cook the onion, pepper and zucchini, chopped, for 9 minutes.
+- Add the garlic, chopped, with the chili powder and cumin for 1 minute.
+- Add the tomatoes, all the beans, the chickpeas, corn and broth. Simmer 22 minutes.
+@tofu-stir-fry|Crispy sesame tofu bowls|d|50|4|rice:#F2C777|
+14 oz tofu; 1 c brownrice; 4 c broccoli; 2 carrot; 3 T soy; 2 T maple; 2 T cornstarch; 1 T canola; 1 T sesameoil; 3 garlic; 1 T sesame; 1 c edamame
+- Cook the rice by the package directions. Press the tofu dry and cut into cubes.
+- Toss the tofu with 1 tablespoon of the soy sauce, then the cornstarch. Fry in the canola oil over medium high heat for 10 minutes, turning, until crisp. Move to a plate.
+- Cook the broccoli, carrots, sliced thin, and edamame with ¼ cup water for 5 minutes. Add the garlic, chopped, for 30 seconds.
+- Stir in the rest of the soy sauce, the maple syrup and the sesame oil, then the tofu. Serve over the rice with the sesame seeds.
+@veggie-quesadilla|Spinach and mushroom quesadillas|l|20|2|taco|
+2 flourtort; 3 c spinach; 2 c mushroom; 2/3 c mozz; 1/2 c whitebeans; 2 t oliveoil; 1/4 t garlicpow; 1/4 c salsa
+- Warm half the oil over medium high heat. Cook the mushrooms, sliced, for 6 minutes. Add the spinach and garlic powder until wilted.
+- Mash the beans onto half of each tortilla. Add the vegetables and cheese and fold.
+- Cook in the rest of the oil over medium heat, 3 minutes a side, until golden. Serve with the salsa.
+@mediterranean-bowl|Mediterranean chickpea bowls|ld|25|4|rice:#E3BE7A|
+2 can chickpeas; 1 c quinoa; 1 cucumber; 2 c cherry; 1/3 c olives; 1/2 c feta; 1/2 c hummus; 2 lemon; 2 T oliveoil; 1 t oregano
+- Rinse the quinoa and simmer in 2 cups water for 15 minutes. Cover 5 minutes, then fluff.
+- Toss the chickpeas with the oil, lemon juice and oregano.
+- Fill bowls with the quinoa, chickpeas, the cucumber and tomatoes, chopped, and the olives. Top with the feta and hummus.
+@eggplant-parm|Baked eggplant Parmesan|d|55|4|pasta|
+1 1/2 eggplant; 2 egg; 3/4 c crumbs; 1/3 c parm; 2 c marinara; 1 c mozz; 2 T oliveoil; 1 t oregano; 1/4 c basil
+- Heat the oven to 425°F. Slice the eggplant ½ inch thick.
+- Mix the breadcrumbs, Parmesan and oregano. Dip the eggplant in the beaten eggs, then the crumbs.
+- Drizzle with the oil and bake on a lined sheet 25 minutes, turning once.
+- Layer in a baking dish with the marinara and mozzarella. Bake 15 minutes, until bubbling, and top with the basil.
+@sweet-potato-black-bean|Sweet potato and black bean bowls|ld|40|4|rice:#F08A35|
+4 c sweetpot; 1 can blackbeans; 1 c quinoa; 1 avocado; 2 c kale; 1/4 c pepitas; 1 1/2 T oliveoil; 1 t paprika; 1 t cumin; 1/2 t salt; 2 lime; 2 T tahini
+- Heat the oven to 425°F. Cube the sweet potatoes, toss with the oil, paprika, cumin and salt, and roast 25 minutes.
+- Rinse the quinoa and simmer in 2 cups water for 15 minutes. Cover 5 minutes, then fluff.
+- Mix the tahini, lime juice and 2 tablespoons water until smooth.
+- Rub the kale, chopped, with a little of the sauce to soften it. Fill bowls with everything, the avocado, sliced, and the pumpkin seeds.
+@tomato-soup|Roasted tomato and white bean soup|l|45|4|soup:#EE4B32|
+3 lb tomato; 1 can whitebeans; 1 onion; 5 garlic; 2 T oliveoil; 2 c vegbroth; 1/4 c basil; 1/2 t salt; 1/4 t pepper; 1/4 c greek
+- Heat the oven to 425°F. Halve the tomatoes, cut the onion in wedges, and roast with the garlic, oil, salt and pepper for 30 minutes.
+- Move to a pot with the beans and broth. Simmer 5 minutes.
+- Add the basil and blend until smooth. Let hot soup vent as you blend. Swirl in the yogurt.
+@veggie-fried-rice|Egg and veggie fried rice|ld|20|4|rice:#FFC93B|ahead
+1 1/4 c brownrice; 4 egg; 1 1/2 c peas; 2 carrot; 4 scallion; 3 garlic; 2 1/2 T soy; 1 T sesameoil; 1 T canola
+- Cook the rice ahead by the package directions and chill it. Cold rice fries best.
+- Scramble the eggs in half the canola oil and move to a plate.
+- Cook the carrots, chopped small, in the rest of the oil over high heat for 4 minutes. Add the peas and the garlic, chopped, for 1 minute.
+- Add the rice and cook 4 minutes. Stir in the soy sauce, sesame oil, eggs and green onions.
+@caprese-pasta|Tomato basil pasta with ricotta|d|25|4|pasta:#FF5A5F|
+10 oz wwpasta; 4 c cherry; 4 garlic; 2 T oliveoil; 3/4 c ricotta; 1/2 c basil; 1/4 c parm; 1/2 t salt; 1/4 t pepper
+- Boil the pasta by the package directions. Save ½ cup of the water, then drain.
+- Warm the oil over medium heat. Cook the tomatoes 8 minutes, until they burst. Add the garlic, chopped, salt and pepper for 1 minute.
+- Toss with the pasta and a splash of the water. Top with the ricotta, Parmesan and basil.
+@greek-lentil-salad|Greek lentil salad|l|35|4|salad|
+1 c lentils; 1 cucumber; 1 redpepper; 1 c cherry; 1/2 c feta; 1/4 c redonion; 1/2 c parsley; 2 T oliveoil; 2 T redvin; 1 t oregano; 1/4 t salt
+- Simmer the lentils in 4 cups water for 20 to 25 minutes, until tender but not mushy. Drain and cool.
+- Whisk the oil, vinegar, oregano and salt.
+- Toss with the lentils and the cucumber, pepper, tomatoes, onion and parsley, all chopped. Top with the feta.
+@peanut-noodles|Peanut noodles with crunchy veggies|ld|25|4|pasta:#C98A45|
+8 oz wwpasta; 1/3 c pb; 2 1/2 T soy; 1 T honey; 1 T ricevin; 1 lime; 2 t sriracha; 1 T ginger; 2 c redcabbage; 2 carrot; 1 cucumber; 1 c edamame; 3 T peanuts; 2 scallion
+- Boil the pasta by the package directions, adding the edamame for the last 3 minutes. Drain and rinse cool.
+- Whisk the peanut butter, soy sauce, honey, vinegar, lime juice, sriracha and ginger, grated, with ¼ cup warm water.
+- Toss the noodles with the sauce and the cabbage, carrots and cucumber, sliced thin. Top with the peanuts and green onions.
+@veggie-pizza-naan|Naan veggie pizzas|ld|20|2|pizza|
+2 naan; 1/3 c marinara; 2/3 c mozz; 1/2 greenpepper; 1 c mushroom; 2 T olives; 1/2 t oregano; 1 c arugula
+- Heat the oven to 425°F.
+- Spread the naan with the marinara. Add the cheese, the pepper and mushrooms, sliced thin, the olives and oregano.
+- Bake 9 to 11 minutes, until the edges are crisp. Top with the arugula.
+@butternut-mac|Butternut squash mac and cheese|d|35|5|pasta:#FF9A2E|
+10 oz wwpasta; 4 c butternut; 1 c milk; 1 1/4 c cheddar; 1/4 c parm; 2 garlic; 1 t dijon; 1/2 t salt; 1/4 t pepper; 3 c broccoli
+- Simmer the squash and garlic in water for 12 to 15 minutes, until very soft. Drain and blend with the milk, mustard, salt and pepper.
+- Boil the pasta by the package directions, adding the broccoli for the last 3 minutes. Drain.
+- Warm the sauce over low heat and stir in the cheeses until melted. Fold in the pasta and broccoli.
+@egg-salad|Lighter egg salad sandwich|l|20|2|sandwich:#FFD93B|
+4 egg; 2 T greek; 1 T mayo; 2 t dijon; 1 celery; 1 T dill; 1/8 t salt; 1/8 t pepper; 4 wwbread; 1 c romaine
+- Cover the eggs with cold water and bring to a boil. Cover, take off the heat, and rest 12 minutes. Cool in ice water and peel.
+- Chop the eggs and mix with the yogurt, mayonnaise, mustard, celery, chopped, dill, salt and pepper.
+- Build sandwiches with the bread and lettuce.
+@gnocchi-skillet|Skillet gnocchi with sausage and greens|d|25|4|pasta:#5DBB4F|
+1 lb gnocchi; 8 oz sausage; 5 c kale; 2 c cherry; 3 garlic; 1 T oliveoil; 1/2 c chxbroth; 2 T parm
+- Brown the sausage, broken up, in the oil over medium high heat for 7 minutes, until it reaches 160°F.
+- Add the gnocchi and cook 5 minutes, until golden.
+- Add the tomatoes, the garlic and kale, chopped, and the broth. Cover and cook 4 minutes. Top with the Parmesan.
+@cabbage-roll-bowl|Egg roll in a bowl|d|20|4|rice:#C98F62|
+1.25 lb gturkey; 6 c cabbage; 2 carrot; 4 garlic; 1 T ginger; 3 T soy; 1 T ricevin; 1 T sesameoil; 1 t sriracha; 3 scallion
+- Brown the turkey over medium high heat for 7 minutes, until it reaches 165°F.
+- Add the garlic and ginger, chopped, for 1 minute.
+- Add the cabbage and carrots, shredded, the soy sauce and vinegar. Cook 5 minutes, until just tender.
+- Stir in the sesame oil and sriracha and top with the green onions.

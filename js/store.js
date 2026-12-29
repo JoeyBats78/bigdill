@@ -1,6 +1,6 @@
 // Everything the person logs, kept on this phone.
 const KEY = 'bigdill.v1';
-const blank = () => ({ v: 1, foods: {}, log: {}, weights: {}, water: {}, goal: null, recent: [] });
+const blank = () => ({ v: 1, foods: {}, log: {}, weights: {}, water: {}, goal: null, recent: [], saved: [], allergy: { on: false, set: '' } });
 export let db = read();
 function read() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return { ...blank(), ...d }; } catch {} return blank(); }
 export function reload() { db = read(); }

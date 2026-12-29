@@ -1,0 +1,189 @@
+# @id | title | meals b l d s | minutes | servings | picture | extra tags
+@avocado-egg-toast|Avocado egg toast|b|10|2|egg|
+2 wwbread; 1 avocado; 2 egg; 1 t lemon; 1 t oliveoil; 1/4 t salt; 1/8 t pepper
+- Toast the bread. Mash the avocado with the lemon juice and half the salt.
+- Warm the oil in a nonstick pan over medium heat. Fry the eggs 3 to 4 minutes, until the whites are set and the yolks are as firm as you like.
+- Spread the avocado on the toast, top with the eggs, and finish with the pepper and the rest of the salt.
+@berry-yogurt-bowl|Berry yogurt crunch bowl|bs|5|1|yog|
+1 c greek; 1/2 c blueberries; 1/2 c strawberries; 1/4 c granola; 1 t honey
+- Spoon the yogurt into a bowl.
+- Top with the berries and granola, then drizzle with the honey.
+@peanut-banana-oats|Peanut butter banana oatmeal|b|10|1|oats|
+1/2 c oats; 1 c milk; 1 banana; 1 T pb; 1/4 t cinnamon
+- Simmer the oats and milk over medium heat for 5 minutes, stirring often.
+- Mash in half the banana and the cinnamon.
+- Top with the rest of the banana, sliced, and the peanut butter.
+@overnight-oats|Blueberry overnight oats|b|5|1|oats|ahead
+1/2 c oats; 1/2 c milk; 1/2 c greek; 1 T chia; 1/2 c blueberries; 2 t maple
+- Stir the oats, milk, yogurt, chia and maple syrup together in a jar.
+- Cover and chill overnight, or at least 4 hours.
+- Stir, then top with the blueberries.
+@veggie-omelet|Garden veggie omelet|b|15|1|omelet|
+3 egg; 1 c spinach; 1/4 c redpepper; 1/4 c mushroom; 2 T cheddar; 1 t oliveoil; 1/8 t salt; 1/8 t pepper
+- Warm the oil in a nonstick pan over medium heat. Cook the pepper and mushrooms, chopped, for 4 minutes. Add the spinach until it wilts, then move it all to a plate.
+- Beat the eggs with the salt and pepper. Pour into the pan and lift the edges so raw egg runs under, about 2 minutes.
+- When the top is just set, add the vegetables and cheese, fold, and cook 1 more minute.
+@banana-pancakes|Banana oat pancakes|b|20|2|pancake|
+1 c oats; 2 banana; 2 egg; 1/4 c milk; 1 t bp; 1/2 t cinnamon; 2 t butter; 2 T maple
+- Blend the oats, bananas, eggs, milk, baking powder and cinnamon until smooth. Rest 5 minutes.
+- Melt a little of the butter in a nonstick pan over medium low heat. Pour in small pancakes and cook 2 to 3 minutes, until bubbles form.
+- Flip and cook 2 more minutes. Serve with the maple syrup.
+@breakfast-burrito|Egg and black bean burrito|b|15|2|wrap|
+4 egg; 2 flourtort; 1/2 c blackbeans; 1/4 c cheddar; 1/4 c salsa; 1/2 avocado; 1 t canola
+- Warm the beans in a small pan or the microwave.
+- Heat the oil in a nonstick pan over medium low. Beat the eggs, pour in, and stir gently until just set, about 3 minutes.
+- Warm the tortillas. Fill with the eggs, beans, cheese, salsa and sliced avocado, then roll up.
+@green-smoothie|Mango green smoothie|bs|5|1|smoothie|
+1 c spinach; 1 c mango; 1/2 banana; 1/2 c greek; 3/4 c almondmilk; 1 T flax
+- Add the almond milk and spinach to a blender and blend until smooth.
+- Add everything else and blend again. Thin with a splash of water if it's too thick.
+@berry-protein-smoothie|Berry almond smoothie|bs|5|1|smoothie:#A06BE0|
+1 c frozenberries; 1/2 banana; 3/4 c greek; 1/2 c milk; 1 T almondbutter
+- Add everything to a blender, milk first.
+- Blend until smooth, about 1 minute.
+@egg-muffin-cups|Spinach feta egg muffins|bs|30|6|omelet|
+8 egg; 2 c spinach; 1/2 c redpepper; 1/2 c feta; 1/4 c milk; 1/4 t pepper; 2 t oliveoil
+- Heat the oven to 350°F. Brush a 12 cup muffin tin with the oil.
+- Chop the spinach and pepper and share them between the cups with the feta.
+- Beat the eggs, milk and pepper, then pour into the cups.
+- Bake 20 to 22 minutes, until the centers are set. One serving is two muffins. They keep 3 days in the fridge.
+@shakshuka|Shakshuka|bd|30|3|soup|
+1 T oliveoil; 1 onion; 1 redpepper; 3 garlic; 1 t cumin; 1 t paprika; 3 c crushed; 6 egg; 1/4 c feta; 1/4 t salt; 2 T parsley
+- Warm the oil in a wide pan over medium heat. Cook the onion and pepper, sliced, for 8 minutes.
+- Stir in the garlic, chopped, with the cumin and paprika for 1 minute. Add the tomatoes and salt and simmer 8 minutes.
+- Make six wells and crack in the eggs. Cover and cook 6 to 8 minutes, until the whites are set.
+- Top with the feta and parsley.
+@tofu-scramble|Turmeric tofu scramble|b|15|2|omelet|
+14 oz tofu; 1 T oliveoil; 1/2 onion; 2 c spinach; 1/2 redpepper; 1/2 t turmeric; 1/2 t cumin; 1/2 t salt; 1/4 t pepper
+- Crumble the tofu into bite sized pieces and pat dry.
+- Warm the oil over medium heat. Cook the onion and pepper, chopped, for 5 minutes.
+- Add the tofu, turmeric, cumin, salt and pepper. Cook 5 minutes, then stir in the spinach until it wilts.
+@ricotta-toast|Ricotta berry toast|bs|5|1|toast:#F2446B|
+2 wwbread; 1/2 c ricotta; 1/2 c raspberries; 1 t honey
+- Toast the bread and spread with the ricotta.
+- Mash the raspberries lightly on top and drizzle with the honey.
+@sausage-hash|Sausage and sweet potato hash|bd|30|4|hash|
+12 oz sausage; 3 c sweetpot; 1 onion; 1 greenpepper; 1 T oliveoil; 1/2 t paprika; 4 egg
+- Cut the sweet potatoes into small cubes. Warm the oil in a large pan over medium heat, add them, cover, and cook 10 minutes, stirring twice.
+- Add the sausage, broken up, with the onion and pepper, chopped, and the paprika. Cook 10 minutes, until the sausage reaches 160°F.
+- Make four wells, crack in the eggs, cover, and cook 4 to 5 minutes, until set.
+@apple-cinnamon-oats|Apple cinnamon baked oatmeal|b|45|6|oats:#C96A2B|
+3 c oats; 2 apple; 2 egg; 2 1/2 c milk; 1/4 c walnuts; 1/4 c maple; 1 t bp; 2 t cinnamon; 1/4 t salt; 1 t vanilla
+- Heat the oven to 375°F and grease an 8 inch baking dish.
+- Chop the apples. Beat the eggs, milk, maple syrup and vanilla in a big bowl.
+- Stir in the oats, apples, walnuts, baking powder, cinnamon and salt. Pour into the dish.
+- Bake 35 minutes, until set in the middle. It keeps 4 days in the fridge.
+@cottage-peach-bowl|Peach cottage cheese bowl|bs|5|1|yog|
+1 c cottage; 1 peach; 1 T pecans; 1 t honey; 1/4 t cinnamon
+- Spoon the cottage cheese into a bowl.
+- Top with the peach, sliced, and the pecans. Finish with the honey and cinnamon.
+@breakfast-sandwich|Turkey and Swiss egg muffin|b|10|1|sandwich|
+1 muffin; 1 egg; 1 deliturkey; 1 swiss; 1/2 c spinach; 1 t butter
+- Toast the muffin.
+- Melt the butter in a nonstick pan over medium heat. Break the egg in, pop the yolk, and cook 2 minutes a side, until firm.
+- Warm the turkey in the pan for 30 seconds. Stack the egg, turkey, cheese and spinach in the muffin.
+@chia-pudding|Chocolate chia pudding|bs|5|2|oats:#F2446B|ahead
+6 T chia; 1 1/2 c milk; 2 T cocoa; 1 1/2 T maple; 1/2 t vanilla; 1/2 c strawberries
+- Whisk the cocoa and maple syrup into a paste with a splash of the milk. Whisk in the rest of the milk, the vanilla and the chia.
+- Rest 10 minutes and whisk again so it doesn't clump. Cover and chill at least 3 hours.
+- Top with the strawberries, sliced.
+@huevos-rancheros|Huevos rancheros|b|20|2|taco|
+4 corntort; 4 egg; 1 c blackbeans; 1/2 c salsa; 1/4 c feta; 1/2 avocado; 2 t canola; 2 T cilantro
+- Warm the beans with half the salsa in a small pan.
+- Brush the tortillas with half the oil and crisp them in a hot pan, 1 minute a side.
+- Fry the eggs in the rest of the oil for 3 minutes, until the whites are set.
+- Top each tortilla with beans, an egg, salsa, feta, avocado and cilantro.
+@pumpkin-oatmeal|Pumpkin pie oatmeal|b|10|2|oats:#F08A35|
+1 c oats; 1 1/2 c milk; 3/4 c pumpkin; 1 1/2 T maple; 1 t cinnamon; 2 T pecans; 1/8 t salt
+- Simmer the oats, milk, pumpkin, cinnamon and salt over medium heat for 6 minutes, stirring often.
+- Stir in the maple syrup and top with the pecans.
+@tuna-bagel|Tuna and cucumber bagel|bl|10|2|sandwich:#F6B5A0|
+1 bagel; 1 can tuna; 3 T creamch; 1/2 c cucumber; 1 T capers; 1 T dill; 1 T lemon
+- Toast the bagel and spread it with the cream cheese.
+- Drain the tuna and mix with the lemon juice and dill.
+- Pile the tuna on each half and top with sliced cucumber and the capers. Half a bagel each.
+@veggie-frittata|Broccoli cheddar frittata|bl|30|4|omelet|
+8 egg; 3 c broccoli; 3/4 c cheddar; 1/2 onion; 1/4 c milk; 1 T oliveoil; 1/2 t salt; 1/4 t pepper
+- Heat the oven to 375°F. Chop the broccoli small and slice the onion.
+- Warm the oil in an ovenproof pan over medium heat. Cook the onion and broccoli for 6 minutes.
+- Beat the eggs, milk, salt, pepper and most of the cheese. Pour over the vegetables and cook 2 minutes without stirring.
+- Top with the rest of the cheese and bake 12 to 14 minutes, until set.
+@apple-pb|Apple slices with peanut butter dip|s|5|1|fruit|
+1 apple; 1 T pb; 2 T greek; 1/4 t cinnamon
+- Stir the peanut butter, yogurt and cinnamon until smooth.
+- Slice the apple and dip.
+@energy-bites|No bake oat energy bites|s|15|12|bites|ahead
+1 c oats; 1/2 c pb; 1/4 c honey; 3 T flax; 1 oz darkchoc; 1 t vanilla
+- Chop the chocolate finely.
+- Stir everything together until it holds. Add a teaspoon of water if it's crumbly.
+- Roll into 12 balls and chill 30 minutes. They keep a week in the fridge.
+@hummus-plate|Hummus and veggie plate|sl|10|2|salad|
+1/2 c hummus; 1 c carrot; 1 c cucumber; 1 redpepper; 1 pita
+- Cut the vegetables into sticks.
+- Toast the pita and cut it into wedges. Serve everything with the hummus.
+@popcorn-parm|Parmesan herb popcorn|s|10|2|snack|
+3 T popcorn; 1 T oliveoil; 2 T parm; 1/2 t oregano; 1/8 t garlicpow
+- Put the oil and 3 kernels in a lidded pot over medium high heat. When they pop, add the rest and cover.
+- Shake the pot often until the popping slows to every 2 seconds, about 4 minutes. Take off the heat.
+- Toss with the Parmesan, oregano and garlic powder.
+@crispy-chickpeas|Smoky roasted chickpeas|s|40|4|snack|
+2 can chickpeas; 1 1/2 T oliveoil; 1 1/2 t paprika; 1/2 t garlicpow; 1/2 t cumin; 1/4 t salt
+- Heat the oven to 400°F. Rinse the chickpeas and dry them very well.
+- Toss with the oil and salt and spread on a baking sheet.
+- Roast 30 to 35 minutes, shaking twice, until crisp. Toss with the paprika, garlic powder and cumin while hot.
+@guac|Fresh guacamole and chips|s|10|4|snack|
+2 avocado; 1 lime; 1/4 c redonion; 1/2 c cherry; 2 T cilantro; 1/4 t salt; 4 oz chips
+- Mash the avocados with the lime juice and salt.
+- Stir in the onion, tomatoes and cilantro, all chopped small. Serve with the chips.
+@caprese-skewers|Caprese skewers|s|10|4|salad|
+2 c cherry; 4 oz freshmozz; 1/4 c basil; 1 T balsamic; 2 t oliveoil
+- Cut the mozzarella into small cubes.
+- Thread the tomatoes, mozzarella and basil onto toothpicks.
+- Drizzle with the oil and vinegar.
+@edamame-chili|Garlic chili edamame|s|10|2|snack|
+2 c edamame; 1 t sesameoil; 2 garlic; 1 t sriracha; 1 t soy
+- Boil the edamame 4 minutes, then drain.
+- Warm the oil over medium heat and cook the garlic, chopped, for 30 seconds.
+- Toss in the edamame, sriracha and soy sauce.
+@rice-cake-avocado|Avocado rice cakes|s|5|1|toast:#7CC64B|
+2 ricecake; 1/2 avocado; 1 t lime; 1/4 c cherry; 1 T pepitas; 1/8 t salt
+- Mash the avocado with the lime juice and salt, then spread on the rice cakes.
+- Top with the tomatoes, sliced, and the pumpkin seeds.
+@yogurt-bark|Strawberry yogurt bark|s|10|6|fruit|ahead
+2 c greek; 2 T honey; 1 c strawberries; 1/4 c almonds; 1 oz darkchoc
+- Stir the honey into the yogurt and spread it on a lined baking sheet, about ½ inch thick.
+- Scatter over the strawberries, almonds and chocolate, all chopped.
+- Freeze 3 hours, then break into pieces. Keep it frozen.
+@tuna-cucumber|Tuna cucumber bites|s|10|2|bites:#8FD16A|
+1 can tuna; 1 cucumber; 2 T greek; 1 T mayo; 1 t dijon; 1 T dill; 1/8 t pepper
+- Drain the tuna and mix with the yogurt, mayonnaise, mustard, dill and pepper.
+- Slice the cucumber into thick rounds and top each with a spoonful.
+@turkey-rollups|Turkey and cheese roll ups|s|5|1|wrap:#F6A5A5|
+3 deliturkey; 1 swiss; 1/4 redpepper; 1 t dijon; 1/2 c spinach
+- Lay out the turkey and spread with the mustard.
+- Add strips of cheese and pepper and a few spinach leaves, then roll up.
+@trail-mix|Big Dill trail mix|s|5|6|snack|
+1/2 c almonds; 1/2 c pepitas; 1/4 c cranberries; 1/4 c raisins; 1 oz darkchoc
+- Chop the chocolate into chunks.
+- Mix everything and store in a jar. One serving is about ¼ cup.
+@date-bites|Almond stuffed dates|s|5|2|bites:#7A3B1E|
+4 dates; 4 t almondbutter; 1/8 t salt
+- Split each date and take out the pit.
+- Fill with the almond butter and sprinkle with the salt.
+@banana-sushi|Peanut butter banana wrap|s|5|1|wrap:#FFE27A|
+1 flourtort; 1 banana; 1 T pb; 1 t chia
+- Spread the tortilla with the peanut butter and sprinkle with the chia seeds.
+- Set the banana at one edge, roll up, and cut into rounds.
+@deviled-eggs|Dill pickle deviled eggs|s|25|4|egg|
+6 egg; 3 T greek; 1 T mayo; 2 t dijon; 1/2 pickle; 1 T dill; 1/4 t paprika
+- Cover the eggs with cold water and bring to a boil. Cover, take off the heat, and rest 12 minutes. Cool in ice water and peel.
+- Halve the eggs and mash the yolks with the yogurt, mayonnaise, mustard and the pickle, chopped small.
+- Spoon back into the whites and finish with the dill and paprika. One serving is three halves.
+@black-bean-dip|Warm black bean dip|s|15|6|soup:#4B3B3F|
+2 can blackbeans; 1/2 c salsa; 1/2 c jack; 1 t cumin; 1 lime; 3 oz chips
+- Mash the beans with the salsa, cumin and lime juice in a small pan over medium heat until hot, about 6 minutes.
+- Top with the cheese, cover for 2 minutes to melt, and serve with the chips.
+@cinnamon-pears|Warm cinnamon pears|s|15|2|fruit|
+2 pear; 2 t butter; 1 t cinnamon; 1/2 c greek; 2 T walnuts; 1 t maple
+- Slice the pears. Melt the butter over medium heat and cook them with the cinnamon for 8 minutes, until soft.
+- Serve warm over the yogurt with the walnuts and maple syrup.

@@ -31,3 +31,33 @@ test('speech', () => {
   a.deepEqual(N.spoken('one and a half cups of oatmeal'), { q: 'oatmeal', qty: 1.5, unit: 'cup' });
   a.equal(N.spoken('granola bar').q, 'granola bar'); a.equal(N.spoken('2% milk').q, '2% milk');
 });
+
+// ---- recipes
+const assert = a;
+import fs from 'node:fs'; import zlib from 'node:zlib';
+import * as R from '../js/recipes.js'; import { PICS } from '../js/plates.js';
+const book = JSON.parse(fs.readFileSync(new URL('../data/recipes.json', import.meta.url)));
+test('recipe nutrition matches USDA, added up a second way', () => {
+  const c = zlib.gunzipSync(fs.readFileSync(new URL('../data/generic.gz', import.meta.url))).toString().split('\f').map(x => x.split('\n')), at = {}; c[0].forEach((n, i) => at[n] ??= i);
+  for (const r of book.recipes) ['cal', 'p', 'c', 'f', 'fib', 'sug', 'sod', 'fe'].forEach((k, j) => {
+    const sum = r.ing.reduce((s, [id, , , g]) => { const i = at[book.ing[id].food]; assert.ok(i >= 0, id); return s + (+c[5 + j][i] || 0) * g / 100; }, 0) / r.n;
+    assert.ok(Math.abs(sum - r.per[k]) <= .3 + sum * .002, `${r.id} ${k} ${sum} ${r.per[k]}`);
+  });
+});
+test('allergy filter never shows a recipe with that ingredient', () => {
+  const words = { M: /milk(?! *,? *(unsweetened))|cheese|yogurt|butter$|cheddar|mozzarella|parmesan|feta|ricotta|jack|sour cream|swiss|pesto/i, E: /\beggs?\b|mayo/i, F: /salmon|cod |tilapia|tuna|worcestershire/i, S: /shrimp|oyster/i, T: /almond|walnut|pecan|cashew|pesto|granola/i, P: /peanut/i, W: /bread|pasta|flour|tortillas, 8|bun|bagel|muffin|naan|pita|couscous|egg noodle|soy sauce|oyster|gnocchi/i, Y: /tofu|edamame|soy sauce|oyster|mayo/i, N: /sesame|tahini|hummus/i };
+  for (const [a, re] of Object.entries(words)) for (const r of R.find(book, { avoid: a }).list) for (const [id] of r.ing) { const n = book.ing[id].n; assert.ok(!re.test(n) || /almond milk|peanut butter|almond butter|coconut milk/i.test(n) && a === 'M' || a === 'E' && n === 'Eggplant', `${a}: ${r.id} has ${n}`); }
+  const all = R.find(book, { avoid: 'MP' }); assert.equal(all.hid + all.list.length, book.recipes.length); assert.ok(all.list.length > 20);
+});
+test('recipe search and categories', () => {
+  const ids = o => R.find(book, o).list.map(r => r.id);
+  assert.equal(ids({ q: 'beef tacos' })[0], 'beef-tacos'); assert.ok(ids({ q: 'show me some salmon recipes' }).includes('lemon-salmon')); assert.ok(ids({ q: 'tomatoes' }).includes('tomato-soup')); assert.deepEqual(ids({ q: 'zzz' }), []);
+  assert.ok(R.find(book, { tags: ['chicken', 'quick'] }).list.every(r => r.tags.includes('chicken') && r.min <= 20)); assert.ok(ids({ tags: ['chicken', 'beef'] }).length > 20);
+  assert.deepEqual(ids({ seed: 'a' }), ids({ seed: 'a' })); assert.notDeepEqual(ids({ seed: 'a' }), ids({ seed: 'b' })); for (const m of ['breakfast', 'lunch', 'dinner', 'snack']) assert.ok(ids({ meal: m }).length >= 20, m);
+});
+test('kitchen amounts', () => {
+  const t = (q, u, x, k = 'rice') => R.amount([k, q, u], x);
+  assert.equal(t(1.25, 'lb'), '1¼ lb'); assert.equal(t(1, 'T', .5), '1½ tsp'); assert.equal(t(1, 't', 3), '1 tbsp'); assert.equal(t(.25, 'c', .5), '2 tbsp'); assert.equal(t(1, 'c', 1.5), '1½ cups'); assert.equal(t(2, 'e', 1, 'garlic'), '2 cloves'); assert.equal(t(.5, 'e', 1, 'avocado'), '½');
+  assert.equal(t(1, 'can', 2), '2 cans'); assert.equal(t(2, 'T', 4), '½ cup'); assert.equal(t(.125, 't', .25), '⅛ tsp'); assert.equal(t(12, 'oz', 2), '1½ lb');
+  for (const r of book.recipes) { assert.ok(PICS.includes(r.pic.split(':')[0]), r.pic); for (let n = 1; n < 25; n++) for (const i of r.ing) assert.match(R.amount(i, n / r.n), /^[\d⅛¼⅓½⅔¾]/, r.id); }
+});

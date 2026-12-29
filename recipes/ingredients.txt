@@ -1,0 +1,207 @@
+# id|name on lists|USDA food it is counted as|aisle|allergens|grams per unit|flags
+# allergens: M milk E egg F fish S shellfish T tree nuts P peanuts W wheat Y soy N sesame
+# a small letter means many brands add it, so the app asks people to check the label
+# units: c cup, T tablespoon, t teaspoon, e each (or slice, clove, can when named), can. lb, oz and g always work.
+# flags: x not vegetarian, h honey (not vegan)
+chxbreast|Chicken breast, boneless|Chicken, broilers or fryers, breast, skinless, boneless, meat only, with added solution, raw|Meat and fish|||x
+chxthigh|Chicken thighs, boneless|Chicken, broilers or fryers, dark meat, thigh, meat only, raw|Meat and fish|||x
+gchx|Ground chicken|Chicken, ground, raw|Meat and fish|||x
+gturkey|Ground turkey, 93% lean|Turkey, ground, 93% lean, 7% fat, raw|Meat and fish|||x
+deliturkey|Deli turkey, lower sodium|Turkey breast, low salt, prepackaged or deli, luncheon meat|Meat and fish|myw|e=28|x
+gbeef|Ground beef, 90% lean|Beef, ground, 90% lean meat / 10% fat, raw|Meat and fish|||x
+flank|Flank steak|Beef, flank, steak, separable lean and fat, trimmed to 0" fat, choice, raw|Meat and fish|||x
+sirloin|Sirloin steak, trimmed|Beef, top sirloin, steak, separable lean only, trimmed to 1/8" fat, choice, raw|Meat and fish|||x
+stewbeef|Beef stew meat|Beef, chuck for stew, separable lean and fat, all grades, raw|Meat and fish|||x
+porktend|Pork tenderloin|Pork, fresh, loin, tenderloin, separable lean and fat, raw|Meat and fish|||x
+porkchop|Pork chops, boneless|Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, raw|Meat and fish||e=185|x
+bacon|Bacon|Pork, cured, bacon, unprepared|Meat and fish||e=28|x
+sausage|Italian sausage|Sausage, Italian, pork, mild, raw|Meat and fish|myw|e=101|x
+ham|Deli ham|Ham, sliced, pre-packaged, deli meat (96%fat free, water added)|Meat and fish|myw|e=28|x
+salmon|Salmon fillets|Fish, salmon, Atlantic, farmed, raw|Meat and fish|F||x
+cod|Cod fillets|Fish, cod, Atlantic, raw|Meat and fish|F||x
+tilapia|Tilapia fillets|Fish, tilapia, raw|Meat and fish|F|e=116|x
+shrimp|Shrimp, peeled|Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)|Meat and fish|S||x
+tuna|Canned tuna in water|Fish, tuna, light, canned in water, drained solids|Pantry|F|can=113|x
+egg|Eggs|Egg, whole, raw, fresh|Dairy and eggs|E|e=50|
+eggwhite|Egg whites|Egg, white, raw, fresh|Dairy and eggs|E|e=33,c=243|
+milk|Milk, 2%|Milk, reduced fat (2%)|Dairy and eggs|M|c=244,T=15|
+greek|Greek yogurt, plain nonfat|Yogurt, Greek, nonfat milk, plain|Dairy and eggs|M|c=245,T=15|
+cheddar|Cheddar, shredded|Cheese, cheddar, sharp, sliced|Dairy and eggs|M|c=113,T=7,e=21|
+mozz|Mozzarella, shredded|Cheese, mozzarella, low moisture, part-skim|Dairy and eggs|M|c=113,T=7,e=28|
+freshmozz|Fresh mozzarella|Cheese, mozzarella, whole milk|Dairy and eggs|M|c=112,e=28|
+parm|Parmesan, grated|Cheese, parmesan, grated|Dairy and eggs|M|c=100,T=5|
+feta|Feta, crumbled|Cheese, feta|Dairy and eggs|M|c=150,T=9|
+cottage|Cottage cheese, 2%|Cheese, cottage, lowfat, 2% milkfat|Dairy and eggs|M|c=226|
+ricotta|Ricotta, part skim|Cheese, ricotta, part skim milk|Dairy and eggs|M|c=246,T=15|
+creamch|Cream cheese, light|Cream cheese, light|Dairy and eggs|M|c=240,T=15|
+goat|Goat cheese|Cheese, goat, soft type|Dairy and eggs|M|T=14|
+jack|Monterey Jack, shredded|Cheese, monterey|Dairy and eggs|M|c=113,T=7,e=28|
+swiss|Swiss cheese|Cheese, swiss|Dairy and eggs|M|c=108,e=28|
+sourcream|Sour cream, light|Cream, sour, reduced fat, cultured|Dairy and eggs|M|c=242,T=15|
+butter|Butter|Butter, salted|Dairy and eggs|M|T=14.2,t=4.7|
+tofu|Extra firm tofu|Tofu, extra firm, prepared with nigari|Produce|Y||
+hummus|Hummus|Hummus, commercial|Produce|Ny|c=246,T=15|
+oliveoil|Olive oil|Oil, olive, salad or cooking|Pantry||T=13.5,t=4.5,c=216|
+canola|Canola oil|Oil, canola|Pantry||T=14,t=4.5|
+sesameoil|Sesame oil|Oil, sesame, salad or cooking|Pantry|N|T=13.6,t=4.5|
+mayo|Light mayonnaise|Mayonnaise, light|Pantry|EY|c=240,T=15|
+chickpeas|Canned chickpeas, rinsed|Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water|Pantry||can=254,c=152|
+blackbeans|Canned black beans, rinsed|Black beans, from canned, no added fat|Pantry||can=254,c=172|
+kidney|Canned kidney beans, rinsed|Kidney beans, from canned, no added fat|Pantry||can=254,c=172|
+whitebeans|Canned white beans, rinsed|White beans, from canned, no added fat|Pantry||can=254,c=172|
+refried|Refried beans, fat free|Refried beans, canned, fat-free|Pantry|y|c=231,T=15|
+lentils|Dry lentils|Lentils, raw|Pantry||c=192|
+redlentils|Dry red lentils|Lentils, pink or red, raw|Pantry||c=192|
+edamame|Frozen shelled edamame|Edamame, frozen, unprepared|Frozen|Y|c=118|
+peas|Frozen peas|Peas, green, frozen, unprepared|Frozen||c=134|
+corn|Frozen corn|Corn, sweet, yellow, frozen, kernels cut off cob, unprepared|Frozen||c=136|
+quinoa|Quinoa|Quinoa, uncooked|Pantry||c=170|
+brownrice|Brown rice|Rice, brown, long-grain, raw|Pantry||c=185|
+whiterice|White rice|Rice, white, long-grain, regular, raw, enriched|Pantry||c=185|
+pasta|Pasta|Pasta, dry, enriched|Pantry|We||
+wwpasta|Whole wheat pasta|Pasta, whole-wheat, dry|Pantry|We||
+ricenoodles|Rice noodles|Rice noodles, dry|Pantry|||
+eggnoodles|Egg noodles|Noodles, egg, dry, enriched|Pantry|WE||
+couscous|Couscous|Couscous, dry|Pantry|W|c=173|
+oats|Rolled oats|Cereals, oats, regular and quick, not fortified, dry|Pantry|w|c=81,T=5|
+wwbread|Whole wheat bread|Bread, whole-wheat, commercially prepared|Bakery|Wmyn|e=32|
+sourdough|Sourdough bread|Bread, french or vienna (includes sourdough)|Bakery|Wyn|e=50|
+muffin|Whole wheat English muffins|Muffin, English, whole wheat|Bakery|Wmy|e=58|
+flourtort|Flour tortillas, 8 inch|Tortillas, ready-to-bake or -fry, flour, shelf stable|Bakery|Wy|e=49|
+corntort|Corn tortillas|Tortillas, ready-to-bake or -fry, corn|Bakery|w|e=24|
+pita|Whole wheat pitas|Bread, pita, whole-wheat|Bakery|Wyn|e=64|
+bun|Whole wheat burger buns|Rolls, hamburger or hot dog, whole wheat|Bakery|Wmyen|e=56|
+bagel|Whole wheat bagels|Bagel, whole wheat|Bakery|Wyn|e=105|
+naan|Naan|Bread, naan, plain, commercially prepared, refrigerated|Bakery|WMeyn|e=90|
+gnocchi|Potato gnocchi|Gnocchi, potato|Pantry|WEM||
+flour|All-purpose flour|Wheat flour, white, all-purpose, enriched, bleached|Pantry|W|c=125,T=8|
+wwflour|Whole wheat flour|Wheat flour, whole-grain (|Pantry|W|c=120|
+crumbs|Dry breadcrumbs|Bread, crumbs, dry, grated, plain|Pantry|WMyen|c=108,T=7|
+cornstarch|Cornstarch|Cornstarch|Pantry||T=8,t=2.7|
+granola|Granola|Cereal, granola|Pantry|TWmpyn|c=110,T=7|
+crackers|Whole wheat crackers|Crackers, whole-wheat|Pantry|Wmyn|e=4.6|
+popcorn|Popcorn kernels|Snacks, popcorn, air-popped|Pantry||T=11|
+chips|Tortilla chips|Tortilla chips, plain|Pantry|wn||
+ricecake|Brown rice cakes|Snacks, rice cakes, brown rice, corn|Pantry|yn|e=9|
+onion|Onions|Onions, raw|Produce||e=150,c=160|
+redonion|Red onions|Onions, raw|Produce||e=150,c=160|
+scallion|Green onions|Onions, spring or scallions|Produce||e=15|
+garlic|Garlic|Garlic, raw|Produce||e=3|
+ginger|Fresh ginger|Ginger root, raw|Produce||T=6,t=2|
+tomato|Tomatoes|Tomatoes, red, ripe, raw, year round average|Produce||e=123,c=180|
+cherry|Cherry tomatoes|Tomatoes, red, ripe, raw, year round average|Produce||c=149|
+spinach|Baby spinach|Spinach, raw|Produce||c=30|
+kale|Kale|Kale, raw|Produce||c=21|
+romaine|Romaine lettuce|Lettuce, cos or romaine, raw|Produce||c=47,e=350|
+arugula|Arugula|Arugula, raw|Produce||c=20|
+cabbage|Green cabbage|Cabbage, raw|Produce||c=70|
+redcabbage|Red cabbage|Cabbage, red, raw|Produce||c=70|
+bokchoy|Bok choy|Cabbage, chinese (pak-choi), raw|Produce||c=70|
+broccoli|Broccoli florets|Broccoli, raw|Produce||c=91|
+cauliflower|Cauliflower florets|Cauliflower, raw|Produce||c=107|
+carrot|Carrots|Carrots, raw|Produce||e=61,c=128|
+celery|Celery|Celery, raw|Produce||e=40|
+cucumber|Cucumbers|Cucumber, with peel, raw|Produce||e=301,c=104|
+redpepper|Red bell peppers|Peppers, sweet, red, raw|Produce||e=119,c=149|
+greenpepper|Green bell peppers|Peppers, sweet, green, raw|Produce||e=119,c=149|
+jalapeno|Jalapeños|Peppers, jalapeno, raw|Produce||e=14|
+zucchini|Zucchini|Squash, summer, zucchini, includes skin, raw|Produce||e=196,c=124|
+butternut|Butternut squash, cubed|Squash, winter, butternut, raw|Produce||c=140|
+mushroom|Mushrooms|Mushrooms, white, raw|Produce||c=70|
+asparagus|Asparagus|Asparagus, raw|Produce|||
+greenbeans|Green beans|Beans, snap, green, raw|Produce||c=100|
+sprouts|Brussels sprouts|Brussels sprouts, raw|Produce||c=88|
+sweetpot|Sweet potatoes|Sweet potato, raw, unprepared|Produce||e=130,c=133|
+potato|Potatoes|Potatoes, flesh and skin, raw|Produce||e=213,c=150|
+eggplant|Eggplant|Eggplant, raw|Produce||e=500,c=82|
+avocado|Avocados|Avocados, raw, California|Produce||e=136|
+greens|Mixed salad greens|Lettuce, cos or romaine, raw|Produce||c=35|
+lemon|Lemons|Lemon juice, raw|Produce||e=48,T=15|
+lime|Limes|Lime juice, raw|Produce||e=30,T=15|
+basil|Fresh basil|Basil, fresh|Produce||c=24,T=2.6|
+cilantro|Cilantro|Cilantro, raw|Produce||c=16,T=1|
+parsley|Fresh parsley|Parsley, fresh|Produce||c=60,T=3.8|
+dill|Fresh dill|Dill weed, fresh|Produce||c=8.9,T=0.6|
+banana|Bananas|Bananas, raw|Produce||e=118|
+apple|Apples|Apples, raw, golden delicious, with skin|Produce||e=182|
+blueberries|Blueberries|Blueberries, raw|Produce||c=148|
+strawberries|Strawberries|Strawberries, raw|Produce||c=152|
+raspberries|Raspberries|Raspberries, raw|Produce||c=123|
+mango|Frozen mango|Mango, frozen|Frozen||c=150|
+frozenberries|Frozen blueberries|Blueberries, frozen|Frozen||c=150|
+pineapple|Pineapple chunks|Pineapple, raw, all varieties|Produce||c=165|
+peach|Peaches|Peaches, yellow, raw|Produce||e=150|
+orange|Oranges|Oranges, raw, Florida|Produce||e=141|
+pear|Pears|Pears, raw|Produce||e=178|
+grapes|Grapes|Grapes, raw|Produce||c=150|
+dates|Medjool dates|Dates, medjool|Pantry||e=24|
+raisins|Raisins|Raisins|Pantry||T=9|
+cranberries|Dried cranberries|Cranberries, dried|Pantry||T=8|
+crushed|Crushed tomatoes|Tomatoes, crushed, canned|Pantry||c=242,can=794|
+diced|Canned diced tomatoes|Tomatoes, red, ripe, canned, packed in tomato juice|Pantry||c=242,can=411|
+paste|Tomato paste|Tomato products, canned, paste, without salt added|Pantry||T=16|
+marinara|Marinara sauce|Sauce, pasta, spaghetti/marinara, ready-to-serve|Pantry|m|c=264,T=16|
+salsa|Salsa|Sauce, salsa, ready-to-serve|Pantry||c=259,T=16|
+enchilada|Red enchilada sauce|Sauce, enchilada, red, mild, ready to serve|Pantry|wy|c=224,can=283|
+chiles|Canned green chiles|Peppers, chili, green, canned|Pantry||can=113|
+olives|Black olives|Olives, ripe, canned (small-extra large)|Pantry||T=8.4,c=135|
+sundried|Sun-dried tomatoes|Tomatoes, sun-dried|Pantry||c=54,T=3.4|
+capers|Capers|Capers, canned|Pantry||T=8.6|
+pickle|Dill pickles|Pickles, dill|Pantry||e=80|
+coconutmilk|Canned coconut milk|Coconut milk, used in cooking|Pantry||c=226,can=400|
+almondmilk|Almond milk, unsweetened|Beverages, almond milk, unsweetened, shelf stable|Dairy and eggs|Ty|c=262|
+pb|Peanut butter|Peanut butter, smooth style, without salt|Pantry|Pt|T=16,c=258|
+almondbutter|Almond butter|Almond butter, lower sodium|Pantry|Tp|T=16,c=250|
+almonds|Almonds|Nuts, almonds|Pantry|Tp|c=143,T=9|
+walnuts|Walnuts|Nuts, walnuts, english|Pantry|Tp|c=117,T=7.3|
+pecans|Pecans|Nuts, pecans|Pantry|Tp|c=109,T=6.8|
+cashews|Cashews|Nuts, cashew nuts, raw|Pantry|Tp|c=137,T=8.6|
+peanuts|Peanuts, unsalted|Peanuts, all types, dry-roasted, without salt|Pantry|Pt|c=146,T=9|
+chia|Chia seeds|Chia seeds|Pantry||T=10.5|
+flax|Ground flaxseed|Seeds, flaxseed|Pantry||T=7|
+pepitas|Pumpkin seeds|Pumpkin seeds, unsalted|Pantry||c=144,T=9|
+sesame|Sesame seeds|Sesame seeds|Pantry|N|T=9|
+sunflower|Sunflower seeds|Seeds, sunflower seed kernels, dry roasted, without salt|Pantry||T=8,c=128|
+tahini|Tahini|Tahini|Pantry|N|T=15|
+honey|Honey|Honey|Pantry||T=21,t=7|h
+maple|Maple syrup|Syrups, maple|Pantry||T=20,t=6.7|
+brownsugar|Brown sugar|Sugars, brown|Pantry||T=13.8,t=4.6,c=220|
+cocoa|Cocoa powder|Cocoa, dry powder, unsweetened|Pantry|m|T=5.4|
+darkchoc|Dark chocolate|Chocolate, dark, 70-85% cacao solids|Pantry|MYtpw||
+vanilla|Vanilla extract|Vanilla extract|Pantry||t=4.2|
+pumpkin|Canned pumpkin|Pumpkin, canned, without salt|Pantry||c=245|
+applesauce|Unsweetened applesauce|Applesauce, unsweetened|Pantry||c=245|
+soy|Reduced sodium soy sauce|Soy sauce, reduced sodium|Pantry|WY|T=16,t=5.3|
+fishsauce|Fish sauce|Fish sauce|Pantry|F|T=18,t=6|x
+oyster|Oyster sauce|Oyster sauce|Pantry|SWYf|T=18|x
+hoisin|Hoisin sauce|Hoisin sauce|Pantry|WYNp|T=16|
+sriracha|Sriracha|Sauce, hot chile, sriracha|Pantry||t=6.5,T=19.5|
+worcester|Worcestershire sauce|Worcestershire sauce|Pantry|Fwy|T=17,t=5.7|x
+dijon|Dijon mustard|Mustard, prepared, yellow|Pantry||T=15,t=5|
+ketchup|Ketchup|Ketchup|Pantry||T=17|
+bbq|Barbecue sauce|Barbecue sauce|Pantry|wyf|T=17,c=279|
+redvin|Red wine vinegar|Vinegar, red wine|Pantry||T=14.9|
+cider|Cider vinegar|Vinegar, cider|Pantry||T=14.9,t=5|
+balsamic|Balsamic vinegar|Vinegar, balsamic|Pantry||T=16|
+ricevin|Rice vinegar|Vinegar, cider|Pantry||T=14.9|
+chxbroth|Reduced sodium chicken broth|Soup, chicken broth, less/reduced sodium, ready to serve|Pantry|wym|c=240|x
+vegbroth|Vegetable broth|Soup, vegetable broth, ready to serve|Pantry|wy|c=221|
+beefbroth|Lower sodium beef broth|Soup, SWANSON, beef broth, lower sodium|Pantry|wym|c=230|x
+pesto|Basil pesto|Pesto sauce|Pantry|MTp|T=16|
+salt|Salt|Salt, table|Spices||t=6|
+bp|Baking powder|Leavening agents, baking powder, double-acting, sodium aluminum sulfate|Pantry||t=4.6|
+soda|Baking soda|Leavening agents, baking soda|Pantry||t=4.6|
+chilipow|Chili powder|Spices, chili powder|Spices||t=2.7,T=8|
+cumin|Ground cumin|Spices, cumin seed|Spices||t=2.1|
+paprika|Smoked paprika|Spices, paprika|Spices||t=2.3|
+oregano|Dried oregano|Spices, oregano, dried|Spices||t=1|
+drybasil|Dried basil|Spices, basil, dried|Spices||t=0.7|
+thyme|Dried thyme|Spices, thyme, dried|Spices||t=1|
+rosemary|Dried rosemary|Spices, rosemary, dried|Spices||t=1.2|
+cinnamon|Cinnamon|Spices, cinnamon, ground|Spices||t=2.6|
+curry|Curry powder|Spices, curry powder|Spices||t=2,T=6.3|
+turmeric|Turmeric|Spices, turmeric, ground|Spices||t=3|
+cayenne|Cayenne|Spices, pepper, red or cayenne|Spices||t=1.8|
+pepper|Black pepper|Spices, pepper, black|Spices||t=2.3|
+garlicpow|Garlic powder|Spices, garlic powder|Spices||t=3.1|
+onionpow|Onion powder|Spices, onion powder|Spices||t=2.4|
