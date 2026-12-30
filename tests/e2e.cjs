@@ -130,6 +130,22 @@ const seeded = JSON.stringify({ v: 1, foods: {}, log: {}, weights: {}, water: {}
     flow('works offline', async (p, shot, c) => {
       await p.goto(url); await p.click('.plus'); await find(p, 'banana'); await p.waitForFunction(() => navigator.serviceWorker.controller); await c.setOffline(true); await p.click('[data-a=close]'); await p.reload(); await p.waitForSelector('nav'); await p.click('.plus'); await find(p, 'cheerios'); await shot('offline'); await p.click('[data-a=close]'); await p.click('nav >> text=Meals'); await p.waitForSelector('.rec'); await p.click('.rec'); await p.waitForSelector('.ings li'); await p.click('[data-a=tolist]'); await p.goto(url + '#list'); await p.waitForSelector('.item'); await p.goto(url + '#kitchen'); await p.waitForSelector('[data-a=stock]');
     }, { sw: true }),
+    flow('everything offline', async (p, shot, c) => {
+      await p.goto(url); await p.waitForSelector('text=Big Dill is ready to use offline', { timeout: 60000 }); await p.goto(url + '#goal'); await p.waitForSelector('text=Ready. Everything is saved'); await shot('offline-ready');
+      await p.close(); await c.setOffline(true); p = await c.newPage(); p.setDefaultTimeout(15000); const errs = []; p.on('pageerror', e => errs.push(e.message)); // a cold start with no connection
+      await p.goto(url); await p.click('.plus'); await find(p, 'cheerios'); await p.click('#res .res'); await p.click('[data-a=log]'); await p.goto(url + '#today'); await p.reload(); await p.waitForSelector('text=/Cheerios/i');
+      // a barcode in the USDA list, then one that isn't
+      await p.click('.plus'); await p.click('[data-a=scan]'); await p.fill('#code', '016000275270'); await p.click('text="Find"'); await p.waitForFunction(() => !document.querySelector('#scan'), null, { timeout: 15000 });
+      await p.goto(url + '#meals'); await p.click('[data-a=rtag][data-k=kids]'); await p.click('.rec'); await p.waitForSelector('text=For toddlers'); await p.click('[data-a=tolist]');
+      // sharing a link and pasting a caption
+      await p.goto(`${url}?sx=${encodeURIComponent('https://www.instagram.com/reel/OFF/')}`); await p.fill('#pt', 'Off Grid Bowls\nServes 2\nIngredients:\n1 lb chicken breast\n2 tbsp gochujang\nSteps:\n1. Cook.'); await p.click('text="Next"'); await p.waitForSelector('text="Is this right?"', { timeout: 40000 }); await p.click('text="Save recipe"'); await p.waitForSelector('text=See it on Instagram');
+      // things that need the internet say so
+      await p.goto(url + '#list'); await p.click('text=/Shop \\d+ items/'); await p.click('[data-a=wmfind] >> nth=0'); await p.waitForSelector('text=Walmart needs the internet'); a.equal(c.pages().length, 1); a.equal((await store(p)).wm.wait, '');
+      await p.goto(url + '#meals'); await p.click('[data-a=mic]'); await p.waitForSelector('text=Voice needs the internet'); await p.goto(url + 'index.html'); await p.waitForSelector('nav'); a.deepEqual(errs, []);
+    }, { sw: true }),
+    flow('one food file missing', async (p, shot, c) => {
+      await c.route(/branded-0/, r => r.abort()); await p.goto(url); await p.click('.plus'); await p.waitForSelector('text=The food list didn’t download', { timeout: 40000 }); await p.fill('#q', 'banana'); await p.waitForSelector('#res .res'); await p.goto(url + '#goal'); await p.waitForSelector('text=Not ready. The food list'); await c.unroute(/branded-0/); await p.click('#off >> text="Try again"'); await p.waitForSelector('text=Ready. Everything is saved', { timeout: 60000 });
+    }, { sw: true }),
     flow('small phone, long text', async (p, shot) => { await p.goto(url); await shot('small-today'); await p.click('.plus'); await find(p, 'chicken'); await shot('small-search'); await p.click('#res .res'); await shot('small-food'); await p.goBack(); await p.goBack(); for (const t of ['Meals', 'Kitchen', 'List']) { await p.click(`nav >> text=${t}`); if (t === 'Meals') await p.waitForSelector('.rec'); await shot('small-' + t); } await p.click('nav >> text=Today'); await p.click('[data-a=goal]'); await shot('small-goal'); }, { w: 360 }),
   ]);
   await b.close(); srv.close(); console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);

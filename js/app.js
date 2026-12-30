@@ -19,13 +19,21 @@ const show = (k, v) => v == null ? '–' : k === 'cal' || k === 'sod' ? n0(v) : 
 // ---- food list worker
 const worker = new Worker(new URL('./foods.worker.js', import.meta.url)); let mid = 0; const wait = {};
 worker.onmessage = ({ data: m }) => {
-  if (m.progress) { S.progress = m.progress; if (S.view === 'add') { drawProgress(); if (S.q) search(); } return; }
+  if (m.progress) { S.progress = m.progress; drawOffline(); if (S.view === 'add') { drawProgress(); if (S.q) search(); } return; }
   const w = wait[m.id]; delete wait[m.id]; m.err ? w[1](Error(m.err)) : w[0](m.r);
 };
 const ask = (op, x) => new Promise((a, b) => { wait[++mid] = [a, b]; worker.postMessage({ op, id: mid, ...x }); });
 let loadErr = false;
-let foodsReady; const loadFoods = () => { loadErr = false; return foodsReady = ask('load', { base: new URL('../', import.meta.url).href }).catch(() => { loadErr = true; if (S.view === 'add') drawProgress(); }); };
-loadFoods(); addEventListener('online', () => loadErr && loadFoods());
+let foodsReady; const loadFoods = () => { loadErr = false; return foodsReady = ask('load', { base: new URL('../', import.meta.url).href }).then(() => { if (S.view === 'add') drawProgress(); checkOffline(); if (S.view === 'fix' && base) lookUp(); }, () => { loadErr = true; if (S.view === 'add') drawProgress(); drawOffline(); }); };
+// Ready offline = the app, the recipes and every food file are saved on this phone.
+let offline = false, checked = false;
+async function checkOffline() {
+  try { await loaded; const app = await Promise.race([navigator.serviceWorker?.ready, new Promise(r => setTimeout(r, 30000))]); offline = !!app && !!base && await ask('saved'); } catch { offline = false; }
+  checked = true;  drawOffline(); if (offline && !localStorage.getItem('bigdill.offline')) { localStorage.setItem('bigdill.offline', '1'); if ($('#toast').hidden) toast('Big Dill is ready to use offline'); }
+}
+const offText = () => offline ? 'Ready. Everything is saved on this phone.' : loadErr ? 'Not ready. The food list didn’t finish downloading.' : S.progress < 1 ? `Saving the food list, ${Math.round(S.progress * 100)}%. Keep Big Dill open.` : checked ? 'Not ready. Connect to the internet, then close and reopen Big Dill.' : 'Checking…';
+function drawOffline() { const el = $('#off'); if (el) el.innerHTML = `<h3>Use offline</h3><p>${offText()}</p>${offline ? '<p class="sm mut">Walmart, recipe links and voice still need the internet. So do barcodes that aren’t in the food list.</p>' : loadErr ? '<button class="pill" style="margin-top:8px" data-a="retry">Try again</button>' : ''}`; }
+loadFoods(); addEventListener('online', () => loadErr ? loadFoods() : offline || checkOffline());
 
 // ---- log helpers
 const entries = (d = S.day) => db.log[d] || [];
@@ -61,7 +69,7 @@ const tabs = () => `<nav aria-label="Main">${[['today', 'home', 'Today'], ['meal
 function draw() {
   const nav = ['today', 'weight', 'meal', 'meals', 'kitchen', 'list', 'mine'].includes(S.view); app.className = nav ? '' : 'full';
   app.innerHTML = VIEWS[S.view]() + (nav ? tabs() : '');
-  if (S.view === 'add') { drawProgress(); drawResults(); } if (S.view === 'food') drawFood(); if (S.view === 'goal') drawGoal(); if (S.view === 'meals') drawMeals(); if (S.view === 'fix') drawSum();
+  if (S.view === 'add') { drawProgress(); drawResults(); } if (S.view === 'food') drawFood(); if (S.view === 'goal') drawGoal(); if (S.view === 'meals') drawMeals(); if (S.view === 'fix') drawSum(); if (S.view === 'goal') drawOffline();
 }
 const top = (t, a = 'back') => `<div class="row"><button class="rnd" data-a="${a}" aria-label="Back">${ic('back')}</button><h1 class="grow" style="font-size:25px">${esc(t)}</h1></div>`;
 const bar = (v, goal, c) => `<div class="bar"><i style="width:${goal ? Math.min(100, v / goal * 100) : 0}%;background:${c}"></i></div>`;
@@ -144,13 +152,14 @@ app.addEventListener('input', e => {
 });
 
 // ---- voice
+const typeIt = () => { ($('#q') || $('#rq') || $('#kq'))?.focus(); toast('Voice needs the internet. Try the microphone on your keyboard.'); };
 let rec; function mic() {
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition; if (!Rec) return toast('Voice needs Chrome. Open Big Dill in Chrome to use it.');
-  if (rec) return rec.stop(); rec = new Rec(); rec.lang = 'en-US'; rec.interimResults = true; let final = '', err = '';
+  if (rec) return rec.stop(); if (!navigator.onLine) return typeIt(); rec = new Rec(); rec.lang = 'en-US'; rec.interimResults = true; let final = '', err = '';
   const label = t => { const s = $('#mic span'); if (s) s.textContent = t; $('#mic')?.classList.toggle('live', t !== 'Say it'); };
   rec.onresult = e => { final = [...e.results].map(r => r[0].transcript).join(' '); const q = $('#q') || $('#rq') || $('#kq'); if (q) q.value = final; };
   rec.onerror = e => err = e.error;
-  rec.onend = () => { rec = null; label('Say it'); if (final && S.view === 'meals') { S.rq = $('#rq').value = R.words(final).join(' ') || final; S.rm = ''; S.more = 0; drawMeals(); } else if (final && S.view === 'kitchen' && book) hear(final); else if (final && S.view === 'add') { const s = N.spoken(final); S.q = s.q; S.preset = s.qty ? s : null; $('#q').value = s.q; $('#clr').style.visibility = 'visible'; search(); } else if (err) toast(err === 'not-allowed' ? 'Allow the microphone in Chrome’s site settings to use voice' : err === 'network' ? 'Voice needs an internet connection' : 'Didn’t catch that. Try again.'); };
+  rec.onend = () => { rec = null; label('Say it'); if (final && S.view === 'meals') { S.rq = $('#rq').value = R.words(final).join(' ') || final; S.rm = ''; S.more = 0; drawMeals(); } else if (final && S.view === 'kitchen' && book) hear(final); else if (final && S.view === 'add') { const s = N.spoken(final); S.q = s.q; S.preset = s.qty ? s : null; $('#q').value = s.q; $('#clr').style.visibility = 'visible'; search(); } else if (err === 'network') typeIt(); else if (err) toast(err === 'not-allowed' ? 'Allow the microphone in Chrome’s site settings to use voice' : 'Didn’t catch that. Try again.'); };
   try { rec.start(); label('Listening'); } catch { rec = null; toast('Voice didn’t start. Try again.'); }
 }
 
@@ -259,7 +268,7 @@ function goal() {
   ${g.mode === 'auto' ? `<div class="two" style="gap:10px">${f('lb', 'Weight now, lb')}${f('goalLb', 'Goal weight, lb')}${f('ft', 'Height, feet', 'numeric')}${f('inch', 'Height, inches')}${f('age', 'Age', 'numeric')}<div class="fld" style="padding:0">${`<div class="seg" style="height:100%;align-items:center">${[['f', 'Female'], ['m', 'Male']].map(([x, t]) => `<button type="button" style="flex:1 1 auto" data-a="gset" data-n="sex" data-v="${x}" aria-pressed="${g.sex === x}">${t}</button>`).join('')}</div>`}</div></div>
   <h2>How active are you?</h2><div class="col" style="gap:7px">${[['Mostly sitting', 'Desk job, little exercise'], ['Lightly active', 'Light exercise 1 to 3 days a week'], ['Active', 'Moderate exercise 3 to 5 days a week'], ['Very active', 'Hard exercise 6 or 7 days a week']].map(([t, s], i) => `<button type="button" class="res ${+g.act === i ? 'dark' : ''}" data-a="gset" data-n="act" data-v="${i}" aria-pressed="${+g.act === i}"><span><span class="b8" style="display:block">${t}</span><span class="sm">${s}</span></span></button>`).join('')}</div>
   <h2>How fast, per week?</h2>${seg('pace', [[0.5, '½ lb'], [1, '1 lb'], [1.5, '1½ lb'], [2, '2 lb']], g.pace)}` : `<div class="two" style="gap:10px">${f('cal', 'Calories', 'numeric')}${f('p', 'Protein, g', 'numeric')}${f('c', 'Carbs, g', 'numeric')}${f('f', 'Fat, g', 'numeric')}</div><p class="sm mut">Leave protein, carbs and fat blank to split them for you.</p>`}</form><div id="gout" class="col" style="gap:13px"></div>
-  <h2 style="margin-top:8px">Your data</h2><p class="sm mut">Everything stays on this phone. Save a backup now and then.</p><div class="row"><button class="big lt" data-a="backup">Save backup</button><button class="big lt" data-a="restore">Load backup</button></div></main>`;
+  <div class="note" id="off" style="margin-top:8px"></div><h2 style="margin-top:8px">Your data</h2><p class="sm mut">Everything stays on this phone. Save a backup now and then.</p><div class="row"><button class="big lt" data-a="backup">Save backup</button><button class="big lt" data-a="restore">Load backup</button></div></main>`;
 }
 const num = s => { const v = parseFloat(String(s).replace(',', '.')); return isNaN(v) ? NaN : v; };
 function readGoal() { const f = $('form[data-f=goal]'); if (f) for (const [k, v] of new FormData(f)) S.goalForm[k] = v; }
@@ -522,6 +531,7 @@ function wmGot(text, title) {
   if (db.wm.wait && book && wmItems().some(x => x.k === db.wm.wait)) return wmSave(db.wm.wait, p); S.shared = p; draw(); scrollTo(0, 0);
 }
 const redraw = () => { const y = scrollY; draw(); scrollTo(0, y); };
+const WEB = new Set(['wmfind', 'wmpage', 'wmsend', 'wmone']); // taps that open Walmart
 const leave = url => window.open(url, '_blank', 'noopener');
 function wmSend(xs) { if (!xs.length) return; leave(W.cartUrl(xs.map(x => ({ id: x.p.id, q: x.q })))); db.list.sent = { ...db.list.sent, ...Object.fromEntries(xs.map(x => [x.k, x.p.id])) }; S.last = xs.map(x => x.k); commit(); }
 app.addEventListener('change', e => {
@@ -546,7 +556,7 @@ const A = {
   add: d => go('add', { meal: d.m || (S.view === 'meal' ? S.meal : guessMeal()), q: '', res: null, preset: null }), meal: d => go('meal', { meal: d.m }), close: () => home(),
   setmeal: d => { S.meal = d.m; app.querySelectorAll('[data-a=setmeal]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === d.m)); },
   clear: () => { S.q = ''; S.res = null; S.preset = null; $('#q').value = ''; $('#clr').style.visibility = 'hidden'; drawResults(); $('#q').focus(); },
-  mic, scan, retry: () => { loadFoods(); drawProgress(); }, open: d => openFood(shown[d.i]), custom: () => go('custom', { cust: null }),
+  mic, scan, retry: () => { loadFoods(); drawProgress(); drawOffline(); }, open: d => openFood(shown[d.i]), custom: () => go('custom', { cust: null }),
   edit: d => { const e = entries().find(x => x.id === d.id); if (e) openFood(db.foods[e.k], e); },
   step: d => { const p = N.portions(S.food)[S.pick.i], by = /^(g|ml)$/.test(p.t) ? 10 : 0.5, q = N.parseQty(S.pick.q) || 0; S.pick.q = String(Math.max(by, Math.round((q + d.n * by) * 100) / 100)); $('#qty').value = S.pick.q; drawFood(); },
   log: logFood, del: () => { const undo = snap(S.day); db.log[S.day] = entries().filter(x => x.id !== S.edit.id); if (!db.log[S.day].length) delete db.log[S.day]; S.edit = S.food = null; home(); commit('Removed', undo); },
@@ -581,7 +591,7 @@ const A = {
   backup: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([backup()], { type: 'application/json' })); a.download = `big-dill-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Backup saved to your downloads'); },
   restore: () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const old = backup(); restore(await i.files[0].text()); remix(); S.goalForm = null; home(); toast('Backup loaded', () => { restore(old); remix(); }); } catch (e) { toast(e.message === 'no room on this phone' ? 'There’s no room on this phone for that backup' : 'That file isn’t a Big Dill backup'); } }; i.click(); }
 };
-app.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b.dataset); });
+app.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (WEB.has(b.dataset.a) && !navigator.onLine) return toast('You’re offline. Walmart needs the internet.'); A[b.dataset.a](b.dataset); });
 app.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.dataset.f;
   if (f === 'recipes') $('#rq').blur();
@@ -599,4 +609,4 @@ if (sharedText && !/walm|w-mt\.co/i.test(sharedText)) { startPost(sharedText); h
 else if (sharedText) { history.replaceState(null, '', location.pathname + '#walmart'); loaded.then(() => book && wmGot(sharedText, shared.get('st') || '')); }
 if (!db.goal && !Object.keys(db.log).length && !location.hash) history.replaceState(null, '', '#goal');
 route();
-if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('nosw')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('nosw')) { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.storage?.persist?.(); } // ask the phone not to clear what's saved

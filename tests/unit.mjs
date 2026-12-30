@@ -151,6 +151,7 @@ test('own recipes: a light version is never counted as the full-fat one', () => 
   a.equal(L('1 oz light cream cheese').k, 'creamch'); a.equal(L('1 cup lite sour cream').k, 'sourcream'); a.equal(L('2 tbsp light butter').k, undefined); a.equal(L('12 oz shells').k, 'pasta'); a.equal(L('6 taco shells').k === 'pasta', false); a.equal(L('1/4 cup light brown sugar').k, 'brownsugar');
   a.equal(M.readPost(mb, 'Taco pasta\nPrep: 10 min | Cook: 20 min | Serves: 6\n1 lb shells').min, 30);
 });
+test('the closest title comes first, whatever the day', () => { for (let d = 1; d < 29; d++) a.equal(R0.find(mb, { q: 'beef tacos', seed: '2027-01-' + d }).list[0].id, 'beef-tacos'); });
 test('kid friendly: rules hold, and toddler tips fit the ingredients', () => {
   const kids = mb.recipes.filter(r => r.tags.includes('kids')), tips = id => R0.toddler(mb, mb.recipes.find(r => r.id === id)).join(' ');
   a.ok(kids.length >= 75, kids.length + ''); for (const m of ['breakfast', 'lunch', 'dinner', 'snack']) a.ok(kids.filter(r => r.m.includes(m)).length >= 15, m);

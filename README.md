@@ -13,7 +13,7 @@ Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice
 - `js/walmart.js`: Walmart product links and the add-to-cart link. Nothing is fetched from Walmart; the app only opens its pages.
 - `js/mine.js`: My recipes. Reads a pasted caption, matches each ingredient to a USDA food and adds it up. A line with no match or amount says so and is never guessed; totals with something missing show a +.
 - `js/store.js`: the log, in localStorage. `js/app.js`: screens.
-- `sw.js`: works offline. **Bump `VERSION` on every release.**
+- `sw.js`: works offline, once the settings page says Ready: app, recipes and all food files saved. Walmart, recipe links, voice and Open Food Facts need the internet. **Bump `VERSION` on every release.**
 
 ## Food data
 USDA FoodData Central (public domain): Branded Foods 2026-10-29, FNDDS 2024-10, SR Legacy 2018-04, made with `tools/build_foods.py`. Impossible entries are dropped, entries whose calories don't match their macros are flagged, and unknown nutrients stay blank. Barcodes USDA lacks are looked up in Open Food Facts (ODbL); only the barcode number is sent.

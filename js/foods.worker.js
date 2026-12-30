@@ -87,13 +87,22 @@ function upc(code) {
 }
 async function load() {
   man = await (await fetch(new URL('data/manifest.json', base), { cache: 'no-cache' })).json().catch(() => null)
-  const all = [man.generic, ...man.branded], sum = all.reduce((s, x) => s + x.bytes, 0); let got = 0;
-  for (const x of all) if (!chunks.some(c => c.f === x.f)) { chunks.push(await get(x)); got += x.bytes; postMessage({ progress: got / sum }); }
-  else got += x.bytes;
+  const all = [man.generic, ...man.branded], sum = all.reduce((s, x) => s + x.bytes, 0); let got = 0, bad;
+  // One missing file never holds back the ones already on the phone.
+  for (const x of all) try { if (!chunks.some(c => c.f === x.f)) chunks.push(await get(x)); got += x.bytes; postMessage({ progress: got / sum }); } catch (e) { bad = e; }
+  if (bad) throw bad;
+}
+/** Is every food file really saved on this phone? Fetches again any that didn't stick. */
+async function saved() {
+  const c = await caches.open('bigdill-foods'), urls = [man.generic, ...man.branded].map(x => new URL(`data/${x.f}?v=${man.version}-${x.bytes}`, base).href);
+  for (const u of urls) if (!await c.match(u)) { try { await c.add(u); } catch { return false; } }
+  for (const k of await c.keys()) if (!urls.includes(k.url)) await c.delete(k); // an older food list
+  return true;
 }
 onmessage = async ({ data: m }) => {
   try {
     if (m.op === 'load') { base = m.base; loading ||= load(); try { await loading; } catch (e) { loading = null; throw e; } postMessage({ id: m.id, r: true }); }
+    else if (m.op === 'saved') postMessage({ id: m.id, r: man ? await saved() : false });
     else if (m.op === 'search') postMessage({ id: m.id, r: search(m.q) });
     else if (m.op === 'upc') { if (loading) await loading; postMessage({ id: m.id, r: upc(m.code) }); }
   } catch (e) { postMessage({ id: m.id, err: String(e?.message || e) }); }
