@@ -83,7 +83,10 @@ const tabs = () => `<nav aria-label="Main">${[['today', 'home', 'Today'], ['meal
 function draw() {
   if (S.view === 'read' && S.rd && $('#reader')) return S.rd.at?.draw();
   const nav = ['today', 'weight', 'meal', 'meals', 'kitchen', 'list', 'mine', 'book'].includes(S.view); app.className = nav ? '' : 'full';
+  // A playing post stays put when the screen is drawn again
+  const ig = $('#igp'), park = ig?.querySelector('iframe') && document.body.moveBefore; if (park) document.body.moveBefore(ig, null);
   app.innerHTML = VIEWS[S.view]() + (nav ? tabs() : '');
+  if (park) { const to = app.querySelector('#igp'); if (to?.dataset.link === ig.dataset.link) { to.parentElement.moveBefore(ig, to); to.remove(); } else ig.remove(); } fillPost();
   if (S.view === 'add') { drawProgress(); drawResults(); } if (S.view === 'food') drawFood(); if (S.view === 'goal') drawGoal(); if (S.view === 'meals') { drawMeals(); fillCovers(); } if (S.view === 'fix') drawSum(); if (S.view === 'say') drawSay(); if (S.view === 'snap') drawSnap(); if (S.view === 'book') { drawFound(); fillCovers(); } if (S.view === 'read') openReader(); if (S.view === 'goal') drawOffline();
 }
 const top = (t, a = 'back') => `<div class="row"><button class="rnd" data-a="${a}" aria-label="Back">${ic('back')}</button><h1 class="grow" style="font-size:25px">${esc(t)}</h1></div>`;
@@ -159,7 +162,7 @@ app.addEventListener('input', e => {
   else if (t.id === 'kq') drawKs();
   else if (t.id === 'fq') { S.fq = t.value; S.fm = 0; drawFl(); }
   else if (t.id === 'lf') lineSearch(t.value);
-  else if (t.id === 'pl' || t.id === 'pt') { db.draft = { ...db.draft, link: $('#pl').value, text: $('#pt').value }; keep(); }
+  else if (t.id === 'pl' || t.id === 'pt') { db.draft = { ...db.draft, link: $('#pl').value, text: $('#pt').value }; keep(); if (t.id === 'pl') { $('#igp').dataset.link = M.link(t.value); fillPost(); } }
   else if (t.dataset.d) { const k = t.dataset.d; db.draft[k] = k === 'n' || k === 'min' ? (num(t.value) > 0 ? num(t.value) : null) : t.value; if (k === 'book') { delete db.draft.src; delete db.draft.at; $('#inbook')?.remove(); } keep(); if (k === 'n') drawSum(); }
   else if (t.id === 'st') { const e = ears; if (e) { e.typed = true; hush(); } sayS().text = t.value; clearTimeout(deb); deb = setTimeout(() => { db.heard = sayS().text; save(); drawSay(); }, 200); }
   else if (t.id === 'q') { S.q = t.value; S.preset = null; $('#clr').style.visibility = S.q ? 'visible' : 'hidden'; clearTimeout(deb); deb = setTimeout(search, 160); }
@@ -392,7 +395,19 @@ function allergies() {
 // ---- My recipes: yours, from a pasted post
 const inFile = r => !!(r.book && bookOf(r.book) && (r.src != null || r.at)); // its page can be opened in the book
 const seeBook = r => { const t = bookOf(r.book).t; return `<button class="card row" id="inbook" style="padding:12px 16px;text-align:left;background:var(--y);width:100%" data-a="readbook" data-id="${r.book}" ${r.at ? `data-at="${r.at}"` : `data-i="${r.src}"`}>${ic('book', 26)}<span class="grow"><h3>Open the book to this page</h3><span class="sm cut" style="display:block">${esc(t)}${r.page ? `, page ${esc(r.page)}` : ''}</span></span>${ic('next')}</button>`; };
-const ownTop = r => (inFile(r) ? seeBook(r) : r.book && bookOf(r.book) ? `<button class="card row" style="padding:10px 16px;text-align:left" data-a="openbook" data-id="${r.book}"><span class="grow"><h3>${esc(bookOf(r.book).t)}</h3>${r.page ? `<span class="sm">Page ${esc(r.page)}</span>` : ''}</span>${ic('next')}</button>` : '') + (r.link ? `<a class="card row" style="padding:10px 16px;text-decoration:none;color:inherit" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer"><span class="grow"><h3>See it on ${esc(M.site(r.link))}</h3><span class="sm" style="text-decoration:underline;overflow-wrap:anywhere">${esc(M.shortLink(r.link))}</span></span>${ic('next')}</a>` : '') +
+// An Instagram post, shown in Instagram's own box. Offline, or if the box never loads, only the link shows.
+const postSlot = link => `<div id="igp" data-link="${esc(link || '')}" hidden></div>`;
+let igt; function fillPost() {
+  const el = $('#igp'); if (!el) return; const src = navigator.onLine ? M.postBox(el.dataset.link) : ''; clearTimeout(igt); el.hidden = !src; if (!src) { el.innerHTML = ''; return; } if (el.querySelector('iframe')?.src === src) return;
+  el.innerHTML = `<div class="ig"><p class="sm mut">Getting the post</p><iframe title="Instagram post" src="${esc(src)}" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen scrolling="no"></iframe></div><button type="button" class="big lt" data-a="igall" hidden>Show the whole post</button>`;
+  igt = setTimeout(() => { el.hidden = true; el.innerHTML = ''; }, 15000);
+}
+addEventListener('message', e => {
+  const f = $('#igp iframe'); if (!f || e.source !== f.contentWindow || e.origin !== 'https://www.instagram.com') return; let d; try { d = JSON.parse(e.data); } catch { return; }
+  const h = d?.type === 'MEASURE' && Math.round(+d.details?.height); if (!(h > 60 && h < 6000)) return; clearTimeout(igt); f.style.height = h + 'px'; const box = f.parentElement; box.classList.add('on'); if (h <= 380) box.classList.add('all'); $('#igp [data-a=igall]').hidden = box.classList.contains('all');
+});
+addEventListener('online', fillPost);
+const ownTop = r => (r.link ? postSlot(r.link) : '') + (inFile(r) ? seeBook(r) : r.book && bookOf(r.book) ? `<button class="card row" style="padding:10px 16px;text-align:left" data-a="openbook" data-id="${r.book}"><span class="grow"><h3>${esc(bookOf(r.book).t)}</h3>${r.page ? `<span class="sm">Page ${esc(r.page)}</span>` : ''}</span>${ic('next')}</button>` : '') + (r.link ? `<a class="card row" style="padding:10px 16px;text-decoration:none;color:inherit" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer"><span class="grow"><h3>See it on ${esc(M.site(r.link))}</h3><span class="sm" style="text-decoration:underline;overflow-wrap:anywhere">${esc(M.shortLink(r.link))}</span></span>${ic('next')}</a>` : '') +
   (r.off.length ? `<div class="note warn"><p><b>Not counted:</b> ${esc(R.list(r.off))}.</p><button class="pill" style="margin-top:8px" data-a="editmine">Fix it</button></div>` : '') + (r.some?.length ? `<p class="sm mut">The recipe gives no amount for ${esc(R.list(r.some))}, so ${r.some.length > 1 ? 'they aren’t' : 'it isn’t'} counted.</p>` : '') + (r.fry?.length ? '<p class="sm mut">The oil for frying isn’t counted. Most of it stays in the pan, but the food soaks up some.</p>' : '') +
   (r.said && Math.abs(r.said - r.per.cal) > Math.max(40, r.said * .1) ? `<p class="note">The ${r.book ? 'book' : 'post'} says ${n0(r.said)} calories. Big Dill gets ${n0(r.per.cal)} from the ingredients.</p>` : '');
 function mine() {
@@ -525,8 +540,8 @@ function addPage(r, p) {
 }
 function post() {
   const d = db.draft || {};
-  return `<header class="y">${top('Add a recipe')}</header><main><form class="col" style="gap:14px" data-f="post"><label class="fld"><span>Link</span><input class="lnk" id="pl" inputmode="url" autocomplete="off" placeholder="Paste a link, or skip" value="${esc(d.link)}"></label>
-  <label class="fld"><span>Caption or recipe</span><textarea id="pt" rows="9" placeholder="Paste the ingredients and steps here">${esc(d.text)}</textarea></label><button type="button" class="big lt" data-a="paste">Paste what I copied</button><button class="big">Next</button></form><p class="sm mut">Big Dill can’t open the post itself, so copy the caption. If the recipe is only spoken in the video, type it or use the microphone on your keyboard.</p></main>`;
+  return `<header class="y">${top('Add a recipe')}</header><main><form class="col" style="gap:14px" data-f="post"><label class="fld"><span>Link</span><input class="lnk" id="pl" inputmode="url" autocomplete="off" placeholder="Paste a link, or skip" value="${esc(d.link)}"></label>${postSlot(M.link(d.link || ''))}
+  <label class="fld"><span>Caption or recipe</span><textarea id="pt" rows="9" placeholder="Paste the ingredients and steps here">${esc(d.text)}</textarea></label><button type="button" class="big lt" data-a="paste">Paste what I copied</button><button class="big">Next</button></form><p class="sm mut">Instagram doesn’t let Big Dill read or copy the caption, so it has to be pasted or typed here. If the recipe is only spoken in the video, type it or use the microphone on your keyboard.</p></main>`;
 }
 const SAY = { chk: 'Check this line', ask: 'Is this right?', amt: 'How much?', food: 'Pick a food' };
 const lineFood = l => l.k ? M.foodOf(base, l.k).n : l.f ? l.f.name + (l.f.brand ? ` (${l.f.brand})` : '') : '';
@@ -565,7 +580,7 @@ function startPost(text) {
   const link = M.link(text), rest = text.replace(/https?:\/\/\S+/g, ' ').trim(), d = db.draft; if (d && !d.lines && !d.link && link) { d.link = link; if (!d.text && rest.length > 60) d.text = rest; keep(); } else setDraft({ link, text: rest.length > 60 ? rest : '' }, 'Started a new recipe');
 }
 async function lookUp() {
-  const d = db.draft, l = d.lines.filter(x => M.state(base, x) === 'food' && !x.tried); if (!l.length) return; l.forEach(x => { x.wait = 1; });
+  const d = db.draft, l = (d?.lines || []).filter(x => M.state(base, x) === 'food' && !x.tried); if (!l.length) return; l.forEach(x => { x.wait = 1; });
   if (S.view === 'fix') redraw(); try { await foodsReady; } catch {}
   for (const x of l) { const q = M.lookFor(x), name = x.name, r = q.length > 1 ? await ask('search', { q }).catch(() => null) : null, f = M.pickFood(r, q); delete x.wait; if (!loadErr) x.tried = 1; if (f && !x.k && !x.f && x.name === name) x.f = f; }
   if (db.draft === d) { keep(); if (S.view === 'fix' && !['lr', 'lg', 'lf', 'la'].includes(document.activeElement?.id) && !document.activeElement?.dataset?.d) redraw(); else later = true; }
@@ -767,7 +782,7 @@ const A = {
   addfound: d => { S.ys.book = scrollY; addFrom(S.fl[d.i], S.bid, +d.i); }, morefound: () => { S.fm += 40; drawFl(); },
   scanpage: d => { S.ys[S.view] = scrollY; setDraft({ book: d.id || '' }, 'Started a new recipe'); S.snap = null; go('snap'); }, nextpage: () => { S.snap = null; go('snap'); }, takepic: async () => nextPic(await pick('image/*', { cam: true })), choosepic: async () => nextPic(await pick('image/*', { many: true })), resnap: () => { S.snap = { q: [] }; draw(); }, readpic: readPic, turn: () => { const s = S.snap; Object.assign(s, { img: turned(s.img, 90), view: null, drawn: false, crop: [0, 0, 1, 1] }); redraw(); },
   mine: () => { S.ys[S.view] = scrollY; go('mine'); }, newmine: d => { setDraft(d.id ? { book: d.id } : null, 'Started a new recipe'); go('post'); }, resume: () => { S.ys[S.view] = scrollY; go(db.draft?.lines ? 'fix' : 'post'); }, dropdraft: () => { const old = db.draft; db.draft = null; commit('Thrown away', () => { db.draft = old; }); draw(); },
-  paste: async () => { try { const t = await navigator.clipboard.readText(); if (!t.trim()) return toast('Nothing copied yet'); const link = M.link(t), only = link && t.replace(/https?:\/\/\S+/g, '').trim().length < 20; if (only) $('#pl').value = link; else { $('#pt').value = t.trim(); if (link && !$('#pl').value) $('#pl').value = link; } db.draft = { ...db.draft, link: $('#pl').value, text: $('#pt').value }; keep(); } catch { toast('Hold your finger on the box and tap Paste'); } },
+  paste: async () => { try { const t = await navigator.clipboard.readText(); if (!t.trim()) return toast('Nothing copied yet'); const link = M.link(t), only = link && t.replace(/https?:\/\/\S+/g, '').trim().length < 20; if (only) $('#pl').value = link; else { $('#pt').value = t.trim(); if (link && !$('#pl').value) $('#pl').value = link; } db.draft = { ...db.draft, link: $('#pl').value, text: $('#pt').value }; keep(); $('#igp').dataset.link = M.link($('#pl').value); fillPost(); } catch { toast('Hold your finger on the box and tap Paste'); } },
   editmine: () => { const r = db.mine.find(x => x.id === S.rid); if (!r) return; setDraft({ ...structuredClone(r), steps: r.steps.join('\n') }, db.draft?.id === r.id ? '' : 'Opened to change'); go('fix'); },
   dkids: () => { db.draft.kids = !db.draft.kids; keep(); redraw(); }, dmeal: d => { const x = db.draft; x.m = x.m.includes(d.m) ? x.m.filter(m => m !== d.m) : [...x.m, d.m]; keep(); redraw(); }, savemine: saveMine,
   delmine: () => { const id = db.draft.id, old = structuredClone({ mine: db.mine, saved: db.saved, list: db.list }); db.mine = db.mine.filter(r => r.id !== id); db.saved = db.saved.filter(x => x !== id); db.list.meals = db.list.meals.filter(m => m.id !== id); db.draft = null; remix(); history.replaceState(null, '', '#mine'); route(); commit('Recipe deleted', () => { Object.assign(db, old); remix(); }); },
@@ -799,6 +814,7 @@ const A = {
   walmart: () => { S.asked = S.trouble = false; go('walmart'); }, wmpage: d => leave(W.pageUrl(d.id)),
   wmfind: d => { const x = wmItems().find(i => i.k === d.k); db.wm.wait = d.k; commit(); redraw(); leave(W.searchUrl(W.searchFor(x.n))); },
   wmq: d => { const x = wmItems().find(i => i.k === d.k); (db.list.q ||= {})[d.k] = Math.max(1, Math.min(20, x.q + +d.n)); commit(); redraw(); app.querySelector(`[data-a=wmq][data-k="${CSS.escape(d.k)}"][data-n="${d.n}"]`)?.focus({ preventScroll: true }); },
+  igall: () => { $('#igp .ig').classList.add('all'); $('#igp [data-a=igall]').hidden = true; },
   wmis: d => wmSave(d.k, S.shared), wmskip: () => { S.shared = null; draw(); },
   wmsend: () => { wmSend(wmItems().filter(x => x.p && !x.sent)); S.asked = true; draw(); scrollTo(0, 0); }, wmone: d => { wmSend(wmItems().filter(x => x.k === d.k)); redraw(); if (!wmItems().some(x => x.p && !x.sent)) { S.trouble = false; draw(); } },
   wmyes: () => { S.asked = false; draw(); toast('Tick things off your list when you have them'); }, wmno: () => { for (const k of S.last || []) delete db.list.sent[k]; S.asked = false; S.trouble = true; commit(); draw(); }, wmagain: () => { delete db.list.sent; S.trouble = false; commit(); draw(); },

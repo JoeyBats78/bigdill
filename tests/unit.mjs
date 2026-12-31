@@ -175,6 +175,7 @@ test('kid friendly: rules hold, and toddler tips fit the ingredients', () => {
   const own = M.build(mb, { id: 'my-1', v: 1, n: 2, m: ['snack'], t: 'X', min: null, steps: [], kids: true, lines: [L('1 cup grapes'), L('1/4 cup almonds')] }); a.ok(own.tags.includes('kids')); const o = R0.toddler(mb, own).join(' '); a.match(o, /quarters/); a.match(o, /Not for under 4: almonds/);
 });
 test('own recipes: only safe web links', () => {
+  a.equal(M.postBox('https://www.instagram.com/reels/ABC12-_/?x=1'), 'https://www.instagram.com/reel/ABC12-_/embed/captioned/'); a.equal(M.postBox('https://www.instagram.com/some.cook/p/ABC123/'), 'https://www.instagram.com/p/ABC123/embed/captioned/'); for (const x of ['', 'https://www.instagram.com/some.cook/', 'https://instagram.com.evil.com/p/ABC123/', 'https://vm.tiktok.com/ABC123/']) a.equal(M.postBox(x), '');
   a.equal(M.link('see https://www.instagram.com/reel/ABC/?igsh=MT&utm_source=x'), 'https://www.instagram.com/reel/ABC/'); a.equal(M.link('javascript:alert(1)'), ''); a.equal(M.link('https://u:p@evil.com/x'), ''); a.equal(M.link('2.5 cups of milk'), ''); a.equal(M.site('https://vm.tiktok.com/x'), 'TikTok');
 });
 test('own recipes: a damaged one never breaks the book', () => { const w = console.warn; console.warn = () => {}; const b = M.merge(mb, [{ id: 'my-bad' }]); console.warn = w; a.equal(b.recipes.length, mb.recipes.length); });

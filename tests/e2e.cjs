@@ -14,7 +14,7 @@ const fix = f => path.join(__dirname, 'fixtures', f), bare = JSON.stringify({ v:
   }, one = async (name, fn, { seed, init, w, sw }) => {
     const c = await b.newContext({ viewport: { width: w, height: 892 }, deviceScaleFactor: out ? 2 : 1, hasTouch: true, isMobile: true, acceptDownloads: true, serviceWorkers: sw ? 'allow' : 'block' }), p = await c.newPage(), errs = [];
     p.setDefaultTimeout(15000); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && !/ERR_|404/.test(m.text()) && errs.push(m.text()));
-    if (seed) await p.addInitScript(s => { if (!localStorage.getItem('bigdill.v1')) localStorage.setItem('bigdill.v1', s); }, seed); if (init) await p.addInitScript(init);
+    if (seed) await p.addInitScript(s => { if (self === top && !localStorage.getItem('bigdill.v1')) localStorage.setItem('bigdill.v1', s); }, seed); if (init) await p.addInitScript(init);
     const shot = async n => { a.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll: ' + n); if (out) await p.screenshot({ path: `${out}/${n}.png`, fullPage: true }); };
     try { await fn(p, shot, c); a.deepEqual(errs, []); console.log('ok  ', name); } catch (e) { bad++; console.log('FAIL', name, '\n', String(e.message).slice(0, 700), errs); if (out) await p.screenshot({ path: `${out}/FAIL-${name.replace(/\W+/g, '-')}.png` }); } await c.close();
   };
@@ -193,8 +193,20 @@ const fix = f => path.join(__dirname, 'fixtures', f), bare = JSON.stringify({ v:
       await p.goto(url + '#recipe/pot-roast'); await p.waitForSelector('.steps li'); a.equal(await p.locator('text="For toddlers"').count(), 0);
       await p.goto(url + '#mine'); await p.click('[data-a=newmine]'); await p.fill('#pt', 'Fruit cups\nServes 2\nIngredients:\n1 cup grapes\n1 cup greek yogurt\nSteps:\n1. Mix.'); await p.click('text="Next"'); await p.click('[data-a=dkids]'); await p.waitForSelector('[data-a=dkids][aria-pressed=true]'); await shot('kids-own'); await p.click('text="Save recipe"'); await p.waitForSelector('text=Cut grapes into quarters');
     }),
+    flow('Instagram post in the app', async (p, shot, c) => {
+      // stands in for Instagram's box, which reports its height the same way
+      const link = 'https://www.instagram.com/reel/ABC123/'; let loads = 0; await p.route('https://www.instagram.com/**', r => { loads++; r.fulfill({ contentType: 'text/html', body: `<body style="margin:0;font:16px sans-serif"><div style="height:480px;background:#fc8">video</div><p>Soup, serves 2</p><script>window.n = Math.random(); parent.postMessage(JSON.stringify({ type: 'MEASURE', details: { height: 640 } }), '*')</script>` }); });
+      const tall = () => p.locator('.ig').evaluate(e => e.offsetHeight), inside = () => p.frames().find(f => f.url().includes('/embed/')).evaluate(() => window.n);
+      await p.goto(`${url}?sx=${encodeURIComponent(link)}`); await p.waitForSelector('.ig.on'); a.equal(await tall(), 330); a.equal(await p.evaluate(() => scrollY), 0); await shot('ig-post'); await p.click('text="Show the whole post"'); a.equal(await tall(), 640); a.equal(await p.locator('[data-a=igall]:visible').count(), 0);
+      await p.fill('#pl', 'https://example.com/soup'); a.equal(await p.locator('.ig').count(), 0); await p.fill('#pl', link); await p.waitForSelector('.ig.on');
+      await p.fill('#pt', 'Soup\nServes 2\nIngredients:\n1 cup rice\n2 cups chicken broth\nSteps:\n1. Simmer.'); await p.click('text="Next"'); await p.waitForSelector('h1:text("Check your recipe")'); a.equal(await p.locator('iframe').count(), 0); await p.click('text="Save recipe"'); await p.waitForSelector('.ig.on'); await p.waitForSelector('text=See it on Instagram'); await shot('ig-recipe');
+      // drawing the screen again must not restart the video
+      const n = await inside(), was = loads; await p.click('[data-a=tolist]'); await p.waitForTimeout(300); a.equal(await inside(), n); a.equal(loads, was);
+      await p.goto(url + '#mine'); await p.waitForSelector('.rec'); a.equal(await p.locator('iframe').count(), 0);
+      await c.setOffline(true); await p.click('.rec'); await p.waitForSelector('text=See it on Instagram'); a.equal(await p.locator('.ig').count(), 0); await c.setOffline(false); await p.waitForSelector('.ig.on');
+    }, { seed: bare }),
     flow('my recipes', async (p, shot) => {
-      const link = 'https://www.instagram.com/reel/ABC123/', cap = 'Gochujang Chicken Bowls 🔥\nSave this!\n\nIngredients:\n- 1.5 lb chicken thighs\n- 2 tbsp gochujang\n- 2 cups cooked rice\n- olive oil\n- 1 cup shredded cheddar\n- 1 tsp garlic powder\n\nInstructions:\n1. Toss the chicken in the sauce.\n2. Air fry 15 minutes.\n\n#dinner';
+      await p.route('https://www.instagram.com/**', r => r.abort()); const link = 'https://www.instagram.com/reel/ABC123/', cap = 'Gochujang Chicken Bowls 🔥\nSave this!\n\nIngredients:\n- 1.5 lb chicken thighs\n- 2 tbsp gochujang\n- 2 cups cooked rice\n- olive oil\n- 1 cup shredded cheddar\n- 1 tsp garlic powder\n\nInstructions:\n1. Toss the chicken in the sauce.\n2. Air fry 15 minutes.\n\n#dinner';
       await p.goto(url + '#meals'); await p.click('text="My recipes"'); await p.waitForSelector('h3:text("From Instagram")'); await shot('mine-empty');
       await p.goto(`${url}?st=Reel&sx=${encodeURIComponent('Look ' + link + '?igsh=abc')}`); await p.waitForSelector('h1:text("Add a recipe")'); a.equal(await p.inputValue('#pl'), link); a.equal(await p.evaluate(() => location.search), '');
       await p.reload(); await p.waitForSelector('#pl'); a.equal(await p.inputValue('#pl'), link); await p.fill('#pt', cap); await shot('mine-post'); await p.click('text="Next"');

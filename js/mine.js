@@ -14,6 +14,8 @@ export function link(text) {
 }
 const SITES = { 'instagram.com': 'Instagram', 'tiktok.com': 'TikTok', 'youtube.com': 'YouTube', 'youtu.be': 'YouTube', 'pinterest.com': 'Pinterest', 'pin.it': 'Pinterest', 'facebook.com': 'Facebook', 'fb.watch': 'Facebook', 'threads.net': 'Threads', 'threads.com': 'Threads', 'reddit.com': 'Reddit' };
 export function site(url) { try { const h = new URL(url).hostname.replace(/^(www|m|vm|vt)\./, ''); return SITES[h] || h; } catch { return ''; } }
+/** The address of Instagram's own box for showing a post in another app. '' for any other link. */
+export function postBox(url) { try { const u = new URL(url), m = /^(?:www\.|m\.)?instagram\.com$/.test(u.hostname) && u.pathname.match(/^\/(?:[\w.]+\/)?(p|reel|reels|tv)\/([\w-]{5,})(?:\/|$)/); return m ? `https://www.instagram.com/${m[1] === 'reels' ? 'reel' : m[1]}/${m[2]}/embed/captioned/` : ''; } catch { return ''; } }
 export const shortLink = url => { try { const u = new URL(url), s = u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/$/, ''); return s.length > 44 ? s.slice(0, 43) + '…' : s; } catch { return ''; } };
 
 // ---- names
