@@ -2,7 +2,7 @@
 
 Open it: https://joeybats78.github.io/bigdill/
 
-Calorie and macro tracker, with your own cookbooks (scan a page, or import a PDF or EPUB), an allergy filter, kitchen matching and a shopping list. A phone web app (made for Chrome on Android) with no build step and no login: what you log stays on the phone.
+Calorie and macro tracker, with your own cookbooks (scan a page, or import a PDF or EPUB and read it), an allergy filter, kitchen matching and a shopping list. A phone web app (made for Chrome on Android) with no build step and no login: what you log stays on the phone.
 
 Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice need https or localhost.
 
@@ -14,8 +14,9 @@ Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice
 - `js/walmart.js`: Walmart product links and the add-to-cart link. Nothing is fetched from Walmart; the app only opens its pages.
 - `js/mine.js`: My recipes. Reads a pasted caption, matches each ingredient to a USDA food and adds it up. A line with no match or amount says so and is never guessed; totals with something missing show a +.
 - `js/reader.js`: reads photos, PDFs and EPUBs on the phone; nothing is uploaded. `js/amounts.js`: a small network for amounts, because Tesseract misreads fractions (made with `tools/amounts/`: `fonts.py`, `gen.py`, `train.py`, `export.py`). `js/pages.js`: turns the words on a page into title, ingredients and steps, and finds the recipes in a whole book. An amount the reader is unsure of is marked "Check this line", next to a picture of the printed line.
+- `js/bookread.js`: reads an imported book in the app. PDFs show the printed page (a big file is read a piece at a time); EPUBs are laid out in screen-sized pages from cleaned text, so nothing in a book can run or load from the internet. An ebook's place is kept as the first letter on the page, so it survives another text size or screen (as in Chess Shelf). Recipes found in the book can be added from their page, and a saved recipe opens the book at its page.
 - `lib/`: Tesseract and PDF.js, about 9 MB, kept in their own cache so a release doesn't download them again. Change the cache name in `sw.js` and `js/app.js` if these files change.
-- `js/store.js`: the log, books and recipes in localStorage; recipes found in imported books in IndexedDB. `js/app.js`: screens.
+- `js/store.js`: the log, books and recipes in localStorage; recipes found in imported books, and the book files themselves, in IndexedDB. Book files are not part of a backup. `js/app.js`: screens.
 - `sw.js`: works offline, once the settings page says Ready: app, recipes and all food files saved. Walmart, recipe links, voice and Open Food Facts need the internet. **Bump `VERSION` on every release.**
 
 ## Food data

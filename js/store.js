@@ -1,6 +1,6 @@
 // Everything the person logs, kept on this phone.
 const KEY = 'bigdill.v1';
-const blank = () => ({ v: 1, foods: {}, log: {}, weights: {}, water: {}, goal: null, recent: [], saved: [], allergy: { on: false, set: '' }, kit: ['salt', 'pepper'], kown: [], at: {}, heard: '', list: { meals: [], own: [] }, wm: { items: {}, wait: '' }, mine: [], draft: null, books: [], cats: [] });
+const blank = () => ({ v: 1, foods: {}, log: {}, weights: {}, water: {}, goal: null, recent: [], saved: [], allergy: { on: false, set: '' }, kit: ['salt', 'pepper'], kown: [], at: {}, heard: '', list: { meals: [], own: [] }, wm: { items: {}, wait: '' }, mine: [], draft: null, books: [], cats: [], look: { size: 100, pg: 'cream' } });
 export let db = read();
 function read() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return { ...blank(), ...d }; } catch {} return blank(); }
 export function reload() { db = read(); }
@@ -18,7 +18,10 @@ export function restore(text) {
 }
 export const backup = found => JSON.stringify({ app: 'big-dill', made: new Date().toISOString(), data: db, ...(found ? { found } : {}) });
 
-// Recipes found in imported books. Too big for localStorage, so they sit in IndexedDB, by book.
-let idb; const open = () => idb ||= new Promise((a, b) => { const r = indexedDB.open('bigdill', 1); r.onupgradeneeded = () => r.result.createObjectStore('found'); r.onsuccess = () => a(r.result); r.onerror = () => { idb = null; b(r.error); }; });
-const run = async (mode, f) => { const t = (await open()).transaction('found', mode), q = f(t.objectStore('found')); return new Promise((a, b) => { t.oncomplete = () => a(q.result); t.onerror = t.onabort = () => b(t.error); }); };
-export const shelfFile = { get: k => run('readonly', s => s.get(k)), set: (k, v) => run('readwrite', s => s.put(v, k)), del: k => run('readwrite', s => s.delete(k)) };
+// Too big for localStorage, so kept in IndexedDB by book: the recipes found in imported books, and the book files themselves.
+function shelf(name, store) {
+  let idb; const open = () => idb ||= new Promise((a, b) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => r.result.createObjectStore(store); r.onsuccess = () => a(r.result); r.onerror = () => { idb = null; b(r.error); }; });
+  const run = async (mode, f) => { const t = (await open()).transaction(store, mode), q = f(t.objectStore(store)); return new Promise((a, b) => { t.oncomplete = () => a(q.result); t.onerror = t.onabort = () => b(t.error); }); };
+  return { get: k => run('readonly', s => s.get(k)), set: (k, v) => run('readwrite', s => s.put(v, k)), del: k => run('readwrite', s => s.delete(k)) };
+}
+export const shelfFile = shelf('bigdill', 'found'), bookFile = shelf('bigdill-files', 'files');

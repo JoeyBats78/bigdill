@@ -284,7 +284,7 @@ export function build(base, r) {
   if (r.min && r.min <= 20) tags.add('quick'); if (r.kids) tags.add('kids');
   if (full && !off.length) { if (per.cal <= (snack ? 250 : 550) && per.sod <= (snack ? 300 : 700) && (per.fib >= (snack ? 3 : 5) || per.p >= (snack ? 8 : 25))) tags.add('healthy'); if (per.p >= (snack ? 12 : 30)) tags.add('protein'); }
   const caps = [...al].filter(x => x === x.toUpperCase());
-  return { id: r.id, t: r.t, m: r.m, min: r.min, n: r.n, link: r.link, said: r.said, v: r.v, mine: true, book: r.book || '', page: r.page || '', pic: picture(r.t, [...tags]), tags: [...tags], al: caps.sort().join(''), chk: [...al].filter(x => x !== x.toUpperCase() && !caps.includes(x.toUpperCase())).sort().join(''), gap: full ? KEYS.filter((_, j) => miss[j] >= 15) : [...KEYS], per, ing, steps: r.steps, show, off, some, fry, unk, extra };
+  return { id: r.id, t: r.t, m: r.m, min: r.min, n: r.n, link: r.link, said: r.said, v: r.v, mine: true, book: r.book || '', page: r.page || '', src: r.src, at: r.at, pic: picture(r.t, [...tags]), tags: [...tags], al: caps.sort().join(''), chk: [...al].filter(x => x !== x.toUpperCase() && !caps.includes(x.toUpperCase())).sort().join(''), gap: full ? KEYS.filter((_, j) => miss[j] >= 15) : [...KEYS], per, ing, steps: r.steps, show, off, some, fry, unk, extra };
 }
 /** Someone's own recipes, then the built-in ones in keep (all of them without it). A damaged one is left out rather than breaking the rest. */
 export function merge(base, mine, keep) {

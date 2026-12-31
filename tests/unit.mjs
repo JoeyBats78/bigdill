@@ -199,3 +199,9 @@ test('pages: a whole book, with a recipe over two pages and an index', () => {
 });
 test('serves beats makes, and an amount keeps its space', () => { a.equal(M.readPost(mb, 'Banana bread\nMakes 1 loaf, serves 10\n1 cup flour').n, 10); a.equal(M.readPost(mb, 'Cookies\nMakes 12\n1 cup flour').n, 12); a.equal(L('3½ pounds beef chuck').raw, '3 1/2 pounds beef chuck'); a.ok(Math.abs(L('3½ pounds beef chuck').q - 3.5) < .001); });
 test('used up: back on the list without an amount, and once only', () => { const l = K.shopping(mb, [], ['milk', 'gone']); a.equal(l.length, 1); a.equal(l[0].qty, ''); a.equal(l[0].k, 'milk'); });
+
+test('links inside an ebook', async () => {
+  const { target, plain } = await import('../js/bookread.js');
+  assert.deepEqual(target('c%203.xhtml#r2', 'OPS/text/c 1.xhtml'), ['OPS/text/c 3.xhtml', 'r2']); assert.deepEqual(target('../img/a%20b.png', 'OPS/text/c 1.xhtml'), ['OPS/img/a b.png', undefined]); assert.deepEqual(target('#n1', 'a/b.xhtml'), ['a/b.xhtml', 'n1']);
+  assert.equal(plain('Crème  Brûlée & Berries'), plain('CREME BRULEE & BERRIES'));
+});

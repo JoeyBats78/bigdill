@@ -7,7 +7,8 @@ import * as W from './walmart.js';
 import * as M from './mine.js';
 import * as P from './pages.js';
 import { TOOLS, photo, file } from './reader.js';
-import { db, save, reload, dayKey, toDate, shift, dayNo, restore, backup, shelfFile } from './store.js';
+import { reader } from './bookread.js';
+import { db, save, reload, dayKey, toDate, shift, dayNo, restore, backup, shelfFile, bookFile } from './store.js';
 
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -45,7 +46,7 @@ const nut = e => N.scale(db.foods[e.k].per, e.g * e.q);
 const dayTotal = d => N.total(entries(d).map(nut));
 function commit(msg, undo, act) { if (!save()) toast('This phone is out of space, so that wasn’t saved'); else if (msg) toast(msg, undo, act); }
 let tt; function toast(m, undo, act = 'Undo') {
-  const t = $('#toast'); t.innerHTML = `<span class="grow">${esc(m)}</span>${undo ? `<button>${act}</button>` : ''}`; t.hidden = false; clearTimeout(tt);
+  const t = $('#toast'); t.innerHTML = `<span class="grow">${esc(m)}</span>${undo ? `<button>${act}</button>` : ''}`; t.hidden = !m; clearTimeout(tt);
   if (undo) t.querySelector('button').onclick = () => { t.hidden = true; undo(); commit(); redraw(); };
   tt = setTimeout(() => t.hidden = true, undo ? 6000 : 3500);
 }
@@ -62,14 +63,14 @@ function sheet(title, sub, btns, extra = '') {
   const shut = () => { closeSheet(); was?.isConnected && was.focus({ preventScroll: true }); }; d.onclick = e => { if (e.target === d) return shut(); const b = e.target.closest('[data-x]'); if (b) { const f = btns[b.dataset.x][2]; if (f?.() !== false) shut(); } }; d.onkeydown = e => e.key === 'Escape' && shut();
   document.body.append(d); (d.querySelector('input') || d.querySelector('button')).focus({ preventScroll: true });
 }
-const VIEWS = { book: bookPage, editbook, snap: snapPage, today, add, food, meal, goal, weight, custom, meals, recipe, allergies, kitchen, stock, say, list: shop, walmart, mine, post, fix };
+const VIEWS = { book: bookPage, read: () => '<div id="reader"></div>', editbook, snap: snapPage, today, add, food, meal, goal, weight, custom, meals, recipe, allergies, kitchen, stock, say, list: shop, walmart, mine, post, fix };
 function route() {
   let [v, x] = (location.hash.slice(1) || 'today').split('/'); const tab = v, was = S.view;
-  if (v === 'book' || v === 'editbook') S.bid = x || ''; if (v !== 'editbook') S.bf = null; if (v !== 'snap') S.snap = null;
+  if (v === 'read' && !bookOf(x)) v = 'meals'; if (S.rd && (v !== 'read' || S.rd.id !== x)) shutReader(); if (v === 'book' || v === 'editbook' || v === 'read') S.bid = x || ''; if (v !== 'editbook') S.bf = null; if (v !== 'snap') S.snap = null;
   if (v === 'recipe' && (S.rid !== x || was !== 'food')) { S.rid = x; S.serves = onList(x)?.n || 0; }
   if (!VIEWS[v] || (v === 'food' && !S.food)) v = 'today'; if (v === 'fix' && !db.draft?.lines) v = 'mine';
-  if (was === 'recipe' && v !== 'recipe') remix(); S.view = v; S.tab = tab; draw(); if (v !== was && !['recipe', 'allergies', 'stock', 'say', 'book', 'editbook', 'snap', 'fix'].includes(was)) S.more = 0;
-  scrollTo(0, ['recipe', 'allergies', 'stock', 'say', 'book', 'editbook', 'snap', 'fix'].includes(was) && S.ys[v] || 0);
+  if (was === 'recipe' && v !== 'recipe') remix(); S.view = v; S.tab = tab; draw(); if (v !== was && !['recipe', 'allergies', 'stock', 'say', 'book', 'editbook', 'snap', 'fix', 'read'].includes(was)) S.more = 0;
+  scrollTo(0, ['recipe', 'allergies', 'stock', 'say', 'book', 'editbook', 'snap', 'fix', 'read'].includes(was) && S.ys[v] || 0);
 }
 addEventListener('hashchange', () => { stopScan(); hush(); closeSheet(); route(); });
 addEventListener('storage', () => { reload(); remix(); draw(); });
@@ -79,9 +80,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) retur
 const tabs = () => `<nav aria-label="Main">${[['today', 'home', 'Today'], ['meals', 'meals', 'Meals'], ['add', 'plus', ''], ['kitchen', 'kit', 'Kitchen'], ['list', 'list', 'List']].map(([v, i, t]) =>
   v === 'add' ? `<button class="plus" data-a="add" aria-label="Add food"><span style="display:grid;place-items:center;height:100%">${ic(i, 28, 3)}</span></button>` : `<button data-a="tab" data-v="${v}" class="${S.tab === v || (v === 'meals' && ['mine', 'book'].includes(S.view)) || (v === 'today' && ['meal', 'weight'].includes(S.view)) ? 'on' : ''}">${ic(i, 22)}${t}</button>`).join('')}</nav>`;
 function draw() {
+  if (S.view === 'read' && S.rd && $('#reader')) return S.rd.at?.draw();
   const nav = ['today', 'weight', 'meal', 'meals', 'kitchen', 'list', 'mine', 'book'].includes(S.view); app.className = nav ? '' : 'full';
   app.innerHTML = VIEWS[S.view]() + (nav ? tabs() : '');
-  if (S.view === 'add') { drawProgress(); drawResults(); } if (S.view === 'food') drawFood(); if (S.view === 'goal') drawGoal(); if (S.view === 'meals') drawMeals(); if (S.view === 'fix') drawSum(); if (S.view === 'say') drawSay(); if (S.view === 'snap') drawSnap(); if (S.view === 'book') drawFound(); if (S.view === 'goal') drawOffline();
+  if (S.view === 'add') { drawProgress(); drawResults(); } if (S.view === 'food') drawFood(); if (S.view === 'goal') drawGoal(); if (S.view === 'meals') drawMeals(); if (S.view === 'fix') drawSum(); if (S.view === 'say') drawSay(); if (S.view === 'snap') drawSnap(); if (S.view === 'book') drawFound(); if (S.view === 'read') openReader(); if (S.view === 'goal') drawOffline();
 }
 const top = (t, a = 'back') => `<div class="row"><button class="rnd" data-a="${a}" aria-label="Back">${ic('back')}</button><h1 class="grow" style="font-size:25px">${esc(t)}</h1></div>`;
 const bar = (v, goal, c) => `<div class="bar"><i style="width:${goal ? Math.min(100, v / goal * 100) : 0}%;background:${c}"></i></div>`;
@@ -387,7 +389,8 @@ function allergies() {
 }
 
 // ---- My recipes: yours, from a pasted post
-const ownTop = r => (r.book && bookOf(r.book) ? `<button class="card row" style="padding:10px 16px;text-align:left" data-a="openbook" data-id="${r.book}"><span class="grow"><h3>${esc(bookOf(r.book).t)}</h3>${r.page ? `<span class="sm">Page ${esc(r.page)}</span>` : ''}</span>${ic('next')}</button>` : '') + (r.link ? `<a class="card row" style="padding:10px 16px;text-decoration:none;color:inherit" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer"><span class="grow"><h3>See it on ${esc(M.site(r.link))}</h3><span class="sm" style="text-decoration:underline;overflow-wrap:anywhere">${esc(M.shortLink(r.link))}</span></span>${ic('next')}</a>` : '') +
+const inFile = r => !!(bookOf(r.book)?.kept && (r.src != null || r.at)); // its page can be opened in the book
+const ownTop = r => (r.book && bookOf(r.book) ? `<button class="card row" style="padding:10px 16px;text-align:left" data-a="${inFile(r) ? 'readbook' : 'openbook'}" data-id="${r.book}" ${r.at ? `data-at="${r.at}"` : r.src != null ? `data-i="${r.src}"` : ''}><span class="grow"><h3>${esc(bookOf(r.book).t)}</h3>${r.page ? `<span class="sm">Page ${esc(r.page)}</span>` : ''}</span>${ic(inFile(r) ? 'book' : 'next')}</button>` : '') + (r.link ? `<a class="card row" style="padding:10px 16px;text-decoration:none;color:inherit" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer"><span class="grow"><h3>See it on ${esc(M.site(r.link))}</h3><span class="sm" style="text-decoration:underline;overflow-wrap:anywhere">${esc(M.shortLink(r.link))}</span></span>${ic('next')}</a>` : '') +
   (r.off.length ? `<div class="note warn"><p><b>Not counted:</b> ${esc(R.list(r.off))}.</p><button class="pill" style="margin-top:8px" data-a="editmine">Fix it</button></div>` : '') + (r.some?.length ? `<p class="sm mut">The recipe gives no amount for ${esc(R.list(r.some))}, so ${r.some.length > 1 ? 'they aren’t' : 'it isn’t'} counted.</p>` : '') + (r.fry?.length ? '<p class="sm mut">The oil for frying isn’t counted. Most of it stays in the pan, but the food soaks up some.</p>' : '') +
   (r.said && Math.abs(r.said - r.per.cal) > Math.max(40, r.said * .1) ? `<p class="note">The ${r.book ? 'book' : 'post'} says ${n0(r.said)} calories. Big Dill gets ${n0(r.per.cal)} from the ingredients.</p>` : '');
 function mine() {
@@ -397,15 +400,37 @@ function mine() {
 }
 
 // ---- Cookbooks
+const isFile = b => !!(b.file || b.kept); // came from a PDF or ebook
 function bookPage() {
   const b = bookOf(S.bid); if (!b) return `<header>${top('Cookbook')}</header><main><p>That cookbook isn’t here any more.</p></main>`; if (!book) return `<header>${top(b.t)}</header><main>${waitBook()}</main>`;
   const l = inBook(b.id);
-  return `<header class="${{ y: 'y', b: 'b', r: 'r' }[INKS[b.c % 5]] || ''}"><div class="row" style="justify-content:space-between;margin-bottom:14px"><button class="rnd" data-a="back" aria-label="Back">${ic('back')}</button><button class="rnd" data-a="editbook" data-id="${b.id}" aria-label="Change cookbook">${ic('edit')}</button></div><div class="row" style="gap:16px">${cover(b)}<div class="grow" style="min-width:0;overflow-wrap:anywhere"><h1 style="font-size:${b.t.length > 40 ? 20 : 25}px">${esc(b.t)}</h1>${b.by ? `<p class="b7" style="margin-top:4px">${esc(b.by)}</p>` : ''}<p class="sm b7" style="margin-top:4px">${esc([b.cat, count(l.length)].filter(Boolean).join(', '))}</p></div></div>
-  <button class="big dark" style="margin-top:16px;color:#fff" data-a="scanpage" data-id="${b.id}">${ic('cam', 24)}Scan a recipe</button></header>
-  <main>${draftCard()}${l.length ? `<div class="recs">${l.map(recCard(avoid())).join('')}</div>` : b.file ? '' : '<p>Open the book to a recipe you like and scan the page. Ingredients, steps and macros end up here.</p>'}
+  return `<header class="${{ y: 'y', b: 'b', r: 'r' }[INKS[b.c % 5]] || ''}"><div class="row" style="justify-content:space-between;margin-bottom:14px"><button class="rnd" data-a="back" aria-label="Back">${ic('back')}</button><button class="rnd" data-a="editbook" data-id="${b.id}" aria-label="Change cookbook">${ic('edit')}</button></div><div class="row" style="gap:16px">${isFile(b) ? `<button data-a="readbook" data-id="${b.id}" aria-label="Read ${esc(b.t)}">${cover(b)}</button>` : cover(b)}<div class="grow" style="min-width:0;overflow-wrap:anywhere"><h1 style="font-size:${b.t.length > 40 ? 20 : 25}px">${esc(b.t)}</h1>${b.by ? `<p class="b7" style="margin-top:4px">${esc(b.by)}</p>` : ''}<p class="sm b7" style="margin-top:4px">${esc([b.cat, count(l.length)].filter(Boolean).join(', '))}</p></div></div>
+  ${isFile(b) ? `<div class="row" style="margin-top:16px"><button class="big dark grow" style="color:#fff" data-a="readbook" data-id="${b.id}">${ic('book', 24)}${b.read ? 'Keep reading' : 'Read'}</button><button class="big grow" style="background:#fff;padding:8px;white-space:nowrap" data-a="scanpage" data-id="${b.id}">${ic('cam', 22)}Scan recipe</button></div>` : `<button class="big dark" style="margin-top:16px;color:#fff" data-a="scanpage" data-id="${b.id}">${ic('cam', 24)}Scan a recipe</button>`}</header>
+  <main>${draftCard()}${l.length ? `<div class="recs">${l.map(recCard(avoid())).join('')}</div>` : isFile(b) ? '' : '<p>Open the book to a recipe you like and scan the page. Ingredients, steps and macros end up here.</p>'}
   <button class="big lt" data-a="newmine" data-id="${b.id}">${ic('edit', 20)}Type or paste a recipe</button><div id="found" class="col"></div></main>`;
 }
+// ---- Reading a book
+const keepFile = async (id, f) => { try { await bookFile.set(id, new Blob([f], { type: f.type })); return true; } catch (e) { console.warn('keep', e); return false; } };
+function shutReader() { S.rd?.at?.close(); S.rd = null; }
+async function openReader() {
+  const id = S.bid, start = S.rs, me = S.rd = { id }; S.rs = null; const b = bookOf(id), [f, found] = await Promise.all([bookFile.get(id).catch(() => null), shelfFile.get(id).catch(() => null)]); if (S.rd !== me) return;
+  const leave = () => { if (S.rd === me) shutReader(); if (S.view === 'read') { history.replaceState(null, '', '#book/' + id); route(); } }; if (!f || !b.kept) { leave(); return askFile(id, start); }
+  const mine = i => db.mine.find(r => r.book === id && r.src === i);
+  try { const at = await reader($('#reader'), { book: () => bookOf(id), file: f, found: found || [], start, look: () => db.look, ui: { esc, ic, sheet, shut: closeSheet, toast }, save: keep, back, added: i => !!mine(i),
+    recipe: async i => { const m = mine(i); if (m) return go('recipe/' + m.id); await loaded; if (!base) return toast('Still getting the food list. Try again in a moment.'); addFrom(found[i], id, i); },
+    scan: (img, page) => { setDraft({ book: id, page, at: page }, 'Started a new recipe'); S.snap = { q: [], img, view: null, drawn: false, crop: [0, 0, 1, 1], busy: false, pct: 0 }; go('snap'); } });
+    if (S.rd === me) me.at = at; else at.close();
+  } catch (e) { console.warn('open', e); if (S.rd !== me) return; leave(); toast(e?.message === 'lib' ? 'The PDF reader isn’t on this phone yet. Connect once to download it.' : 'That book wouldn’t open. Try choosing its file again.'); }
+}
+const askFile = (id, start) => sheet('Choose the book file once more', 'Big Dill needs the PDF or ebook itself to open it here. After this it stays on this phone.', [['Choose the file', '', () => { attach(id, start || {}); }], ['Not now', 'lt']]);
+/** Keeps the file for a book that is already here. `start`: open it when done. */
+async function attach(id, start) {
+  const [f] = await pick('.pdf,.epub,application/pdf,application/epub+zip'), b = bookOf(id); if (!f || !b) return; const h = new Uint8Array(await f.slice(0, 5).arrayBuffer()), kind = h[0] === 80 && h[1] === 75 ? 'epub' : String.fromCharCode(...h.slice(0, 4)) === '%PDF' ? 'pdf' : ''; if (!kind) return toast('Big Dill can read PDF and EPUB files');
+  if (!b.file) { S.bid = id; go('editbook/' + id); return importBook(f, b); }
+  toast('Saving the book'); if (!await keepFile(id, f)) return toast('There’s no room on this phone for that book'); const x = bookOf(id); if (!x) return; Object.assign(x, { kept: kind, read: null, marks: [] }); commit('Saved. It stays on this phone.'); navigator.storage?.persist?.(); if (start) { S.rs = start; go('read/' + id); } else redraw();
+}
 // Recipes Big Dill found in an imported file, waiting to be added
+function addFrom(x, book, src) { const r = P.one(base, x.text.split('\n').filter(Boolean).map((t, i) => ({ t, col: 1, x0: 0, x1: 1, left: 0, right: 1, h: 1, y0: i * 10, y1: i * 10 + 1 }))); r.t = x.t; if (x.check) r.check = x.check; setDraft({ book, page: x.page || '', src }, 'Started a new recipe'); addPage(r); go('fix'); lookUp(); }
 async function drawFound() {
   const b = bookOf(S.bid), el = $('#found'); if (!el || !b?.file) return; if (S.fid !== b.id) { S.fl = await shelfFile.get(b.id).catch(() => null) || []; S.fid = b.id; S.fq = ''; S.fm = 0; } if (S.view !== 'book' || S.bid !== b.id || !$('#found')) return;
   const done = new Set(db.mine.filter(r => r.book === b.id).map(r => r.src)), left = S.fl.filter((_, i) => !done.has(i)).length; if (!left) return;
@@ -422,30 +447,31 @@ function editbook() {
   return `<header class="y">${top(b ? 'About this book' : 'Add a cookbook')}${b ? '' : `<button class="big" style="background:#fff;margin-top:14px" data-a="importbook">${ic('file', 22)}Import a PDF or ebook</button>`}</header><main>
   ${b ? '' : '<h2>Or one from your shelf</h2>'}<form class="col" style="gap:14px" data-f="book"><div class="row" style="gap:16px;align-items:stretch"><button type="button" data-a="coverpic" aria-label="Take a picture of the cover" style="position:relative">${cover({ ...f, t: f.t || 'Cover' })}<span class="rnd" style="position:absolute;right:-8px;bottom:-8px;background:var(--y)">${ic('cam', 22)}</span></button><div class="col grow" style="justify-content:center"><label class="fld"><span>Name</span><input name="t" class="lnk" maxlength="80" autocomplete="off" value="${esc(f.t)}"></label><label class="fld"><span>Author</span><input name="by" class="lnk" maxlength="60" autocomplete="off" placeholder="Skip" value="${esc(f.by)}"></label></div></div>
   ${f.pic ? '<button type="button" class="pill lt" style="align-self:flex-start" data-a="nocover">Remove cover picture</button>' : ''}<h2>Category</h2><div class="chips" role="group" aria-label="Category">${cats.map(c => `<button type="button" class="pill chip pickme" data-a="pickcat" data-t="${esc(c)}" aria-pressed="${f.cat === c}">${esc(c)}</button>`).join('')}<button type="button" class="pill chip lt" data-a="newcat">${ic('plus', 16, 3)}New</button></div>
-  <button class="big">${b ? 'Save' : 'Add cookbook'}</button></form>${b ? `<button class="big lt" data-a="delbook">${ic('trash', 20)}Delete cookbook</button>` : ''}</main>`;
+  <button class="big">${b ? 'Save' : 'Add cookbook'}</button></form>${b ? `<button class="big lt" data-a="bookfile" data-id="${b.id}">${ic('file', 20)}${b.kept ? 'Change the book file' : 'Add its PDF or ebook'}</button><button class="big lt" data-a="delbook">${ic('trash', 20)}Delete cookbook</button>` : ''}</main>`;
 }
 const readBook = () => { const f = $('form[data-f=book]'); if (f && S.bf) { S.bf.t = f.t.value; S.bf.by = f.by.value; } };
 const askCat = (title, val, ok, more = []) => sheet(title, '', [[val ? 'Save' : 'Add', '', () => { const t = $('#cat').value.trim().replace(/\s+/g, ' '); if (!t) { $('#cat').focus(); return false; } const same = db.cats.find(c => c.toLowerCase() === t.toLowerCase()); return ok(same && same !== val ? same : t); }], ...more, ['Cancel', 'lt']], `<label class="fld lt"><span>Name</span><input id="cat" class="lnk" maxlength="30" autocomplete="off" value="${esc(val)}"></label>`);
 function saveBook() {
   readBook(); const f = S.bf, t = f.t.trim(); if (!t) { $('[name=t]').focus(); return toast('Give it a name first'); }
-  const old = structuredClone({ books: db.books, cats: db.cats }), id = f.id || 'b' + Date.now().toString(36), b = { id, t, by: f.by.trim(), cat: f.cat, pic: f.pic, c: f.c, ...(f.file ? { file: f.file } : {}) }; db.books = f.id ? db.books.map(x => x.id === id ? b : x) : [...db.books, b]; if (b.cat && !db.cats.includes(b.cat)) db.cats.push(b.cat); db.cats = db.cats.filter(c => db.books.some(x => x.cat === c));
+  const old = structuredClone({ books: db.books, cats: db.cats }), id = f.id || 'b' + Date.now().toString(36), b = { ...bookOf(id), id, t, by: f.by.trim(), cat: f.cat, pic: f.pic, c: f.c }; db.books = f.id ? db.books.map(x => x.id === id ? b : x) : [...db.books, b]; if (b.cat && !db.cats.includes(b.cat)) db.cats.push(b.cat); db.cats = db.cats.filter(c => db.books.some(x => x.cat === c));
   if (!save()) { Object.assign(db, old); return toast('This phone is out of space, so that wasn’t saved'); } if (f.id && !f.fresh) history.back(); else { history.replaceState(null, '', '#book/' + id); route(); }
 }
 const pick = (accept, { many, cam } = {}) => new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = !!many; if (cam) i.setAttribute('capture', 'environment'); i.onchange = () => r([...i.files]); i.click(); });
-async function importBook() {
-  const [f] = await pick('.pdf,.epub,application/pdf,application/epub+zip'); if (!f) return; if (!base) return toast('Still getting the food list. Try again in a moment.');
+async function importBook(f, to) {
+  f ||= (await pick('.pdf,.epub,application/pdf,application/epub+zip'))[0]; if (!f) return; if (!base) return toast('Still getting the food list. Try again in a moment.');
   const job = S.imp = { name: f.name, go: true }; draw(); const bar1 = (i, n, scan) => { const el = $('#imp'); if (el) el.innerHTML = `<p class="b7" style="margin-bottom:8px">${scan ? 'Reading the pictures on page' : 'Page'} ${i} of ${n}</p>${bar(i, n, 'var(--g)')}${scan ? '<p class="sm mut" style="margin-top:8px">This book is made of pictures, so it takes a few seconds a page.</p>' : ''}`; };
   let r; try { r = await file(base, f, { onProgress: bar1, go: () => job.go }); } catch (e) { console.warn('import', e); S.imp = null; if (S.view === 'editbook') draw(); return toast(e?.message === 'kind' ? 'Big Dill can import PDF and EPUB files' : e?.message === 'lib' ? 'The PDF reader isn’t on this phone yet. Connect once to download it.' : 'That file wouldn’t open. It may be damaged.'); }
-  S.imp = null; const no = r.locked ? 'That book is copy-protected, so apps can’t open it. Scan its pages instead.' : !r.found.length ? 'No recipes found in that file' : ''; if (no) { if (S.view === 'editbook') draw(); return toast(no); }
+  S.imp = null; const no = r.locked ? 'That book is copy-protected, so apps can’t open it. Scan its pages instead.'  : ''; if (no) { if (S.view === 'editbook') draw(); return toast(no); }
+  if (to) { const kept = await keepFile(to.id, f), b = bookOf(to.id); if (!b) return bookFile.del(to.id); try { await shelfFile.set(b.id, r.found); } catch { /* the book still opens */ } Object.assign(b, { file: r.found.length }, kept ? { kept: r.kind, read: null, marks: [] } : {}); S.fid = ''; S.bf = null; navigator.storage?.persist?.(); commit(!kept ? 'There’s no room on this phone for that book' : r.found.length ? `Found ${count(r.found.length)}` : 'No recipes found, but you can read it'); history.replaceState(null, '', '#book/' + b.id); return route(); }
   const id = 'b' + Date.now().toString(36), t = (r.t && !/untitled|\.(?:indd|docx?|pdf)|microsoft|^\W*$/i.test(r.t) ? r.t : r.name).slice(0, 80); try { await shelfFile.set(id, r.found); } catch { return toast('This phone is out of space, so that wasn’t saved'); }
-  db.books.push({ id, t, by: (r.by || '').slice(0, 60), cat: '', pic: '', c: db.books.length, file: r.found.length }); if (!save()) { db.books.pop(); shelfFile.del(id); return toast('This phone is out of space, so that wasn’t saved'); }
-  navigator.storage?.persist?.(); toast(`Found ${count(r.found.length)}`); S.bf = { ...bookOf(id), fresh: true }; history.replaceState(null, '', '#editbook/' + id); const keep = S.bf; route(); S.bf = keep;
+  const kept = await keepFile(id, f); db.books.push({ id, t, by: (r.by || '').slice(0, 60), cat: '', pic: '', c: db.books.length, file: r.found.length, ...(kept ? { kept: r.kind } : {}) }); if (!save()) { db.books.pop(); shelfFile.del(id); bookFile.del(id).catch(() => {}); return toast('This phone is out of space, so that wasn’t saved'); }
+  navigator.storage?.persist?.(); toast(!kept ? `Found ${count(r.found.length)}, but there’s no room to keep the book for reading` : r.found.length ? `Found ${count(r.found.length)}` : 'No recipes found, but you can read it'); S.bf = { ...bookOf(id), fresh: true }; history.replaceState(null, '', '#editbook/' + id); const keep = S.bf; route(); S.bf = keep;
 }
 function delBook() {
   const b = bookOf(S.bid), ids = db.mine.filter(r => r.book === b.id).map(r => r.id), gone = async all => {
-    const old = structuredClone({ books: db.books, cats: db.cats, mine: db.mine, saved: db.saved, list: db.list, draft: db.draft }), fl = b.file ? await shelfFile.get(b.id).catch(() => null) : null;
+    const old = structuredClone({ books: db.books, cats: db.cats, mine: db.mine, saved: db.saved, list: db.list, draft: db.draft }), fl = b.file ? await shelfFile.get(b.id).catch(() => null) : null, bf = b.kept ? await bookFile.get(b.id).catch(() => null) : null;
     db.books = db.books.filter(x => x !== b); db.cats = db.cats.filter(c => db.books.some(x => x.cat === c)); if (all) { db.mine = db.mine.filter(r => r.book !== b.id); db.saved = db.saved.filter(x => !ids.includes(x)); db.list.meals = db.list.meals.filter(m => !ids.includes(m.id)); } else db.mine = db.mine.map(r => r.book === b.id ? { ...r, book: '', src: undefined } : r); if (db.draft?.book === b.id) db.draft = { ...db.draft, book: '', src: undefined };
-    shelfFile.del(b.id).catch(() => {}); S.fid = ''; remix(); history.replaceState(null, '', '#meals'); route(); commit('Cookbook deleted', () => { Object.assign(db, old); if (fl) shelfFile.set(b.id, fl); remix(); });
+    shelfFile.del(b.id).catch(() => {}); bookFile.del(b.id).catch(() => {}); S.fid = ''; remix(); history.replaceState(null, '', '#meals'); route(); commit('Cookbook deleted', () => { Object.assign(db, old); if (fl) shelfFile.set(b.id, fl); if (bf) bookFile.set(b.id, bf).catch(() => {}); remix(); });
   };
   sheet(`Delete ${b.t}?`, '', ids.length ? [[`Delete it and ${count(ids.length)}`, 'yel', () => { gone(true); }], ['Keep the recipes', 'lt', () => { gone(false); }], ['Cancel', 'lt']] : [['Delete', 'yel', () => { gone(true); }], ['Cancel', 'lt']]);
 }
@@ -546,7 +572,7 @@ const cur = () => db.draft.lines[S.ln], lineDone = () => { S.ln = null; keep(); 
 function saveMine() {
   const d = db.draft, link = d.link ? M.link(d.link) : ''; if (!d.t?.trim()) return toast('Give it a name first'); if (!(+d.n >= 1 && +d.n <= 60)) { $('#dn')?.focus(); return toast('How many does it serve? The nutrition depends on it.'); }
   if (!d.lines.length) return toast('Add at least one ingredient'); if (!d.m.length) return toast('Pick a meal it’s good for'); if (d.link && !link) return toast('That link doesn’t look right');
-  const lines = d.lines.map(({ wait, tried, img, ...l }) => l), id = d.id || 'my-' + Date.now().toString(36), r = { id, v: Date.now().toString(36), t: d.t.trim(), link, m: MEALS.map(x => x[0]).filter(m => d.m.includes(m)), min: +d.min > 0 ? Math.round(+d.min) : null, n: Math.round(+d.n), kids: !!d.kids, said: d.said || null, lines, steps: d.steps.split('\n').map(x => x.trim()).filter(Boolean), ...(d.book && bookOf(d.book) ? { book: d.book, page: String(d.page || '').trim(), ...(d.src != null ? { src: d.src } : {}) } : {}) };
+  const lines = d.lines.map(({ wait, tried, img, ...l }) => l), id = d.id || 'my-' + Date.now().toString(36), r = { id, v: Date.now().toString(36), t: d.t.trim(), link, m: MEALS.map(x => x[0]).filter(m => d.m.includes(m)), min: +d.min > 0 ? Math.round(+d.min) : null, n: Math.round(+d.n), kids: !!d.kids, said: d.said || null, lines, steps: d.steps.split('\n').map(x => x.trim()).filter(Boolean), ...(d.book && bookOf(d.book) ? { book: d.book, page: String(d.page || '').trim(), ...(d.src != null ? { src: d.src } : {}), ...(d.at ? { at: d.at } : {}) } : {}) };
   const old = structuredClone({ mine: db.mine, draft: d }); db.mine = d.id ? db.mine.map(x => x.id === id ? r : x) : [r, ...db.mine]; db.draft = null; if (!save()) { Object.assign(db, old); return toast('This phone is out of space, so that wasn’t saved'); }
   navigator.storage?.persist?.(); remix(); S.rid = id; S.serves = onList(id)?.n || 0; if (d.id) history.back(); else { history.replaceState(null, '', '#recipe/' + id); route(); } toast(`Saved to ${r.book ? bookOf(r.book).t : 'My recipes'}`);
 }
@@ -720,11 +746,11 @@ app.addEventListener('change', e => {
 
 // ---- actions
 const A = {
-  openbook: d => { S.ys[S.view] = scrollY; go('book/' + d.id); }, newbook: () => { S.ys[S.view] = scrollY; go('editbook'); }, editbook: d => go('editbook/' + d.id), importbook: importBook, stopimp: () => { if (S.imp) S.imp.go = false; }, delbook: delBook,
+  openbook: d => { S.ys[S.view] = scrollY; go('book/' + d.id); }, newbook: () => { S.ys[S.view] = scrollY; go('editbook'); }, editbook: d => go('editbook/' + d.id), importbook: () => importBook(), readbook: d => { if (!bookOf(d.id).kept) return askFile(d.id, d.i ? { rec: +d.i } : {}); S.ys[S.view] = scrollY; S.rs = d.at ? { page: +d.at } : d.i ? { rec: +d.i } : null; go('read/' + d.id); }, bookfile: d => attach(d.id), stopimp: () => { if (S.imp) S.imp.go = false; }, delbook: delBook,
   pickcat: d => { readBook(); S.bf.cat = S.bf.cat === d.t ? '' : d.t; redraw(); }, newcat: () => askCat('New category', '', t => { readBook(); S.bf.cat = t; redraw(); }), nocover: () => { readBook(); S.bf.pic = ''; redraw(); },
   cat: ({ t }) => askCat('Change category', t, n => { const old = structuredClone({ books: db.books, cats: db.cats }); db.books.forEach(b => { if (b.cat === t) b.cat = n; }); db.cats = [...new Set(db.cats.map(c => c === t ? n : c))]; commit('Category renamed', () => Object.assign(db, old)); redraw(); }, [['Remove category', 'yel', () => { const old = structuredClone({ books: db.books, cats: db.cats }); db.books.forEach(b => { if (b.cat === t) b.cat = ''; }); db.cats = db.cats.filter(c => c !== t); commit('Category removed. The books are still here.', () => Object.assign(db, old)); redraw(); }]]),
   coverpic: async () => { const [f] = await pick('image/*'); if (!f || !S.bf) return; let i; try { i = await createImageBitmap(f); } catch { return toast('That picture wouldn’t open. Try a JPG or a new photo.'); } const k = Math.max(240 / i.width, 320 / i.height), c = Object.assign(document.createElement('canvas'), { width: 240, height: 320 }), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(i, (240 - i.width * k) / 2, (320 - i.height * k) / 2, i.width * k, i.height * k); readBook(); S.bf.pic = c.toDataURL('image/webp', .7); redraw(); },
-  addfound: d => { const x = S.fl[d.i], b = S.bid, r = P.one(base, x.text.split('\n').filter(Boolean).map((t, i) => ({ t, col: 1, x0: 0, x1: 1, left: 0, right: 1, h: 1, y0: i * 10, y1: i * 10 + 1 }))); r.t = x.t; if (x.check) r.check = x.check; S.ys.book = scrollY; setDraft({ book: b, page: x.page || '', src: +d.i }, 'Started a new recipe'); addPage(r); go('fix'); lookUp(); }, morefound: () => { S.fm += 40; drawFl(); },
+  addfound: d => { S.ys.book = scrollY; addFrom(S.fl[d.i], S.bid, +d.i); }, morefound: () => { S.fm += 40; drawFl(); },
   scanpage: d => { S.ys[S.view] = scrollY; setDraft({ book: d.id || '' }, 'Started a new recipe'); S.snap = null; go('snap'); }, nextpage: () => { S.snap = null; go('snap'); }, takepic: async () => nextPic(await pick('image/*', { cam: true })), choosepic: async () => nextPic(await pick('image/*', { many: true })), resnap: () => { S.snap = { q: [] }; draw(); }, readpic: readPic, turn: () => { const s = S.snap; Object.assign(s, { img: turned(s.img, 90), view: null, drawn: false, crop: [0, 0, 1, 1] }); redraw(); },
   mine: () => { S.ys[S.view] = scrollY; go('mine'); }, newmine: d => { setDraft(d.id ? { book: d.id } : null, 'Started a new recipe'); go('post'); }, resume: () => { S.ys[S.view] = scrollY; go(db.draft?.lines ? 'fix' : 'post'); }, dropdraft: () => { const old = db.draft; db.draft = null; commit('Thrown away', () => { db.draft = old; }); draw(); },
   paste: async () => { try { const t = await navigator.clipboard.readText(); if (!t.trim()) return toast('Nothing copied yet'); const link = M.link(t), only = link && t.replace(/https?:\/\/\S+/g, '').trim().length < 20; if (only) $('#pl').value = link; else { $('#pt').value = t.trim(); if (link && !$('#pl').value) $('#pl').value = link; } db.draft = { ...db.draft, link: $('#pl').value, text: $('#pt').value }; keep(); } catch { toast('Hold your finger on the box and tap Paste'); } },

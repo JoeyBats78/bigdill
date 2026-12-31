@@ -78,7 +78,7 @@ const later = () => new Promise(r => setTimeout(r));
 /** Every recipe in a PDF or ebook: { t, by, found: [{ t, text, page }], locked }. go() says whether to keep going. */
 export async function file(base, f, { onProgress = () => {}, go = () => true } = {}) {
   const buf = await f.arrayBuffer(), h = new Uint8Array(buf, 0, 4), name = f.name.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
-  if (h[0] === 80 && h[1] === 75) return { name, ...await epub(base, buf, go) }; if (String.fromCharCode(...h) === '%PDF' || /\.pdf$/i.test(f.name)) return { name, ...await pdf(base, buf, onProgress, go) }; throw Error('kind');
+  if (h[0] === 80 && h[1] === 75) return { name, kind: 'epub', ...await epub(base, buf, go) }; if (String.fromCharCode(...h) === '%PDF' || /\.pdf$/i.test(f.name)) return { name, kind: 'pdf', ...await pdf(base, buf, onProgress, go) }; throw Error('kind');
 }
 const pack = (rs, paged) => rs.map(r => ({ t: r.t, text: P.asText(r), ...(paged ? { page: r.page } : {}), ...(r.ing.some(i => i.check) ? { check: r.ing.filter(i => i.check).map(i => i.t) } : {}) }));
 /** Text boxes from PDF.js -> words. A small raised 1 after a big 1 is "1 1/2", never "11/2". */
@@ -87,9 +87,11 @@ export function pdfWords(items, H) {
   const glued = []; for (const w of out) { const p = glued.at(-1), near = p && w.x0 - p.x1 < Math.min(w.h, p.h) * .12 && w.x0 - p.x1 > -p.h * .3 && Math.abs(w.y1 - p.y1) < p.h * .6; if (near && !(/\d$/.test(p.t) && /^[\d½¼¾⅓⅔⅛⅜⅝⅞]/.test(w.t) && p.h > w.h * 1.15)) { p.t += w.t; p.x1 = w.x1; p.y0 = Math.min(p.y0, w.y0); p.y1 = Math.max(p.y1, w.y1); p.h = Math.max(p.h, w.h); } else glued.push({ ...w }); }
   return glued.map(w => ({ ...w, t: w.t.replace(/(\d)\u2044(\d)/g, '$1/$2') }));
 }
+export async function pdfjs() { let J; try { J = await import(lib('pdf.min.js')); } catch { throw Error('lib'); } J.GlobalWorkerOptions.workerSrc = lib('pdf.worker.min.js'); return J; }
+export const PDFOPT = { wasmUrl: lib('wasm/'), isEvalSupported: false };
 async function pdf(base, buf, onProgress, go) {
-  let J; try { J = await import(lib('pdf.min.js')); } catch { throw Error('lib'); } J.GlobalWorkerOptions.workerSrc = lib('pdf.worker.min.js'); let doc;
-  try { doc = await J.getDocument({ data: buf, wasmUrl: lib('wasm/'), isEvalSupported: false }).promise; } catch (e) { if (e?.name === 'PasswordException') return { locked: true, found: [] }; throw e; }
+  const J = await pdfjs(); let doc;
+  try { doc = await J.getDocument({ data: buf, ...PDFOPT }).promise; } catch (e) { if (e?.name === 'PasswordException') return { locked: true, found: [] }; throw e; }
   const meta = (await doc.getMetadata().catch(() => null))?.info || {}, pages = []; let scans = 0;
   for (let i = 1; i <= doc.numPages && go(); i++) {
     onProgress(i, doc.numPages, scans > 0); const p = await doc.getPage(i), v = p.getViewport({ scale: 1 }), text = await p.getTextContent(), ws = pdfWords(text.items, v.height);
@@ -101,11 +103,11 @@ async function pdf(base, buf, onProgress, go) {
   }
   const found = pack(P.find(base, pages), true); await doc.loadingTask?.destroy?.(); return { t: meta.Title?.trim(), by: meta.Author?.trim(), found, scans, stopped: !go() };
 }
-/** Files inside a zip, by name. */
+/** Files inside a zip, by name: files[name]() is its text, files[name].bytes() the raw file. */
 export async function unzip(buf) {
   const v = new DataView(buf), u = new Uint8Array(buf); let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw Error('zip'); let at = v.getUint32(e + 16, true); const files = {};
   for (let n = v.getUint16(e + 10, true); n--;) { if (v.getUint32(at, true) !== 0x02014b50) break; const how = v.getUint16(at + 10, true), size = v.getUint32(at + 20, true), nl = v.getUint16(at + 28, true), off = v.getUint32(at + 42, true), name = new TextDecoder().decode(u.subarray(at + 46, at + 46 + nl)); at += 46 + nl + v.getUint16(at + 30, true) + v.getUint16(at + 32, true);
-    files[name] = async () => { const s = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true), b = u.subarray(s, s + size); return new TextDecoder().decode(how ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer() : b); }; }
+    const bytes = async () => { const s = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true), b = u.subarray(s, s + size); return how ? new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()) : b; }; files[name] = Object.assign(async () => new TextDecoder().decode(await bytes()), { bytes }); }
   return files;
 }
 const BLOCK = 'p,li,h1,h2,h3,h4,h5,h6,div,td,dt,dd,section,article,ul,ol,table,blockquote,figure,aside';
@@ -116,10 +118,21 @@ export function blocks(doc) {
   for (const e of doc.body?.querySelectorAll(BLOCK) || []) { if (e.querySelector(BLOCK)) { for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim().length > 2) out.push([n.textContent, '']); continue; } const h = /^h[1-5]$/i.test(e.tagName) || /title|recipe-?(?:name|head)|\bh[1-3]\b/i.test(e.className) && !/sub/i.test(e.className), num = e.localName === 'li' && e.parentElement.localName === 'ol' ? `${[...e.parentElement.children].indexOf(e) + 1}. ` : ''; e.textContent.split('\n').forEach((t, i) => t.trim() && out.push([(i ? '' : num) + t.trim(), h ? 'h' : ''])); }
   return out.map(([t, kind]) => [t.replace(/\s+/g, ' ').replace(/(\d)\u2044(\d)/g, '$1/$2').trim(), kind]);
 }
+/** An ebook's parts in reading order, and its own contents list. */
+export async function openEpub(buf) {
+  const z = await unzip(buf), parse = (s, t = 'application/xhtml+xml') => { const d = new DOMParser().parseFromString(s, t); return d.querySelector('parsererror') ? new DOMParser().parseFromString(s, 'text/html') : d; }; if (!z['META-INF/container.xml']) throw Error('kind');
+  const opf = parse(await z['META-INF/container.xml'](), 'text/xml').querySelector('rootfile').getAttribute('full-path'), o = parse(await z[opf](), 'text/xml'), dir = opf.replace(/[^/]*$/, ''), all = n => [...o.getElementsByTagNameNS('*', n)], tag = n => all(n)[0]?.textContent.trim();
+  const enc = z['META-INF/encryption.xml'] ? await z['META-INF/encryption.xml']() : '', items = {}; for (const i of all('item')) items[i.getAttribute('id')] = { f: decodeURIComponent(new URL(i.getAttribute('href'), 'http://x/' + dir).pathname.slice(1)), nav: /\bnav\b/.test(i.getAttribute('properties') || '') };
+  const spine = all('itemref').map(r => items[r.getAttribute('idref')]?.f).filter(f => z[f]), locked = spine.some(f => enc.includes(f.split('/').pop())), toc = [];
+  try {
+    const nav = Object.values(items).find(i => i.nav && z[i.f]), ncx = items[all('spine')[0]?.getAttribute('toc')], depth = (e, n) => { let d = -1; for (; e; e = e.parentElement) if (e.localName === n) d++; return Math.max(0, d); };
+    if (nav) { const d = parse(await z[nav.f]()), l = [...d.querySelectorAll('nav')], n = l.find(x => /toc/.test(x.getAttribute('epub:type') || x.getAttributeNS('http://www.idpf.org/2007/ops', 'type') || '')) || l[0] || d; for (const a of n.querySelectorAll('a[href]')) toc.push({ t: a.textContent, d: depth(a, 'ol'), href: a.getAttribute('href'), from: nav.f }); }
+    else if (ncx && z[ncx.f]) for (const p of parse(await z[ncx.f](), 'text/xml').getElementsByTagNameNS('*', 'navPoint')) { const kid = n => [...p.children].find(c => c.localName === n), src = kid('content')?.getAttribute('src'); if (src) toc.push({ t: kid('navLabel')?.textContent || '', d: depth(p, 'navPoint'), href: src, from: ncx.f }); }
+  } catch { /* a broken contents list: the book still opens */ }
+  return { z, parse, tag, spine, locked, toc: toc.map(x => ({ ...x, t: x.t.replace(/\s+/g, ' ').trim() })).filter(x => x.t) };
+}
 async function epub(base, buf, go) {
-  const z = await unzip(buf), X = (s, t = 'application/xhtml+xml') => { const d = new DOMParser().parseFromString(s, t); return d.querySelector('parsererror') ? new DOMParser().parseFromString(s, 'text/html') : d; }; if (!z['META-INF/container.xml']) throw Error('kind');
-  const opf = X(await z['META-INF/container.xml'](), 'text/xml').querySelector('rootfile').getAttribute('full-path'), o = X(await z[opf](), 'text/xml'), dir = opf.replace(/[^/]*$/, ''), tag = n => o.getElementsByTagNameNS('*', n)[0]?.textContent.trim();
-  const enc = z['META-INF/encryption.xml'] ? await z['META-INF/encryption.xml']() : '', href = {}; for (const i of o.getElementsByTagNameNS('*', 'item')) href[i.getAttribute('id')] = decodeURIComponent(new URL(i.getAttribute('href'), 'http://x/' + dir).pathname.slice(1));
-  const pages = []; let n = 0; for (const r of o.getElementsByTagNameNS('*', 'itemref')) { const f = href[r.getAttribute('idref')]; if (!z[f] || !go()) continue; if (enc.includes(f.split('/').pop())) return { t: tag('title'), by: tag('creator'), found: [], locked: true }; pages.push(blocks(X(await z[f]())).map(([t, kind]) => ({ t, kind, col: 1, x0: 0, x1: 1, left: 0, right: 1, h: 1, y0: ++n * 10, y1: n * 10 + 1 }))); }
-  return { t: tag('title'), by: tag('creator'), found: pack(P.find(base, pages), false) };
+  const { z, parse, tag, spine, locked } = await openEpub(buf), who = { t: tag('title'), by: tag('creator') }; if (locked) return { ...who, found: [], locked: true };
+  const pages = []; let n = 0; for (const f of spine) { if (!go()) break; pages.push(blocks(parse(await z[f]())).map(([t, kind]) => ({ t, kind, col: 1, x0: 0, x1: 1, left: 0, right: 1, h: 1, y0: ++n * 10, y1: n * 10 + 1 }))); }
+  return { ...who, found: pack(P.find(base, pages), false) };
 }
