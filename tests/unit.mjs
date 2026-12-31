@@ -62,6 +62,22 @@ test('kitchen amounts', () => {
   for (const r of book.recipes) { assert.ok(PICS.includes(r.pic.split(':')[0]), r.pic); for (let n = 1; n < 25; n++) for (const i of r.ing) assert.match(R.amount(i, n / r.n), /^[\d⅛¼⅓½⅔¾]/, r.id); }
 });
 
+// ---- family sharing
+import * as F from '../js/family.js';
+test('family sharing: the same on both phones, and nothing odd gets in', async () => {
+  const M = await import('../js/mine.js'), blank = () => ({ kit: [], kown: [], at: {}, mine: [], books: [], cats: [], list: { meals: [], own: [] } }), lines = ['1 (14 oz) can coconut milk', '2-3 tbsp olive oil, for frying', 'salt', 'my "odd" thing', '2 fl oz rum'].map(t => M.line(book, t));
+  lines.push({ raw: '1 bar', name: 'bar', q: 1, u: 'e', f: { key: 'x1', name: 'Bar', brand: '', unit: 'g', ss: 40, hh: '1 bar', per: { cal: 400, p: 10, c: 50, f: 10, fib: null } } });
+  const A = { ...blank(), kit: ['egg', 'milk'], kown: [{ id: "trader joe's", t: "Trader Joe's", p: 'freezer' }], at: { egg: 'pantry' }, books: [{ id: 'b1', t: 'Soups', by: 'Me', cat: 'Winter', c: 2, pic: 'data:image/webp;base64,AAAA', cov: 'book', kept: 'pdf', file: 9, read: { p: 3 } }], cats: ['Winter'],
+    mine: [{ id: 'my-1', v: 'a', t: 'Soup <b>', link: 'https://x.com/a', m: ['dinner'], min: null, n: 4, kids: false, said: null, lines, steps: ['Stir.'], book: 'b1', page: '12', src: 0 }], list: { meals: [{ id: 'my-1', n: 4 }], own: [{ id: 'x1', t: 'Foil', got: false, kit: { id: 'foil', t: 'Foil', p: 'pantry' } }], again: ['egg'], q: { egg: 2 }, sent: { egg: '1' } } };
+  const B = blank(), a = F.flat(A); for (const [k, v] of Object.entries(a)) F.take(B, k, JSON.parse(v)); assert.deepEqual(F.flat(B), a); assert.deepEqual(F.diff(F.flat(B), Object.fromEntries(Object.entries(a).map(([k, v]) => [k, F.mark(v)]))), []);
+  assert.equal(B.books[0].kept, undefined); assert.equal(B.list.sent, undefined); assert.ok(!JSON.stringify(a).includes('"read"')); assert.deepEqual(B.cats, ['Winter']);
+  for (const k of Object.keys(a)) F.take(B, k, null); assert.deepEqual(F.flat(B), {}); F.take(A, 'b/b1', null); assert.equal(A.books.length, 1); assert.equal(F.flat(A)['b/b1'], undefined); // a book file here is never thrown away from another phone
+  const C = blank(), bad = '"><img src=x onerror=alert(1)>'; F.take(C, 'm/' + bad, { ...A.mine[0], id: bad }); F.take(C, 'm/my-2', { ...A.mine[0], id: 'my-3' }); F.take(C, 'lm/' + bad, { id: bad, n: 2 }); F.take(C, 'lq/egg', bad); F.take(C, 'at/x', bad); F.take(C, 'a/egg', bad); F.take(C, 'b/b2', { id: 'b2', t: 'x', c: bad, pic: 'https://spy.example/x.png' }); F.take(C, 'a/__proto__', 'pantry');
+  assert.equal(C.mine.length + C.list.meals.length, 0); assert.deepEqual([C.books[0].c, C.books[0].pic], [0, '']); assert.deepEqual(C.at, {});
+  const r = F.okRecipe({ ...A.mine[0], link: 'javascript:alert(1)', min: bad, src: bad, lines: [{ raw: 'a', name: 'a', q: bad, u: bad, k: 'egg' }] }); assert.equal(r.link, ''); assert.equal(r.min, null); assert.equal(r.src, undefined); assert.equal(r.lines[0].q, undefined); assert.equal(r.lines[0].u, null);
+  assert.equal(F.codeIn('Join: https://joeybats78.github.io/bigdill/#join/abcdefghijklmnopqrstuvwx'), 'abcdefghijklmnopqrstuvwx'); assert.equal(F.codeIn('hello'), '');
+});
+
 // ---- kitchen and shopping
 import * as K from '../js/kitchen.js';
 const by = id => book.recipes.find(r => r.id === id);

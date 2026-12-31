@@ -2,7 +2,7 @@
 
 Open it: https://joeybats78.github.io/bigdill/
 
-Calorie and macro tracker, with your own cookbooks (scan a page, or import a PDF or EPUB and read it), an allergy filter, kitchen matching and a shopping list. A phone web app (made for Chrome on Android) with no build step and no login: what you log stays on the phone.
+Calorie and macro tracker, with your own cookbooks (scan a page, or import a PDF or EPUB and read it), an allergy filter, kitchen matching and a shopping list. A phone web app (made for Chrome on Android) with no build step and no login: what you log stays on the phone. The kitchen, shopping list and recipes can be shared with family.
 
 Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice need https or localhost.
 
@@ -18,6 +18,7 @@ Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice
 - `js/pics.js`: the cover and recipe photos from an imported book, as small pictures in IndexedDB. A photo inside a recipe is that recipe's; one between two recipes follows what the rest of the book does. No photo means a drawing or a plain icon, never a guess from far away.
 - `lib/`: Tesseract and PDF.js, about 9 MB, kept in their own cache so a release doesn't download them again. Change the cache name in `sw.js` and `js/app.js` if these files change.
 - `js/store.js`: the log, books and recipes in localStorage; recipes found in imported books, and the book files themselves, in IndexedDB. Book files are not part of a backup. `js/app.js`: screens.
+- `js/family.js` and `supabase/family.sql`: family sharing. Each phone has its own random key, kept on the phone; the server stores only hashes, and its tables can't be read except through the functions. Changes are kept per item, the last one wins, and everything keeps working offline. The food log, weight, water, goal, favorites, allergies and book files are never sent.
 - `sw.js`: works offline, once the settings page says Ready: app, recipes and all food files saved. Walmart, recipe links, voice and Open Food Facts need the internet. **Bump `VERSION` on every release.**
 
 ## Food data

@@ -9,6 +9,7 @@ import * as P from './pages.js';
 import { TOOLS, photo, file } from './reader.js';
 import { reader } from './bookread.js';
 import { coverOf, recipePics, cut } from './pics.js';
+import * as Fam from './family.js';
 import { db, save, reload, dayKey, toDate, shift, dayNo, restore, backup, shelfFile, bookFile, bookPics } from './store.js';
 
 const $ = s => document.querySelector(s), app = $('#app');
@@ -47,9 +48,9 @@ const nut = e => N.scale(db.foods[e.k].per, e.g * e.q);
 const dayTotal = d => N.total(entries(d).map(nut));
 function commit(msg, undo, act) { if (!save()) toast('This phone is out of space, so that wasn’t saved'); else if (msg) toast(msg, undo, act); }
 let tt; function toast(m, undo, act = 'Undo') {
-  const t = $('#toast'); t.innerHTML = `<span class="grow">${esc(m)}</span>${undo ? `<button>${act}</button>` : ''}`; t.hidden = !m; clearTimeout(tt);
-  if (undo) t.querySelector('button').onclick = () => { t.hidden = true; undo(); commit(); redraw(); };
-  tt = setTimeout(() => t.hidden = true, undo ? 6000 : 3500);
+  const t = $('#toast'); t.innerHTML = `<span class="grow">${esc(m)}</span>${undo ? `<button>${act}</button>` : ''}`; t.hidden = !m; clearTimeout(tt); S.undo = !!undo;
+  if (undo) t.querySelector('button').onclick = () => { t.hidden = true; S.undo = false; undo(); commit(); redraw(); };
+  tt = setTimeout(() => { t.hidden = true; S.undo = false; }, undo ? 6000 : 3500);
 }
 const snap = d => { const old = structuredClone(db.log[d]); return () => { old ? db.log[d] = old : delete db.log[d]; }; };
 const latest = () => { const k = Object.keys(db.weights).sort().pop(); return k ? db.weights[k] : db.goal?.lb; };
@@ -64,9 +65,10 @@ function sheet(title, sub, btns, extra = '') {
   const shut = () => { closeSheet(); was?.isConnected && was.focus({ preventScroll: true }); }; d.onclick = e => { if (e.target === d) return shut(); const b = e.target.closest('[data-x]'); if (b) { const f = btns[b.dataset.x][2]; if (f?.() !== false) shut(); } }; d.onkeydown = e => e.key === 'Escape' && shut();
   document.body.append(d); (d.querySelector('input') || d.querySelector('button')).focus({ preventScroll: true });
 }
-const VIEWS = { book: bookPage, read: () => '<div id="reader"></div>', editbook, snap: snapPage, today, add, food, meal, goal, weight, custom, meals, recipe, allergies, kitchen, stock, say, list: shop, walmart, mine, post, fix };
+const VIEWS = { book: bookPage, read: () => '<div id="reader"></div>', editbook, snap: snapPage, today, add, food, meal, goal, weight, custom, meals, recipe, allergies, kitchen, stock, say, list: shop, walmart, mine, post, fix, family };
 function route() {
-  let [v, x] = (location.hash.slice(1) || 'today').split('/'); const tab = v, was = S.view;
+  if (location.hash.startsWith('#join/')) { S.invite = Fam.codeIn(location.hash); history.replaceState(null, '', '#family'); }
+  let [v, x] = (location.hash.slice(1) || 'today').split('/'); const tab = v, was = S.view; if (v !== 'family') S.invite = '';
   if (v === 'read' && !bookOf(x)) v = 'meals'; if (S.rd && (v !== 'read' || S.rd.id !== x)) shutReader(); if (v === 'book' || v === 'editbook' || v === 'read') S.bid = x || ''; if (v !== 'editbook') S.bf = null; if (v !== 'snap') S.snap = null;
   if (v === 'recipe' && (S.rid !== x || was !== 'food')) { S.rid = x; S.serves = onList(x)?.n || 0; }
   if (!VIEWS[v] || (v === 'food' && !S.food)) v = 'today'; if (v === 'fix' && !db.draft?.lines) v = 'mine';
@@ -288,8 +290,25 @@ function goal() {
   ${g.mode === 'auto' ? `<div class="two" style="gap:10px">${f('lb', 'Weight now, lb')}${f('goalLb', 'Goal weight, lb')}${f('ft', 'Height, feet', 'numeric')}${f('inch', 'Height, inches')}${f('age', 'Age', 'numeric')}<div class="fld" style="padding:0">${`<div class="seg" style="height:100%;align-items:center">${[['f', 'Female'], ['m', 'Male']].map(([x, t]) => `<button type="button" style="flex:1 1 auto" data-a="gset" data-n="sex" data-v="${x}" aria-pressed="${g.sex === x}">${t}</button>`).join('')}</div>`}</div></div>
   <h2>How active are you?</h2><div class="col" style="gap:7px">${[['Mostly sitting', 'Desk job, little exercise'], ['Lightly active', 'Light exercise 1 to 3 days a week'], ['Active', 'Moderate exercise 3 to 5 days a week'], ['Very active', 'Hard exercise 6 or 7 days a week']].map(([t, s], i) => `<button type="button" class="res ${+g.act === i ? 'dark' : ''}" data-a="gset" data-n="act" data-v="${i}" aria-pressed="${+g.act === i}"><span><span class="b8" style="display:block">${t}</span><span class="sm">${s}</span></span></button>`).join('')}</div>
   <h2>How fast, per week?</h2>${seg('pace', [[0.5, '½ lb'], [1, '1 lb'], [1.5, '1½ lb'], [2, '2 lb']], g.pace)}` : `<div class="two" style="gap:10px">${f('cal', 'Calories', 'numeric')}${f('p', 'Protein, g', 'numeric')}${f('c', 'Carbs, g', 'numeric')}${f('f', 'Fat, g', 'numeric')}</div><p class="sm mut">Leave protein, carbs and fat blank to split them for you.</p>`}</form><div id="gout" class="col" style="gap:13px"></div>
-  <h2 style="margin-top:8px">Allergies</h2>${allergyCard()}<div class="note" id="off" style="margin-top:8px"></div><h2 style="margin-top:8px">Your data</h2><p class="sm mut">Everything stays on this phone. Save a backup now and then.</p><div class="row"><button class="big lt" data-a="backup">Save backup</button><button class="big lt" data-a="restore">Load backup</button></div></main>`;
+  <h2 style="margin-top:8px">Allergies</h2>${allergyCard()}<div class="note" id="off" style="margin-top:8px"></div><h2 style="margin-top:8px">Family sharing</h2><button class="card row" style="padding:12px 16px;text-align:left;width:100%" data-a="family"><span class="grow"><h3>${Fam.fam.on ? 'Sharing is on' : 'Share with family'}</h3><span class="sm">${Fam.fam.on ? phones() : 'Kitchen, shopping list and recipes on both phones'}</span></span>${ic('next')}</button><h2 style="margin-top:8px">Your data</h2><p class="sm mut">${Fam.fam.on ? 'Your food log, weight and goal stay on this phone.' : 'Everything stays on this phone.'} Save a backup now and then.</p><div class="row"><button class="big lt" data-a="backup">Save backup</button><button class="big lt" data-a="restore">Load backup</button></div></main>`;
 }
+// ---- family sharing
+const phones = () => `${Fam.fam.phones} phone${Fam.fam.phones === 1 ? '' : 's'}`;
+const famText = () => !navigator.onLine ? 'You’re offline. Changes are sent when you’re back online.' : Fam.fam.err === 'room' ? 'This phone is out of space, so it can’t get the latest changes.' : Fam.fam.err === 'full' ? 'There’s too much to share. Some changes stay on this phone.' : Fam.fam.err ? 'Can’t reach sharing right now. Changes are kept here and sent later.' : Fam.fam.last ? 'Up to date.' : 'Checking for changes.';
+function family() {
+  const what = '<div class="note"><p class="b8">Shared</p><p>Kitchen, shopping list, My recipes and cookbooks (without the book files)</p><p class="b8" style="margin-top:8px">Stays on each phone</p><p>Food log, calories, weight, water, goal, favorites and allergies</p></div><p class="sm mut">What you share is kept online with Supabase, so both phones can get it.</p>', on = Fam.fam.on, dis = S.fbusy ? 'disabled' : '';
+  if (on) return `<header>${top('Family sharing')}<p class="b7" style="margin-top:10px">${Fam.fam.phones > 1 ? phones() + ' are sharing' : 'Send the link to your family to start'}</p></header><main>${S.invite ? '<p class="note">This phone is already sharing. To use the link you opened, stop sharing first, then open it again.</p>' : ''}<p id="famst" role="status">${famText()}</p><button class="big" data-a="faminvite" ${dis}>${S.fbusy ? 'One moment' : 'Send an invite link'}</button><p class="sm mut">Works for 7 days. A new link ends the one before it.</p>${Fam.fam.link ? `<button class="big lt" data-a="famoff" ${dis}>Turn off the link</button>` : ''}${what}${Fam.fam.phones > 1 ? `<button class="big lt" data-a="famonly" ${dis}>Remove the other phone${Fam.fam.phones > 2 ? 's' : ''}</button>` : ''}<button class="big lt" data-a="famquit" ${dis}>Stop sharing</button></main>`;
+  if (S.invite) return `<header>${top('Join your family')}</header><main><p>You’ll see the same kitchen, shopping list and recipes, and either of you can change them. What’s already on this phone is added to theirs.</p><button class="big" data-a="famjoin" ${dis}>${S.fbusy ? 'Joining' : 'Join'}</button>${what}</main>`;
+  return `<header>${top('Family sharing')}</header><main><p>Use the same kitchen, shopping list and recipes on both phones. No account needed.</p><button class="big" data-a="famstart" ${dis}>${S.fbusy ? 'One moment' : 'Share with family'}</button>${what}<h2>Got a link?</h2><form class="col" data-f="famlink"><label class="fld"><span>Invite link</span><input class="lnk" id="fl0" autocomplete="off" placeholder="Paste it here"></label><button class="big lt">Next</button></form></main>`;
+}
+async function famDo(f, done) { if (S.fbusy) return; if (!navigator.onLine) return toast('You’re offline. Connect and try again.'); S.fbusy = true; if (S.view === 'family') redraw(); let r, bad; try { r = await f(); } catch (e) { bad = Fam.why(e); } S.fbusy = false; if (S.view === 'family') redraw(); if (bad) toast(bad); else await done?.(r); }
+const sendLink = async url => { const text = 'Join my Big Dill kitchen, shopping list and recipes. Open this in Chrome: ' + url; try { if (navigator.share) return await navigator.share({ title: 'Big Dill', text }); } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch { sheet('Invite link', 'Copy it and send it to your family.', [['Done', '']], `<label class="fld lt"><span>Link</span><input class="lnk" readonly value="${esc(url)}"></label>`); } };
+/** Another phone changed something: show it, without getting in the way of typing or an open choice. */
+function famDraw() {
+  S.stale = true; const e = document.activeElement, typing = e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) && e.type !== 'checkbox'; if ($('#sheet') || typing && e.id !== 'lq') return; S.stale = false;
+  if (!['kitchen', 'list', 'walmart', 'meals', 'mine', 'book', 'recipe', 'stock', 'family'].includes(S.view)) return; const v = typing && [e.value, e.selectionStart]; redraw(); if (v) { const n = $('#lq'); if (n) { n.value = v[0]; n.focus({ preventScroll: true }); n.setSelectionRange(v[1], v[1]); } }
+}
+document.addEventListener('focusout', () => setTimeout(() => S.stale && famDraw(), 300));
 const num = s => { const v = parseFloat(String(s).replace(',', '.')); return isNaN(v) ? NaN : v; };
 function readGoal() { const f = $('form[data-f=goal]'); if (f) for (const [k, v] of new FormData(f)) S.goalForm[k] = v; }
 function person(g) { return { lb: num(g.lb), goalLb: num(g.goalLb), inches: num(g.ft) * 12 + (String(g.inch).trim() === '' ? 0 : num(g.inch)), age: num(g.age), sex: g.sex, act: +g.act, pace: +g.pace }; }
@@ -393,7 +412,7 @@ function allergies() {
 }
 
 // ---- My recipes: yours, from a pasted post
-const inFile = r => !!(r.book && bookOf(r.book) && (r.src != null || r.at)); // its page can be opened in the book
+const inFile = r => { const b = r.book && bookOf(r.book); return !!b && !(b.from && !b.kept) && (r.src != null || !!r.at); }; // its page can be opened in the book
 const seeBook = r => { const t = bookOf(r.book).t; return `<button class="card row" id="inbook" style="padding:12px 16px;text-align:left;background:var(--y);width:100%" data-a="readbook" data-id="${r.book}" ${r.at ? `data-at="${r.at}"` : `data-i="${r.src}"`}>${ic('book', 26)}<span class="grow"><h3>Open the book to this page</h3><span class="sm cut" style="display:block">${esc(t)}${r.page ? `, page ${esc(r.page)}` : ''}</span></span>${ic('next')}</button>`; };
 // An Instagram post, shown in Instagram's own box. Offline, or if the box never loads, only the link shows.
 const postSlot = link => `<div id="igp" data-link="${esc(link || '')}" hidden></div>`;
@@ -482,7 +501,7 @@ const readBook = () => { const f = $('form[data-f=book]'); if (f && S.bf) { S.bf
 const askCat = (title, val, ok, more = []) => sheet(title, '', [[val ? 'Save' : 'Add', '', () => { const t = $('#cat').value.trim().replace(/\s+/g, ' '); if (!t) { $('#cat').focus(); return false; } const same = db.cats.find(c => c.toLowerCase() === t.toLowerCase()); return ok(same && same !== val ? same : t); }], ...more, ['Cancel', 'lt']], `<label class="fld lt"><span>Name</span><input id="cat" class="lnk" maxlength="30" autocomplete="off" value="${esc(val)}"></label>`);
 function saveBook() {
   readBook(); const f = S.bf, t = f.t.trim(); if (!t) { $('[name=t]').focus(); return toast('Give it a name first'); }
-  const old = structuredClone({ books: db.books, cats: db.cats }), id = f.id || 'b' + Date.now().toString(36), b = { ...bookOf(id), id, t, by: f.by.trim(), cat: f.cat, pic: f.pic, c: f.c, ...(f.id && f.pic !== bookOf(id)?.pic ? { cov: 'own' } : {}) }; db.books = f.id ? db.books.map(x => x.id === id ? b : x) : [...db.books, b]; if (b.cat && !db.cats.includes(b.cat)) db.cats.push(b.cat); db.cats = db.cats.filter(c => db.books.some(x => x.cat === c));
+  const old = structuredClone({ books: db.books, cats: db.cats }), id = f.id || 'b' + Date.now().toString(36), b = { ...bookOf(id), id, t, by: f.by.trim(), cat: f.cat, pic: f.pic, c: f.c, ...(f.id && f.pic !== bookOf(id)?.pic ? { cov: 'own' } : {}) }; db.books = db.books.some(x => x.id === id) ? db.books.map(x => x.id === id ? b : x) : [...db.books, b]; if (b.cat && !db.cats.includes(b.cat)) db.cats.push(b.cat); db.cats = db.cats.filter(c => db.books.some(x => x.cat === c));
   if (!save()) { Object.assign(db, old); return toast('This phone is out of space, so that wasn’t saved'); } if (f.id && !f.fresh) history.back(); else { history.replaceState(null, '', '#book/' + id); route(); }
 }
 const pick = (accept, { many, cam } = {}) => new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = !!many; if (cam) i.setAttribute('capture', 'environment'); i.onchange = () => r([...i.files]); i.click(); });
@@ -602,7 +621,7 @@ function saveMine() {
   const d = db.draft, link = d.link ? M.link(d.link) : ''; if (!d.t?.trim()) return toast('Give it a name first'); if (!(+d.n >= 1 && +d.n <= 60)) { $('#dn')?.focus(); return toast('How many does it serve? The nutrition depends on it.'); }
   if (!d.lines.length) return toast('Add at least one ingredient'); if (!d.m.length) return toast('Pick a meal it’s good for'); if (d.link && !link) return toast('That link doesn’t look right');
   const lines = d.lines.map(({ wait, tried, img, ...l }) => l), id = d.id || 'my-' + Date.now().toString(36), r = { id, v: Date.now().toString(36), t: d.t.trim(), link, m: MEALS.map(x => x[0]).filter(m => d.m.includes(m)), min: +d.min > 0 ? Math.round(+d.min) : null, n: Math.round(+d.n), kids: !!d.kids, said: d.said || null, lines, steps: d.steps.split('\n').map(x => x.trim()).filter(Boolean), ...(d.book && bookOf(d.book) ? { book: d.book, page: String(d.page || '').trim(), ...(d.src != null ? { src: d.src } : {}), ...(d.at ? { at: d.at } : {}) } : {}) };
-  const old = structuredClone({ mine: db.mine, draft: d }); db.mine = d.id ? db.mine.map(x => x.id === id ? r : x) : [r, ...db.mine]; db.draft = null; if (!save()) { Object.assign(db, old); return toast('This phone is out of space, so that wasn’t saved'); }
+  const old = structuredClone({ mine: db.mine, draft: d }); db.mine = db.mine.some(x => x.id === id) ? db.mine.map(x => x.id === id ? r : x) : [r, ...db.mine]; db.draft = null; if (!save()) { Object.assign(db, old); return toast('This phone is out of space, so that wasn’t saved'); }
   navigator.storage?.persist?.(); remix(); S.rid = id; S.serves = onList(id)?.n || 0; if (d.id) history.back(); else { history.replaceState(null, '', '#recipe/' + id); route(); } toast(`Saved to ${r.book ? bookOf(r.book).t : 'My recipes'}`);
 }
 
@@ -655,7 +674,7 @@ function usedUp(x, buy) {
 /** Something from the Kitchen that was on the list is bought (or not after all). */
 const ownGot = (o, got) => { o.got = got; if (!o.kit) return; if (got) stow([o.kit]); else db.kown = db.kown.filter(y => y.id !== o.kit.id); };
 const forget = k => { if (db.list.sent) delete db.list.sent[k]; }; // so Walmart offers it again
-function drawKs() { const q = $('#kq').value; $('#ks').innerHTML = K.suggest(book, q, db.kit).map(k => `<button class="pill dark chip" data-a="have" data-k="${k}">${ic('plus', 16, 3)}${esc(nameOf(k))}</button>`).join(''); }
+function drawKs() { const q = $('#kq').value; $('#ks').innerHTML = K.suggest(book, q, db.kit).map(k => `<button class="pill dark chip" data-a="have" data-k="${esc(k)}">${ic('plus', 16, 3)}${esc(nameOf(k))}</button>`).join(''); }
 function typed(text) {
   let xs = K.hear(book, text); if (!xs.length) return toast('Type something you have, like eggs');
   if (xs.length === 1 && xs[0].ask) { const k = K.suggest(book, text, db.kit)[0]; if (k) xs = [{ id: k, key: true, k, t: brief(k), p: xs[0].p }]; }
@@ -666,7 +685,7 @@ function stock() {
   // Meat and bread are often frozen, so the freezer offers them too
   const fits = k => K.place(book, k) === p || db.kit.includes(k) && placeOf(k) === p || p === 'freezer' && ['Meat and fish', 'Bakery'].includes(book.ing[k].a);
   return `<header class="r">${top('Your kitchen')}<p class="b7" style="margin:10px 0">Tap everything you have.</p><div class="seg" role="group" aria-label="Place">${K.PLACES.map(([k, t]) => `<button data-a="kplace" data-p="${k}" aria-pressed="${p === k}">${t}</button>`).join('')}</div></header><main>${p === 'pantry' ? '<button class="big yel" data-a="basics">Add common basics</button>' : ''}
-  ${K.AISLES.map(([a]) => [a, Object.keys(book.ing).filter(k => book.ing[k].a === a && fits(k))]).filter(x => x[1].length).map(([a, l]) => `<h2>${a}</h2><div class="chips">${l.sort((x, y) => nameOf(x).localeCompare(nameOf(y))).map(k => `<button class="pill chip pickme" data-a="stockset" data-k="${k}" aria-pressed="${db.kit.includes(k) && placeOf(k) === p}">${esc(K.shopName(nameOf(k)))}</button>`).join('')}</div>`).join('')}</main><div class="foot"><button class="big" data-a="back">Done</button></div>`;
+  ${K.AISLES.map(([a]) => [a, Object.keys(book.ing).filter(k => book.ing[k].a === a && fits(k))]).filter(x => x[1].length).map(([a, l]) => `<h2>${a}</h2><div class="chips">${l.sort((x, y) => nameOf(x).localeCompare(nameOf(y))).map(k => `<button class="pill chip pickme" data-a="stockset" data-k="${esc(k)}" aria-pressed="${db.kit.includes(k) && placeOf(k) === p}">${esc(K.shopName(nameOf(k)))}</button>`).join('')}</div>`).join('')}</main><div class="foot"><button class="big" data-a="back">Done</button></div>`;
 }
 
 // ---- Say a list. The text box is what counts: talking fills it in, and it can be typed or corrected.
@@ -806,7 +825,7 @@ const A = {
   allergen: d => { const a = db.allergy; a.set = Object.keys(R.ALLERGENS).filter(k => k === d.k ? !a.set.includes(k) : a.set.includes(k)).join(''); a.on = !!a.set; commit(); draw(); app.querySelector(`[data-k="${d.k}"]`)?.focus(); },
   have: d => { const undo = keepKit(); stow([{ key: true, k: d.k }]); commit(`Added ${low(d.k)}`, undo); redraw(); $('#kq').focus({ preventScroll: true }); }, unhave: d => kitSheet(d.id), kall: d => { S.kall = S.kall === d.p ? '' : d.p; redraw(); }, kplace: d => { S.kp = d.p; draw(); }, say: () => { S.ys.kitchen = 0; go('say'); if (navigator.onLine && (window.SpeechRecognition || window.webkitSpeechRecognition)) setTimeout(() => S.view === 'say' && !ears && talk(), 60); }, talk, saychip: d => saySheet(d.id),
   sayadd: () => { hush(); const xs = heardNow(), undo = keepKit(); stow(xs); S.say = null; db.heard = ''; commit(added(xs), undo); if (history.length > 1) history.back(); else go('kitchen'); }, kshow: d => { S.kshow = d.k; S.more = 0; const y = scrollY; draw(); scrollTo(0, y); }, kmore: () => { S.more += 12; const y = scrollY; draw(); scrollTo(0, y); },
-  stock: () => { S.ys.kitchen = 0; go('stock'); }, stockset: d => { const k = d.k, on = db.kit.includes(k) && placeOf(k) === S.kp; if (on) { db.kit = db.kit.filter(x => x !== k); db.list.again = (db.list.again || []).filter(x => x !== k); } else stow([{ key: true, k, p: S.kp }]); commit(on ? `Removed ${low(k)}` : '', on && (() => { db.list.again = [...(db.list.again || []), k]; forget(k); }), 'Add to list'); app.querySelector(`[data-a=stockset][data-k="${k}"]`).setAttribute('aria-pressed', !on); }, basics: () => { const undo = keepKit(); stow(K.BASICS.filter(k => book.ing[k]).map(k => ({ key: true, k }))); commit('Added. Untap anything you don’t have', undo); redraw(); },
+  stock: () => { S.ys.kitchen = 0; go('stock'); }, stockset: d => { const k = d.k, on = db.kit.includes(k) && placeOf(k) === S.kp; if (on) { db.kit = db.kit.filter(x => x !== k); db.list.again = (db.list.again || []).filter(x => x !== k); } else stow([{ key: true, k, p: S.kp }]); commit(on ? `Removed ${low(k)}` : '', on && (() => { db.list.again = [...(db.list.again || []), k]; forget(k); }), 'Add to list'); app.querySelector(`[data-a=stockset][data-k="${CSS.escape(k)}"]`).setAttribute('aria-pressed', !on); }, basics: () => { const undo = keepKit(); stow(K.BASICS.filter(k => book.ing[k]).map(k => ({ key: true, k }))); commit('Added. Untap anything you don’t have', undo); redraw(); },
   tolist: () => { const id = S.rid, was = onList(id), n = S.serves; setList(l => { l.meals = was?.n === n ? l.meals.filter(m => m.id !== id) : was ? l.meals.map(m => m.id === id ? { id, n } : m) : [...l.meals, { id, n }]; }, was?.n === n ? 'Taken off your list' : was ? 'List updated' : 'Added to your list'); },
   unlist: d => setList(l => { l.meals = l.meals.filter(m => m.id !== d.id); }, 'Taken off your list'),
   bought: () => { const { need, own } = toBuy(); setList(l => { db.kit = [...new Set([...db.kit, ...need.map(x => x.k)])]; own.forEach(x => ownGot(x, true)); }, need.length || own.some(x => x.kit) ? 'Put away in your Kitchen' : 'All done'); },
@@ -814,6 +833,10 @@ const A = {
   walmart: () => { S.asked = S.trouble = false; go('walmart'); }, wmpage: d => leave(W.pageUrl(d.id)),
   wmfind: d => { const x = wmItems().find(i => i.k === d.k); db.wm.wait = d.k; commit(); redraw(); leave(W.searchUrl(W.searchFor(x.n))); },
   wmq: d => { const x = wmItems().find(i => i.k === d.k); (db.list.q ||= {})[d.k] = Math.max(1, Math.min(20, x.q + +d.n)); commit(); redraw(); app.querySelector(`[data-a=wmq][data-k="${CSS.escape(d.k)}"][data-n="${d.n}"]`)?.focus({ preventScroll: true }); },
+  family: () => go('family'), famstart: () => famDo(async () => { await Fam.start(); return Fam.invite(); }, sendLink), faminvite: () => famDo(() => Fam.invite(), sendLink), famoff: () => famDo(() => Fam.invite(false), () => toast('Link turned off')),
+  famjoin: () => famDo(() => Fam.join(S.invite), () => { S.invite = ''; history.replaceState(null, '', '#kitchen'); route(); toast('You’re sharing now'); }),
+  famonly: () => sheet('Remove the other phone?', 'It keeps a copy of what it has now, but nothing new goes there. The invite link ends too.', [['Remove', 'yel', () => famDo(() => Fam.only(), () => toast('Only this phone now'))], ['Cancel', 'lt']]),
+  famquit: () => sheet('Stop sharing on this phone?', Fam.fam.phones > 1 ? 'You keep a copy of everything. New changes stop going both ways.' : 'You keep everything on this phone. The online copy is deleted.', [['Stop sharing', 'yel', () => famDo(() => Fam.quit(), () => toast('Sharing is off'))], ['Cancel', 'lt']]),
   igall: () => { $('#igp .ig').classList.add('all'); $('#igp [data-a=igall]').hidden = true; },
   wmis: d => wmSave(d.k, S.shared), wmskip: () => { S.shared = null; draw(); },
   wmsend: () => { wmSend(wmItems().filter(x => x.p && !x.sent)); S.asked = true; draw(); scrollTo(0, 0); }, wmone: d => { wmSend(wmItems().filter(x => x.k === d.k)); redraw(); if (!wmItems().some(x => x.p && !x.sent)) { S.trouble = false; draw(); } },
@@ -834,6 +857,7 @@ app.addEventListener('submit', e => {
   if (f === 'kitchen' && $('#kq').value.trim()) typed($('#kq').value);
   if (f === 'post') { const l = $('#pl').value.trim(), link = M.link(l || $('#pt').value); if (l && !link) return toast('That link doesn’t look right. Fix it or clear it.'); if (!base) return toast('Still getting the food list. Try again in a moment.'); db.draft = { ...db.draft, link, text: $('#pt').value }; readDraft(); }
   if (f === 'book') saveBook();
+  if (f === 'famlink') { const c = Fam.codeIn($('#fl0').value); if (!c) return toast('That doesn’t look like an invite link'); S.invite = c; document.activeElement?.blur(); draw(); scrollTo(0, 0); }
   if (f === 'addline' && $('#la').value.trim()) { for (const x of M.split(base, $('#la').value)) db.draft.lines.push(M.line(base, x)); S.ln = null; keep(); redraw(); lookUp(); $('#la').focus({ preventScroll: true }); }
   if (f === 'wmlink' && $('#wl').value.trim()) wmGot($('#wl').value);
   if (f === 'own') { const t = $('#lq').value.trim(); if (!t) return; setList(l => { l.own.push({ id: 'x' + Date.now().toString(36), t, got: false }); }); $('#lq').focus(); }
@@ -846,4 +870,5 @@ if (sharedText && !/walm|w-mt\.co/i.test(sharedText)) { startPost(sharedText); h
 else if (sharedText) { history.replaceState(null, '', location.pathname + '#walmart'); loaded.then(() => book && wmGot(sharedText, shared.get('st') || '')); }
 if (!db.goal && !Object.keys(db.log).length && !location.hash) history.replaceState(null, '', '#goal');
 route();
+Fam.begin({ hold: () => S.undo, changed: () => { remix(); famDraw(); }, status: () => { if (S.view === 'family' && !S.fbusy) { const k = `${Fam.fam.on}${Fam.fam.phones}${Fam.fam.link}`; if (S.fkey !== k && !['fl0'].includes(document.activeElement?.id) && !$('#sheet')) { S.fkey = k; redraw(); } else if ($('#famst')) $('#famst').textContent = famText(); } }, ended: () => { toast('Sharing has ended on this phone. You keep a copy of everything.'); if (S.view === 'family') redraw(); } });
 if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('nosw')) { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.storage?.persist?.(); } // ask the phone not to clear what's saved

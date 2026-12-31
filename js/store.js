@@ -4,7 +4,8 @@ const blank = () => ({ v: 1, foods: {}, log: {}, weights: {}, water: {}, goal: n
 export let db = read();
 function read() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return { ...blank(), ...d }; } catch {} return blank(); }
 export function reload() { db = read(); }
-export function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch { return false; } }
+export const hook = { saved() {} }; // told after every save
+export function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); hook.saved(); return true; } catch { return false; } }
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const toDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
 export const shift = (k, n) => { const d = toDate(k); d.setDate(d.getDate() + n); return dayKey(d); };
@@ -13,7 +14,7 @@ export function restore(text) {
   const d = JSON.parse(text);
   if (!d || d.app !== 'big-dill' || !d.data || d.data.v !== 1 || typeof d.data.log !== 'object' || typeof d.data.foods !== 'object' || ['mine', 'books', 'cats', 'kown'].some(k => d.data[k] && !Array.isArray(d.data[k]))) throw Error('not a Big Dill backup');
   for (const l of Object.values(d.data.log)) for (const e of l) if (!d.data.foods[e.k] || !(e.q > 0) || !(e.g > 0)) throw Error('damaged backup');
-  const old = db; db = { ...blank(), ...d.data }; if (!save()) { db = old; save(); throw Error('no room on this phone'); }
+  const old = db; db = { ...blank(), ...d.data }; delete db.fam; if (!save()) { db = old; save(); throw Error('no room on this phone'); }
   return d.found && typeof d.found === 'object' ? d.found : {};
 }
 export const backup = found => JSON.stringify({ app: 'big-dill', made: new Date().toISOString(), data: db, ...(found ? { found } : {}) });
