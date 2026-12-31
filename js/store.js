@@ -1,6 +1,6 @@
 // Everything the person logs, kept on this phone.
 const KEY = 'bigdill.v1';
-const blank = () => ({ v: 1, foods: {}, log: {}, weights: {}, water: {}, goal: null, recent: [], saved: [], allergy: { on: false, set: '' }, kit: ['salt', 'pepper'], list: { meals: [], own: [] }, wm: { items: {}, wait: '' }, mine: [], draft: null });
+const blank = () => ({ v: 1, foods: {}, log: {}, weights: {}, water: {}, goal: null, recent: [], saved: [], allergy: { on: false, set: '' }, kit: ['salt', 'pepper'], list: { meals: [], own: [] }, wm: { items: {}, wait: '' }, mine: [], draft: null, books: [], cats: [] });
 export let db = read();
 function read() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return { ...blank(), ...d }; } catch {} return blank(); }
 export function reload() { db = read(); }
@@ -11,8 +11,14 @@ export const shift = (k, n) => { const d = toDate(k); d.setDate(d.getDate() + n)
 export const dayNo = k => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
 export function restore(text) {
   const d = JSON.parse(text);
-  if (!d || d.app !== 'big-dill' || !d.data || d.data.v !== 1 || typeof d.data.log !== 'object' || typeof d.data.foods !== 'object' || d.data.mine && !Array.isArray(d.data.mine)) throw Error('not a Big Dill backup');
+  if (!d || d.app !== 'big-dill' || !d.data || d.data.v !== 1 || typeof d.data.log !== 'object' || typeof d.data.foods !== 'object' || ['mine', 'books', 'cats'].some(k => d.data[k] && !Array.isArray(d.data[k]))) throw Error('not a Big Dill backup');
   for (const l of Object.values(d.data.log)) for (const e of l) if (!d.data.foods[e.k] || !(e.q > 0) || !(e.g > 0)) throw Error('damaged backup');
   const old = db; db = { ...blank(), ...d.data }; if (!save()) { db = old; save(); throw Error('no room on this phone'); }
+  return d.found && typeof d.found === 'object' ? d.found : {};
 }
-export const backup = () => JSON.stringify({ app: 'big-dill', made: new Date().toISOString(), data: db });
+export const backup = found => JSON.stringify({ app: 'big-dill', made: new Date().toISOString(), data: db, ...(found ? { found } : {}) });
+
+// Recipes found in imported books. Too big for localStorage, so they sit in IndexedDB, by book.
+let idb; const open = () => idb ||= new Promise((a, b) => { const r = indexedDB.open('bigdill', 1); r.onupgradeneeded = () => r.result.createObjectStore('found'); r.onsuccess = () => a(r.result); r.onerror = () => { idb = null; b(r.error); }; });
+const run = async (mode, f) => { const t = (await open()).transaction('found', mode), q = f(t.objectStore('found')); return new Promise((a, b) => { t.oncomplete = () => a(q.result); t.onerror = t.onabort = () => b(t.error); }); };
+export const shelfFile = { get: k => run('readonly', s => s.get(k)), set: (k, v) => run('readwrite', s => s.put(v, k)), del: k => run('readwrite', s => s.delete(k)) };

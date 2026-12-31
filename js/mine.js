@@ -145,12 +145,12 @@ export const lookFor = l => toks(l.name.replace(/\([^)]*\)/g, '').split(',')[0])
 
 // ---- one line, matched
 /** Reads a line and matches it. A line keeps what was written; f is a food from the big list. */
-export function line(base, raw) { const l = { raw: tidy(raw).slice(0, 200), ...readLine(raw) }, m = match(base, l.ck ? 'cooked ' + l.name.replace(/\bcooked\b/i, '') : l.name) || match(base, l.name); return m ? { ...l, k: m.k, ...(m.sure ? {} : { ask: 1 }) } : l; }
+export function line(base, raw) { const l = { raw: tidy(fractions(raw)).slice(0, 200), ...readLine(raw) }, m = match(base, l.ck ? 'cooked ' + l.name.replace(/\bcooked\b/i, '') : l.name) || match(base, l.name); return m ? { ...l, k: m.k, ...(m.sure ? {} : { ask: 1 }) } : l; }
 export const grams = (base, l) => l.own ? { g: l.own, about: false } : l.k ? weigh(foodOf(base, l.k), l.k, l) : l.f ? weighFood(l.f, l) : null;
-/** ok, ask (check the match), amt (no amount), food (no match), little (a spice with no amount), free (water), skip */
+/** ok, chk (check the amount), ask (check the match), amt (no amount), food (no match), little (a spice with no amount), free (water), skip */
 export function state(base, l) {
   if (l.skip) return 'skip'; if (l.k === 'water') return 'free'; if (!l.k && !l.f) return 'food';
-  if (!grams(base, l)) return l.k && (foodOf(base, l.k).a === 'Spices' && !['salt', 'tacoseas'].includes(l.k) || l.k === 'canolaspray') ? 'little' : 'amt'; return l.ask ? 'ask' : 'ok';
+  if (!grams(base, l)) return l.k && (foodOf(base, l.k).a === 'Spices' && !['salt', 'tacoseas'].includes(l.k) || l.k === 'canolaspray') ? 'little' : 'amt'; return l.chk ? 'chk' : l.ask ? 'ask' : 'ok';
 }
 const PER = (base, l) => l.k ? foodOf(base, l.k).per : KEYS.map(k => l.f.per[k]);
 export const lineCal = (base, l) => { const g = grams(base, l), c = g && PER(base, l)[0]; return c == null ? null : c * g.g / 100; };
@@ -173,14 +173,14 @@ const JUNK = /^(?:#|@\w+\s*$|follow (?:me|@|along|for)|save (?:this|it)|share (?
 const has = (t, re) => re.test(t);
 const PICS = [[/smoothie|shake|latte|frapp/, 'smoothie'], [/overnight oat|oatmeal|\boats?\b/, 'oats'], [/pancake|waffle|french toast/, 'pancake'], [/muffin|cupcake/, 'muffin'], [/ramen|pho\b|noodle soup/, 'noodlesoup'], [/soup|stew|chili|chowder|bisque/, 'soup'], [/curry|masala|tikka|dal\b/, 'curry'], [/taco|enchilada|quesadilla|fajita|tostada|nacho/, 'taco'], [/burrito|wrap|roll-?up|shawarma|gyro/, 'wrap'], [/burger|slider|sloppy/, 'burger'], [/pizza|flatbread/, 'pizza'], [/lasagna|casserole|bake\b|gratin|enchilada|ziti/, 'bake'], [/pasta|spaghetti|penne|alfredo|noodle|mac and|mac &|gnocchi|orzo|linguine|carbonara/, 'pasta'], [/skewer|kebab|kabob/, 'skewer'], [/salad|slaw/, 'salad'], [/sandwich|panini|sub\b|grilled cheese|melt\b/, 'sandwich'], [/toast/, 'toast'], [/omelet|frittata|quiche|egg bite/, 'omelet'], [/\begg/, 'egg'], [/yogurt|parfait|chia|pudding|mousse|cheesecake|ice cream/, 'yog'], [/bites|balls|truffle|cookie|brownie|\bbars?\b|fudge|donut/, 'bites'], [/popcorn|chips|dip\b/, 'snack'], [/fried rice|risotto|\brice\b/, 'rice'], [/potato|fries/, 'potato'], [/bowl/, 'bowl'], [/salmon|shrimp|fish|cod|tuna|tilapia/, 'fish'], [/chicken|turkey/, 'chicken'], [/beef|steak|meatball|meatloaf/, 'beef'], [/pork|ham\b|ribs/, 'pork'], [/fruit|berry|apple/, 'fruit']];
 export const picture = (t, tags = []) => (PICS.find(([re]) => re.test(t.toLowerCase())) || [0, tags.includes('fish') ? 'fish' : tags.find(x => ['chicken', 'beef', 'pork'].includes(x)) || (tags.includes('turkey') ? 'chicken' : 'bowl')])[1];
-export function mealsFor(t) { t = t.toLowerCase(); return has(t, /breakfast|pancake|waffle|oats|oatmeal|granola|omelet|french toast|smoothie|bagel|breakfast/) ? ['breakfast'] : has(t, /snack|cookie|brownie|\bbites\b|balls|dessert|cake|muffin|fudge|donut|\bdip\b|ice cream|pudding|\bbars?\b|candy/) && !has(t, /meatball/) ? ['snack'] : has(t, /salad|sandwich|wrap|panini/) ? ['lunch', 'dinner'] : ['dinner']; }
+export function mealsFor(t) { t = t.toLowerCase(); return has(t, /breakfast|pancake|waffle|oats|oatmeal|granola|omelet|french toast|smoothie|bagel|breakfast/) ? ['breakfast'] : has(t, /snack|cookie|brownie|\bbites\b|balls|dessert|cake|muffin|\b(?:banana|zucchini|pumpkin|corn) ?bread|scone|\bpies?\b|fudge|donut|\bdip\b|ice cream|pudding|\bbars?\b|candy/) && !has(t, /meatball/) ? ['snack'] : has(t, /salad|sandwich|wrap|panini/) ? ['lunch', 'dinner'] : ['dinner']; }
 /** A pasted caption, web recipe or typed notes -> a draft to check. */
 export function readPost(base, text) {
   let s = String(text || '').replace(/\r/g, '').replace(/https?:\/\/\S+/g, ' ').replace(/(^|\s)#[\p{L}\d_]+/gu, '$1');
   // Some apps drop the line breaks when you copy
   if (s.trim().split('\n').filter(x => x.trim()).length < 4 && s.length > 120) s = s.replace(/\s*([•▪●✅☑▢])\s*/g, '\n$1 ').replace(/\s+((?:ingredients|instructions|directions|method|steps)\s*:)/gi, '\n$1').replace(/\s+(\d{1,2}[.)]\s+[A-Z])/g, '\n$1');
   const rows = s.split('\n').map(x => tidy(fractions(x))).filter(x => /[\p{L}\d]/u.test(x)), whole = rows.join('\n'), out = { t: '', n: null, min: null, lines: [], steps: [], said: null }; let mode = '', m;
-  if ((m = whole.match(/\b(?:serves|servings?|makes|yields?|feeds|portions?)\b(?: size)?\s*:?\s*(?:about |up to )?(\d{1,2})\b(?!\s*(?:g|oz|cup|cal|min|\/))/i) || whole.match(/\b(\d{1,2})\s*(?:-\s*\d+ )?(?:servings|portions|people)\b/i)) && +m[1] > 0) out.n = +m[1];
+  if ((m = whole.match(/\b(?:serves|servings?|feeds)\s*:?\s*(?:about |up to )?(\d{1,2})\b(?!\s*(?:g|oz|cup|cal|min|\/))/i) || whole.match(/\b(?:serves|servings?|makes|yields?|feeds|portions?)\b(?: size)?\s*:?\s*(?:about |up to )?(\d{1,2})\b(?!\s*(?:g|oz|cup|cal|min|\/))/i) || whole.match(/\b(\d{1,2})\s*(?:-\s*\d+ )?(?:servings|portions|people)\b/i)) && +m[1] > 0) out.n = +m[1];
   if ((m = whole.match(/\b(?:total|ready in|done in|takes)\b[^\n\d]{0,15}(\d{1,3})\s*(min|hours?|hrs?)/i) || whole.match(/\b(\d{1,3})[- ]min(?:ute)?s?\b(?= (?:meals?|recipes?|dinners?|lunch(?:es)?|breakfasts?|prep|total)\b)/i) || whole.match(/\((\d{1,3}) ?min(?:ute)?s?\)/i))) out.min = Math.min(999, +m[1] * (/^h/i.test(m[2] || '') ? 60 : 1));
   if (!out.min) { const pc = ['prep', 'cook'].map(w => whole.match(new RegExp(`\\b${w}(?:ping|ing)?(?: time)?\\s*[:-]?\\s*(\\d{1,3})\\s*min`, 'i'))); if (pc[0] && pc[1]) out.min = +pc[0][1] + +pc[1][1]; }
   if ((m = whole.match(/\b(?:calories|cals?|kcal)\s*(?:per serving)?\s*[:-]\s*(\d{2,4})\b/i) || whole.match(/\b(\d{2,4})\s*(?:calories|k?cals?)\b/i)) && +m[1] >= 40 && +m[1] <= 2500) out.said = +m[1];
@@ -234,10 +234,10 @@ export function build(base, r) {
   if (r.min && r.min <= 20) tags.add('quick'); if (r.kids) tags.add('kids');
   if (full && !off.length) { if (per.cal <= (snack ? 250 : 550) && per.sod <= (snack ? 300 : 700) && (per.fib >= (snack ? 3 : 5) || per.p >= (snack ? 8 : 25))) tags.add('healthy'); if (per.p >= (snack ? 12 : 30)) tags.add('protein'); }
   const caps = [...al].filter(x => x === x.toUpperCase());
-  return { id: r.id, t: r.t, m: r.m, min: r.min, n: r.n, link: r.link, said: r.said, v: r.v, mine: true, pic: picture(r.t, [...tags]), tags: [...tags], al: caps.sort().join(''), chk: [...al].filter(x => x !== x.toUpperCase() && !caps.includes(x.toUpperCase())).sort().join(''), gap: full ? KEYS.filter((_, j) => miss[j] >= 15) : [...KEYS], per, ing, steps: r.steps, show, off, unk, extra };
+  return { id: r.id, t: r.t, m: r.m, min: r.min, n: r.n, link: r.link, said: r.said, v: r.v, mine: true, book: r.book || '', page: r.page || '', pic: picture(r.t, [...tags]), tags: [...tags], al: caps.sort().join(''), chk: [...al].filter(x => x !== x.toUpperCase() && !caps.includes(x.toUpperCase())).sort().join(''), gap: full ? KEYS.filter((_, j) => miss[j] >= 15) : [...KEYS], per, ing, steps: r.steps, show, off, unk, extra };
 }
-/** The built-in book with someone's own recipes added in front. A damaged one is left out rather than breaking the rest. */
-export function merge(base, mine) {
+/** Someone's own recipes, then the built-in ones in keep (all of them without it). A damaged one is left out rather than breaking the rest. */
+export function merge(base, mine, keep) {
   const ing = { ...base.ing }, own = []; for (const r of mine) { try { const b = build(base, r); Object.assign(ing, b.extra); own.push(b); } catch (e) { console.warn('recipe skipped', r?.id, e); } }
-  return { ...base, ing, recipes: [...own, ...base.recipes], own };
+  return { ...base, ing, recipes: [...own, ...(keep ? base.recipes.filter(r => keep.has(r.id)) : base.recipes)], common: base.recipes, own };
 }

@@ -13,7 +13,7 @@ const ALSO = { gpork: 'mince', glamb: 'mince', gchx: 'mince', gturkey: 'mince', 
 // What one plain word means when several things share it.
 const PLAIN = { chicken: 'chxbreast', beef: 'gbeef', turkey: 'gturkey', pork: 'porkchop', lamb: 'glamb', sausage: 'sausage', bacon: 'bacon', salmon: 'salmon', mushroom: 'mushroom', cherry: 'cherries', ginger: 'ginger', coconut: 'coconut', orange: 'orange', honey: 'honey', yam: 'sweetpot', salsa: 'salsa', cream: 'halfhalf', cauliflower: 'cauliflower', basil: 'basil', mozzarella: 'mozz', carrot: 'carrot', steak: 'sirloin', fish: 'tilapia', rice: 'whiterice', pepper: 'redpepper', cheese: 'cheddar', bread: 'wwbread', tortilla: 'flourtort', yogurt: 'greek', bean: 'blackbeans', berry: 'blueberries', pasta: 'pasta', noodle: 'pasta', oil: 'oliveoil', onion: 'onion', potato: 'potato', lettuce: 'romaine', broth: 'chxbroth', vinegar: 'cider', milk: 'milk', corn: 'corn', butter: 'butter', tomato: 'tomato', egg: 'egg', garlic: 'garlic', squash: 'butternut', apple: 'apple', banana: 'banana', mustard: 'dijon', chocolate: 'darkchoc', lentil: 'lentils', mayo: 'mayo', mayonnaise: 'mayo', oat: 'oats', cabbage: 'cabbage', flour: 'flour', sugar: 'sugar', soy: 'soy', peanut: 'peanuts', almond: 'almonds', olive: 'olives', pickle: 'pickle', ham: 'ham', pea: 'peas', cream: 'sourcream', spinach: 'spinach' };
 let lex, lexOf;
-function lexicon(data) { if (lexOf !== data) { lexOf = data; const n = {}; data.recipes.forEach(r => r.ing.forEach(([k]) => n[k] = (n[k] || 0) + 1)); lex = Object.entries(data.ing).map(([k, v]) => ({ k, n: v.n, w: words(v.n), x: words(ALSO[k] || ''), uses: n[k] })); } return lex; }
+function lexicon(data) { if (lexOf !== data) { lexOf = data; const n = {}; (data.common || data.recipes).forEach(r => r.ing.forEach(([k]) => n[k] = (n[k] || 0) + 1)); lex = Object.entries(data.ing).map(([k, v]) => ({ k, n: v.n, w: words(v.n), x: words(ALSO[k] || ''), uses: n[k] || 0 })); } return lex; }
 /** Ingredients to offer while someone types. */
 export function suggest(data, q, kit = []) {
   const w = words(q); if (!w.length) return [];
@@ -84,10 +84,11 @@ export function buy(ing, k, g, units) {
 }
 /** Names without the prep you do at home. */
 export const shopName = n => n.replace(/, (rinsed|shredded|crumbled|cubed|grated|trimmed)$/, '');
-/** Everything the chosen meals need, added together, by aisle. meals: [{ id, n }] where n is servings. */
-export function shopping(data, meals) {
+/** Everything the chosen meals need, added together, by aisle. meals: [{ id, n }] where n is servings; again: things that ran out. */
+export function shopping(data, meals, again = []) {
   const need = {};
   for (const { id, n } of meals) { const r = data.recipes.find(x => x.id === id); if (!r) continue; for (const [k, , unit, g, own] of r.ing) { const x = need[k] ||= { k, g: 0, units: [], from: [], say: [] }; if (!g && own) x.say.push(amountText(own.l, n / r.n)); x.g += g * n / r.n; x.units.push(unit); x.from.push(r.t); } }
+  for (const k of again) if (data.ing[k]) need[k] ||= { k, g: 0, units: [], from: [], say: [] };
   const order = AISLES.map(a => a[0]);
   return Object.values(need).map(x => ({ ...x, n: shopName(data.ing[x.k].n), a: data.ing[x.k].a, qty: x.g ? buy(data.ing[x.k], x.k, x.g, x.units) : x.say.join(' + ') })).sort((a, b) => order.indexOf(a.a) - order.indexOf(b.a) || a.n.localeCompare(b.n));
 }

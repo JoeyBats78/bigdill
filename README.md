@@ -2,7 +2,7 @@
 
 Open it: https://joeybats78.github.io/bigdill/
 
-Calorie and macro tracker, with recipes, an allergy filter, kitchen matching and a shopping list. A phone web app (made for Chrome on Android) with no build step and no login: what you log stays on the phone.
+Calorie and macro tracker, with your own cookbooks (scan a page, or import a PDF or EPUB), an allergy filter, kitchen matching and a shopping list. A phone web app (made for Chrome on Android) with no build step and no login: what you log stays on the phone.
 
 Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice need https or localhost.
 
@@ -12,13 +12,17 @@ Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice
 - `js/kitchen.js`: what you have, what you can make with it, and the shopping list. An item is "already have" on the list exactly when it is in the Kitchen.
 - `js/walmart.js`: Walmart product links and the add-to-cart link. Nothing is fetched from Walmart; the app only opens its pages.
 - `js/mine.js`: My recipes. Reads a pasted caption, matches each ingredient to a USDA food and adds it up. A line with no match or amount says so and is never guessed; totals with something missing show a +.
-- `js/store.js`: the log, in localStorage. `js/app.js`: screens.
+- `js/reader.js`: reads photos, PDFs and EPUBs on the phone; nothing is uploaded. `js/amounts.js`: a small network for amounts, because Tesseract misreads fractions (made with `tools/amounts/`: `fonts.py`, `gen.py`, `train.py`, `export.py`). `js/pages.js`: turns the words on a page into title, ingredients and steps, and finds the recipes in a whole book. An amount the reader is unsure of is marked "Check this line", next to a picture of the printed line.
+- `lib/`: Tesseract and PDF.js, about 9 MB, kept in their own cache so a release doesn't download them again. Change the cache name in `sw.js` and `js/app.js` if these files change.
+- `js/store.js`: the log, books and recipes in localStorage; recipes found in imported books in IndexedDB. `js/app.js`: screens.
 - `sw.js`: works offline, once the settings page says Ready: app, recipes and all food files saved. Walmart, recipe links, voice and Open Food Facts need the internet. **Bump `VERSION` on every release.**
 
 ## Food data
 USDA FoodData Central (public domain): Branded Foods 2026-10-29, FNDDS 2024-10, SR Legacy 2018-04, made with `tools/build_foods.py`. Impossible entries are dropped, entries whose calories don't match their macros are flagged, and unknown nutrients stay blank. Barcodes USDA lacks are looked up in Open Food Facts (ODbL); only the barcode number is sent.
 
-## Recipes
+## Built-in recipes
+Not browsable since v9: the app shows only the ones saved before then, or on the shopping list. The rest still help rank ingredients in the Kitchen.
+
 Written for this app in `recipes/*.txt`; `python3 tools/build_recipes.py -v` makes `data/recipes.json`. Nutrition is never typed in: it is added up from the USDA entry named for each raw ingredient in `recipes/ingredients.txt`. The build stops if an ingredient is unknown or never used in the steps, calories don't fit the macros, sodium or serving size is out of range, or meat has no USDA safe temperature. Allergens (the nine major US ones) and tags come from the ingredients too: a capital letter means always present, a small letter means some brands add it, so the app says to check the label.
 
 Kid friendly recipes are `recipes/kids.txt` plus the `KIDS` list in the builder, which stops on whole nuts, popcorn, hot spices, over 700 mg sodium or 12.5 g added sugar a serving. The toddler tips on each one (`toddler` in `js/recipes.js`) follow USDA and CDC choking advice for under 4, and the honey (under 1) and added sugar (under 2) rules.

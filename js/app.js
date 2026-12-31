@@ -5,12 +5,14 @@ import { pic } from './plates.js';
 import * as K from './kitchen.js';
 import * as W from './walmart.js';
 import * as M from './mine.js';
-import { db, save, reload, dayKey, toDate, shift, dayNo, restore, backup } from './store.js';
+import * as P from './pages.js';
+import { TOOLS, photo, file } from './reader.js';
+import { db, save, reload, dayKey, toDate, shift, dayNo, restore, backup, shelfFile } from './store.js';
 
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const MEALS = [['breakfast', 'Breakfast', 'var(--y)', 'egg'], ['lunch', 'Lunch', 'var(--r)', 'bowl'], ['dinner', 'Dinner', 'var(--b)', 'beef'], ['snack', 'Snacks', 'var(--p)', 'yog']];
-const S = { day: dayKey(), view: 'today', meal: guessMeal(), q: '', res: null, food: null, pick: null, from: null, edit: null, progress: 0, goalForm: null, preset: null, rq: '', rm: guessMeal(), rt: [], saved: false, more: 0, ys: {}, rid: '', serves: 0, kall: false, kshow: 'all' };
+const S = { day: dayKey(), view: 'today', meal: guessMeal(), q: '', res: null, food: null, pick: null, from: null, edit: null, progress: 0, goalForm: null, preset: null, rq: '', more: 0, ys: {}, rid: '', serves: 0, kall: false, kshow: 'all' };
 function guessMeal() { const h = new Date().getHours(); return h < 10 ? 'breakfast' : h < 15 ? 'lunch' : h < 17 ? 'snack' : h < 21 ? 'dinner' : 'snack'; }
 const mealName = m => MEALS.find(x => x[0] === m)[1];
 const n0 = x => Math.round(x).toLocaleString('en-US'), n1 = x => (Math.round(x * 10) / 10).toLocaleString('en-US');
@@ -28,21 +30,23 @@ let foodsReady; const loadFoods = () => { loadErr = false; return foodsReady = a
 // Ready offline = the app, the recipes and every food file are saved on this phone.
 let offline = false, checked = false;
 async function checkOffline() {
-  try { await loaded; const app = await Promise.race([navigator.serviceWorker?.ready, new Promise(r => setTimeout(r, 30000))]); offline = !!app && !!base && await ask('saved'); } catch { offline = false; }
+  try { await loaded; const app = await Promise.race([navigator.serviceWorker?.ready, new Promise(r => setTimeout(r, 30000))]); offline = !!app && !!base && await ask('saved') && await keepTools(); } catch { offline = false; }
   checked = true;  drawOffline(); if (offline && !localStorage.getItem('bigdill.offline')) { localStorage.setItem('bigdill.offline', '1'); if ($('#toast').hidden) toast('Big Dill is ready to use offline'); }
 }
-const offText = () => offline ? 'Ready. Everything is saved on this phone.' : loadErr ? 'Not ready. The food list didn’t finish downloading.' : S.progress < 1 ? `Saving the food list, ${Math.round(S.progress * 100)}%. Keep Big Dill open.` : checked ? 'Not ready. Connect to the internet, then close and reopen Big Dill.' : 'Checking…';
-function drawOffline() { const el = $('#off'); if (el) el.innerHTML = `<h3>Use offline</h3><p>${offText()}</p>${offline ? '<p class="sm mut">Walmart, recipe links and voice still need the internet. So do barcodes that aren’t in the food list.</p>' : loadErr ? '<button class="pill" style="margin-top:8px" data-a="retry">Try again</button>' : ''}`; }
+/** The page reader (about 9 MB) is kept apart from the app files, so a new release doesn't download it again. */
+async function keepTools() { const c = await caches.open('bigdill-lib-1'); for (const [i, u] of TOOLS.entries()) if (!await c.match(u)) { S.tools = i / TOOLS.length; drawOffline(); await c.add(u); } S.tools = 0; return true; }
+const offText = () => offline ? 'Ready. Everything is saved on this phone.' : loadErr ? 'Not ready. The food list didn’t finish downloading.' : S.progress < 1 ? `Saving the food list, ${Math.round(S.progress * 100)}%. Keep Big Dill open.` : S.tools ? `Saving the page reader, ${Math.round(S.tools * 100)}%. Keep Big Dill open.` : checked ? 'Not ready. Connect to the internet, then close and reopen Big Dill.' : 'Checking…';
+function drawOffline() { const el = $('#off'); if (el) el.innerHTML = `<h3>Use offline</h3><p>${offText()}</p>${offline ? '<p class="sm mut">Scanning recipes works offline too. Walmart, recipe links and voice still need the internet. So do barcodes that aren’t in the food list.</p>' : loadErr ? '<button class="pill" style="margin-top:8px" data-a="retry">Try again</button>' : ''}`; }
 loadFoods(); addEventListener('online', () => loadErr ? loadFoods() : offline || checkOffline());
 
 // ---- log helpers
 const entries = (d = S.day) => db.log[d] || [];
 const nut = e => N.scale(db.foods[e.k].per, e.g * e.q);
 const dayTotal = d => N.total(entries(d).map(nut));
-function commit(msg, undo) { if (!save()) toast('This phone is out of space, so that wasn’t saved'); else if (msg) toast(msg, undo); }
-let tt; function toast(m, undo) {
-  const t = $('#toast'); t.innerHTML = `<span class="grow">${esc(m)}</span>${undo ? '<button>Undo</button>' : ''}`; t.hidden = false; clearTimeout(tt);
-  if (undo) t.querySelector('button').onclick = () => { undo(); commit(); t.hidden = true; draw(); };
+function commit(msg, undo, act) { if (!save()) toast('This phone is out of space, so that wasn’t saved'); else if (msg) toast(msg, undo, act); }
+let tt; function toast(m, undo, act = 'Undo') {
+  const t = $('#toast'); t.innerHTML = `<span class="grow">${esc(m)}</span>${undo ? `<button>${act}</button>` : ''}`; t.hidden = false; clearTimeout(tt);
+  if (undo) t.querySelector('button').onclick = () => { t.hidden = true; undo(); commit(); redraw(); };
   tt = setTimeout(() => t.hidden = true, undo ? 6000 : 3500);
 }
 const snap = d => { const old = structuredClone(db.log[d]); return () => { old ? db.log[d] = old : delete db.log[d]; }; };
@@ -51,25 +55,33 @@ const latest = () => { const k = Object.keys(db.weights).sort().pop(); return k 
 // ---- navigation: the phone's back button works
 function go(v, x = {}) { Object.assign(S, x); if (location.hash.slice(1) === v) draw(); else location.hash = v; }
 const back = () => history.length > 1 ? history.back() : go('today');
-const VIEWS = { today, add, food, meal, goal, weight, custom, meals, recipe, allergies, kitchen, stock, list: shop, walmart, mine, post, fix };
+/** A short choice at the bottom of the screen: [[label, style, what it does]] */
+function closeSheet() { $('#sheet')?.remove(); }
+function sheet(title, sub, btns, extra = '') {
+  closeSheet(); const d = document.createElement('div'), was = document.activeElement; d.id = 'sheet'; d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="${esc(title)}" class="col"><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}${extra}${btns.map(([t, c], i) => `<button class="big ${c}" data-x="${i}">${esc(t)}</button>`).join('')}</div>`;
+  const shut = () => { closeSheet(); was?.isConnected && was.focus({ preventScroll: true }); }; d.onclick = e => { if (e.target === d) return shut(); const b = e.target.closest('[data-x]'); if (b) { const f = btns[b.dataset.x][2]; if (f?.() !== false) shut(); } }; d.onkeydown = e => e.key === 'Escape' && shut();
+  document.body.append(d); d.querySelector(extra ? 'input' : 'button').focus({ preventScroll: true });
+}
+const VIEWS = { book: bookPage, editbook, snap: snapPage, today, add, food, meal, goal, weight, custom, meals, recipe, allergies, kitchen, stock, list: shop, walmart, mine, post, fix };
 function route() {
   let [v, x] = (location.hash.slice(1) || 'today').split('/'); const tab = v, was = S.view;
+  if (v === 'book' || v === 'editbook') S.bid = x || ''; if (v !== 'editbook') S.bf = null; if (v !== 'snap') S.snap = null;
   if (v === 'recipe' && (S.rid !== x || was !== 'food')) { S.rid = x; S.serves = onList(x)?.n || 0; }
-  if (!VIEWS[v] || (v === 'food' && !S.food)) v = 'today'; if (v === 'fix' && !db.draft) v = 'mine';
-  S.view = v; S.tab = tab; draw(); if (v !== was && !['recipe', 'allergies', 'stock'].includes(was)) S.more = 0;
-  scrollTo(0, ['recipe', 'allergies', 'stock'].includes(was) && S.ys[v] || 0);
+  if (!VIEWS[v] || (v === 'food' && !S.food)) v = 'today'; if (v === 'fix' && !db.draft?.lines) v = 'mine';
+  if (was === 'recipe' && v !== 'recipe') remix(); S.view = v; S.tab = tab; draw(); if (v !== was && !['recipe', 'allergies', 'stock', 'book', 'editbook', 'snap', 'fix'].includes(was)) S.more = 0;
+  scrollTo(0, ['recipe', 'allergies', 'stock', 'book', 'editbook', 'snap', 'fix'].includes(was) && S.ys[v] || 0);
 }
-addEventListener('hashchange', () => { stopScan(); route(); });
+addEventListener('hashchange', () => { stopScan(); closeSheet(); route(); });
 addEventListener('storage', () => { reload(); remix(); draw(); });
 let today0 = dayKey();
 document.addEventListener('visibilitychange', () => { if (document.hidden) return stopScan(); const d = dayKey(); if (d !== today0) { if (S.day === today0) S.day = d; today0 = d; if (S.view === 'today') draw(); } });
 
 const tabs = () => `<nav aria-label="Main">${[['today', 'home', 'Today'], ['meals', 'meals', 'Meals'], ['add', 'plus', ''], ['kitchen', 'kit', 'Kitchen'], ['list', 'list', 'List']].map(([v, i, t]) =>
-  v === 'add' ? `<button class="plus" data-a="add" aria-label="Add food"><span style="display:grid;place-items:center;height:100%">${ic(i, 28, 3)}</span></button>` : `<button data-a="tab" data-v="${v}" class="${S.tab === v || (v === 'meals' && S.view === 'mine') || (v === 'today' && ['meal', 'weight'].includes(S.view)) ? 'on' : ''}">${ic(i, 22)}${t}</button>`).join('')}</nav>`;
+  v === 'add' ? `<button class="plus" data-a="add" aria-label="Add food"><span style="display:grid;place-items:center;height:100%">${ic(i, 28, 3)}</span></button>` : `<button data-a="tab" data-v="${v}" class="${S.tab === v || (v === 'meals' && ['mine', 'book'].includes(S.view)) || (v === 'today' && ['meal', 'weight'].includes(S.view)) ? 'on' : ''}">${ic(i, 22)}${t}</button>`).join('')}</nav>`;
 function draw() {
-  const nav = ['today', 'weight', 'meal', 'meals', 'kitchen', 'list', 'mine'].includes(S.view); app.className = nav ? '' : 'full';
+  const nav = ['today', 'weight', 'meal', 'meals', 'kitchen', 'list', 'mine', 'book'].includes(S.view); app.className = nav ? '' : 'full';
   app.innerHTML = VIEWS[S.view]() + (nav ? tabs() : '');
-  if (S.view === 'add') { drawProgress(); drawResults(); } if (S.view === 'food') drawFood(); if (S.view === 'goal') drawGoal(); if (S.view === 'meals') drawMeals(); if (S.view === 'fix') drawSum(); if (S.view === 'goal') drawOffline();
+  if (S.view === 'add') { drawProgress(); drawResults(); } if (S.view === 'food') drawFood(); if (S.view === 'goal') drawGoal(); if (S.view === 'meals') drawMeals(); if (S.view === 'fix') drawSum(); if (S.view === 'snap') drawSnap(); if (S.view === 'book') drawFound(); if (S.view === 'goal') drawOffline();
 }
 const top = (t, a = 'back') => `<div class="row"><button class="rnd" data-a="${a}" aria-label="Back">${ic('back')}</button><h1 class="grow" style="font-size:25px">${esc(t)}</h1></div>`;
 const bar = (v, goal, c) => `<div class="bar"><i style="width:${goal ? Math.min(100, v / goal * 100) : 0}%;background:${c}"></i></div>`;
@@ -140,8 +152,9 @@ let sq = 0; async function search() {
 let deb;
 app.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'rq') { if (!S.rq && t.value) S.rm = ''; S.rq = t.value; S.more = 0; drawMeals(); }
+  if (t.id === 'rq') { S.rq = t.value; S.more = 0; drawMeals(); }
   else if (t.id === 'kq') drawKs();
+  else if (t.id === 'fq') { S.fq = t.value; S.fm = 0; drawFl(); }
   else if (t.id === 'lf') lineSearch(t.value);
   else if (t.id === 'pl' || t.id === 'pt') { db.draft = { ...db.draft, link: $('#pl').value, text: $('#pt').value }; keep(); }
   else if (t.dataset.d) { const k = t.dataset.d; db.draft[k] = k === 'n' || k === 'min' ? (num(t.value) > 0 ? num(t.value) : null) : t.value; keep(); if (k === 'n') drawSum(); }
@@ -159,7 +172,7 @@ let rec; function mic() {
   const label = t => { const s = $('#mic span'); if (s) s.textContent = t; $('#mic')?.classList.toggle('live', t !== 'Say it'); };
   rec.onresult = e => { final = [...e.results].map(r => r[0].transcript).join(' '); const q = $('#q') || $('#rq') || $('#kq'); if (q) q.value = final; };
   rec.onerror = e => err = e.error;
-  rec.onend = () => { rec = null; label('Say it'); if (final && S.view === 'meals') { S.rq = $('#rq').value = R.words(final).join(' ') || final; S.rm = ''; S.more = 0; drawMeals(); } else if (final && S.view === 'kitchen' && book) hear(final); else if (final && S.view === 'add') { const s = N.spoken(final); S.q = s.q; S.preset = s.qty ? s : null; $('#q').value = s.q; $('#clr').style.visibility = 'visible'; search(); } else if (err === 'network') typeIt(); else if (err) toast(err === 'not-allowed' ? 'Allow the microphone in Chrome’s site settings to use voice' : 'Didn’t catch that. Try again.'); };
+  rec.onend = () => { rec = null; label('Say it'); if (final && S.view === 'meals') { S.rq = $('#rq').value = R.words(final).join(' ') || final; S.more = 0; drawMeals(); } else if (final && S.view === 'kitchen' && book) hear(final); else if (final && S.view === 'add') { const s = N.spoken(final); S.q = s.q; S.preset = s.qty ? s : null; $('#q').value = s.q; $('#clr').style.visibility = 'visible'; search(); } else if (err === 'network') typeIt(); else if (err) toast(err === 'not-allowed' ? 'Allow the microphone in Chrome’s site settings to use voice' : 'Didn’t catch that. Try again.'); };
   try { rec.start(); label('Listening'); } catch { rec = null; toast('Voice didn’t start. Try again.'); }
 }
 
@@ -268,7 +281,7 @@ function goal() {
   ${g.mode === 'auto' ? `<div class="two" style="gap:10px">${f('lb', 'Weight now, lb')}${f('goalLb', 'Goal weight, lb')}${f('ft', 'Height, feet', 'numeric')}${f('inch', 'Height, inches')}${f('age', 'Age', 'numeric')}<div class="fld" style="padding:0">${`<div class="seg" style="height:100%;align-items:center">${[['f', 'Female'], ['m', 'Male']].map(([x, t]) => `<button type="button" style="flex:1 1 auto" data-a="gset" data-n="sex" data-v="${x}" aria-pressed="${g.sex === x}">${t}</button>`).join('')}</div>`}</div></div>
   <h2>How active are you?</h2><div class="col" style="gap:7px">${[['Mostly sitting', 'Desk job, little exercise'], ['Lightly active', 'Light exercise 1 to 3 days a week'], ['Active', 'Moderate exercise 3 to 5 days a week'], ['Very active', 'Hard exercise 6 or 7 days a week']].map(([t, s], i) => `<button type="button" class="res ${+g.act === i ? 'dark' : ''}" data-a="gset" data-n="act" data-v="${i}" aria-pressed="${+g.act === i}"><span><span class="b8" style="display:block">${t}</span><span class="sm">${s}</span></span></button>`).join('')}</div>
   <h2>How fast, per week?</h2>${seg('pace', [[0.5, '½ lb'], [1, '1 lb'], [1.5, '1½ lb'], [2, '2 lb']], g.pace)}` : `<div class="two" style="gap:10px">${f('cal', 'Calories', 'numeric')}${f('p', 'Protein, g', 'numeric')}${f('c', 'Carbs, g', 'numeric')}${f('f', 'Fat, g', 'numeric')}</div><p class="sm mut">Leave protein, carbs and fat blank to split them for you.</p>`}</form><div id="gout" class="col" style="gap:13px"></div>
-  <div class="note" id="off" style="margin-top:8px"></div><h2 style="margin-top:8px">Your data</h2><p class="sm mut">Everything stays on this phone. Save a backup now and then.</p><div class="row"><button class="big lt" data-a="backup">Save backup</button><button class="big lt" data-a="restore">Load backup</button></div></main>`;
+  <h2 style="margin-top:8px">Allergies</h2>${allergyCard()}<div class="note" id="off" style="margin-top:8px"></div><h2 style="margin-top:8px">Your data</h2><p class="sm mut">Everything stays on this phone. Save a backup now and then.</p><div class="row"><button class="big lt" data-a="backup">Save backup</button><button class="big lt" data-a="restore">Load backup</button></div></main>`;
 }
 const num = s => { const v = parseFloat(String(s).replace(',', '.')); return isNaN(v) ? NaN : v; };
 function readGoal() { const f = $('form[data-f=goal]'); if (f) for (const [k, v] of new FormData(f)) S.goalForm[k] = v; }
@@ -321,31 +334,33 @@ function weight() {
 
 // ---- Meals: recipe ideas
 let base = null, book = null, bookErr = false; // book = the built-in recipes plus your own
-const remix = () => { if (base) book = M.merge(base, db.mine); };
-const loadBook = () => { bookErr = false; return fetch(new URL('../data/recipes.json', import.meta.url)).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { base = d; remix(); }, () => { bookErr = true; }).then(() => { if (['meals', 'recipe', 'kitchen', 'stock', 'list', 'walmart', 'mine', 'post', 'fix'].includes(S.view)) draw(); }); };
+const keepers = () => new Set([...db.saved, ...db.list.meals.map(m => m.id)]); // built-in recipes someone saved or put on their list
+const remix = () => { if (base) book = M.merge(base, db.mine, keepers()); };
+const loadBook = () => { bookErr = false; return fetch(new URL('../data/recipes.json', import.meta.url)).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { base = d; remix(); }, () => { bookErr = true; }).then(() => { if (['meals', 'recipe', 'kitchen', 'stock', 'list', 'walmart', 'mine', 'post', 'fix', 'book', 'snap', 'editbook'].includes(S.view)) draw(); }); };
 const loaded = loadBook(); addEventListener('online', () => bookErr && loadBook());
 const avoid = () => db.allergy.on ? db.allergy.set : '';
 const mins = r => !r.min ? '' : `${r.min} min${r.tags.includes('ahead') ? ', plus time ahead' : ''}`;
-const heart = r => `<button class="rnd" data-a="save" data-id="${r.id}" aria-pressed="${db.saved.includes(r.id)}" aria-label="Save recipe">${ic('heart')}</button>`;
+const r0 = id => base?.recipes.some(r => r.id === id); // built in
+const heart = r => `<button class="rnd" data-a="save" data-id="${r.id}" aria-pressed="${db.saved.includes(r.id)}" aria-label="Favorite">${ic('heart')}</button>`;
+const allergyCard = () => `<div class="card row" style="padding:4px 8px 4px 0"><button type="button" class="grow" style="text-align:left;padding:10px 0 10px 16px" data-a="allergies"><h3>Allergy filter</h3><span class="sm">${db.allergy.set ? (db.allergy.on ? 'Warning about ' : 'Off: ') + esc(R.allergyText(db.allergy.set)) : 'Tap to choose what to watch for'}</span></button><button type="button" class="sw" role="switch" aria-checked="${!!avoid()}" aria-label="Allergy filter" data-a="allergy"><i></i></button></div>`;
+const loose = () => book ? book.recipes.filter(r => !r.book || !bookOf(r.book)) : []; // recipes outside any cookbook
+const inOrder = l => [...l].sort((a, b) => db.saved.includes(b.id) - db.saved.includes(a.id)); // hearts first
+const bookOf = id => db.books.find(b => b.id === id), inBook = id => book ? inOrder(book.recipes.filter(r => r.book === id)) : [], count = n => `${n} recipe${n === 1 ? '' : 's'}`;
+const INKS = ['g', 'b', 'r', 'p', 'y'], cover = b => b.pic ? `<span class="bk"><img src="${esc(b.pic)}" alt=""></span>` : `<span class="bk" style="background:var(--${INKS[b.c % 5]})"><b class="d">${esc(b.t)}</b><span class="sm">${esc(b.by)}</span></span>`;
 function meals() {
-  return `<header class="y"><div class="row"><h1 class="grow">What sounds good?</h1><button class="rnd" id="svd" data-a="saved" aria-pressed="${S.saved}" aria-label="Saved recipes">${ic('heart')}</button></div>
-  <form class="box" style="margin-top:14px" data-f="recipes">${ic('search')}<label class="vh" for="rq">Search recipes</label><input id="rq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search ${book ? book.recipes.length + ' ' : ''}recipes" value="${esc(S.rq)}"><button type="button" class="rnd" id="mic" data-a="mic" aria-label="Say it">${ic('mic')}</button></form>
-  <div class="seg" id="rm" style="margin-top:12px" role="group" aria-label="Meal">${MEALS.map(([m, t]) => `<button data-a="rmeal" data-m="${m}">${t}</button>`).join('')}</div></header>
-  <main><div class="tags" role="group" aria-label="Kind of recipe">${R.TAGS.map(([k, t]) => `<button class="pill" data-a="rtag" data-k="${k}">${t}</button>`).join('')}</div>
-  <button class="meal" style="background:var(--l)" data-a="mine">${pic('taco', 54, art)}<span class="grow"><h3>My recipes</h3><span class="sm">${db.mine.length ? `${db.mine.length} you added` : 'Add one from Instagram or anywhere'}</span></span>${ic(db.mine.length ? 'next' : 'plus')}</button>
-  <div class="card row" style="padding:4px 8px 4px 0"><button class="grow" style="text-align:left;padding:10px 0 10px 16px" data-a="allergies"><h3>Allergy filter</h3><span class="sm">${db.allergy.set ? (db.allergy.on ? 'Hiding ' : 'Off: ') + esc(R.allergyText(db.allergy.set)) : 'Tap to choose what to hide'}</span></button><button class="sw" role="switch" aria-checked="${!!avoid()}" aria-label="Allergy filter" data-a="allergy"><i></i></button></div>
-  <div id="rl" class="col" style="gap:14px"></div></main>`;
+  const any = db.books.length || (book ? book.recipes.length : db.mine.length);
+  return `<header class="y"><h1>Your cookbooks</h1>${any ? `<form class="box" style="margin-top:14px" data-f="recipes">${ic('search')}<label class="vh" for="rq">Search your recipes</label><input id="rq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search your recipes" value="${esc(S.rq)}"><button type="button" class="rnd" id="mic" data-a="mic" aria-label="Say it">${ic('mic')}</button></form>` : '<p class="b7" style="margin-top:6px">Every recipe you own, with the macros worked out.</p>'}</header><main id="rl"></main>`;
 }
-const recCard = a => (r, i) => `<button class="rec" style="background:var(--${'gbrp'[i % 4]})" data-a="recipe" data-id="${r.id}">${pic(r.pic, 118, art)}<h3>${esc(r.t)}</h3><span class="sm b7">${n0(r.per.cal)} cal, ${n0(r.per.p)} g protein</span>${r.min ? `<span class="sm b7 row" style="gap:5px">${ic('clock', 17)}${mins(r)}</span>` : ''}${R.risk(r, a) === 'check' ? `<span class="chk">Check labels for ${esc(R.allergyText([...a].filter(x => r.chk.includes(x.toLowerCase())).join('')))}</span>` : ''}</button>`;
+const recCard = a => (r, i) => `<button class="rec" style="background:var(--${'gbrp'[i % 4]})" data-a="recipe" data-id="${r.id}">${pic(r.pic, 118, art)}<h3>${esc(r.t)}</h3><span class="sm b7">${n0(r.per.cal)} cal, ${n0(r.per.p)} g protein</span>${r.min ? `<span class="sm b7 row" style="gap:5px">${ic('clock', 17)}${mins(r)}</span>` : ''}${R.risk(r, a) === 'has' ? `<span class="chk">Contains ${esc(R.allergyText([...a].filter(x => r.al.includes(x)).join('')))}</span>` : R.risk(r, a) === 'check' ? `<span class="chk">Check labels for ${esc(R.allergyText([...a].filter(x => r.chk.includes(x.toLowerCase())).join('')))}</span>` : ''}</button>`;
+const draftCard = () => { const d = db.draft; return d ? `<div class="card row" style="padding:10px 10px 10px 16px"><button class="grow" style="text-align:left;min-height:48px" data-a="resume"><h3>${esc(d.t || 'Unfinished recipe')}</h3><span class="sm">Not saved yet. Tap to finish.</span></button><button class="rnd lt" data-a="dropdraft" aria-label="Throw away unfinished recipe">${ic('trash', 20)}</button></div>` : ''; };
 function drawMeals() {
-  const el = $('#rl'); if (!el) return;
-  app.querySelectorAll('[data-a=rmeal]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.rm)); app.querySelectorAll('[data-a=rtag]').forEach(b => b.setAttribute('aria-pressed', S.rt.includes(b.dataset.k)));
-  if (!book) { el.innerHTML = bookErr ? `<div class="note warn"><p>The recipes didn’t load. Check your connection.</p><button class="pill" style="margin-top:8px" data-a="rebook">Try again</button></div>` : '<p>Getting the recipes…</p>'; return; }
-  const a = avoid(), { list, hid } = R.find(book, { q: S.rq, meal: S.rm, tags: S.rt, avoid: a, saved: S.saved ? db.saved : null, seed: dayKey() }), max = 24 + S.more, any = S.rq || S.rm || S.rt.length || S.saved;
-  const card = recCard(a);
-  el.innerHTML = (S.rt.includes('healthy') ? '<p class="sm mut">Healthy here means up to 550 calories and 700 mg sodium a serving, with at least 5 g fiber or 25 g protein. Snacks have lower limits.</p>' : '') +
-    (list.length ? `<div class="recs">${list.slice(0, max).map(card).join('')}</div>${list.length > max ? '<button class="big lt" data-a="more">Show more</button>' : ''}` : `<p>${S.saved && !db.saved.length ? 'Tap the heart on a recipe to keep it here.' : 'No recipes match all of that.'}</p>${any ? '<button class="big yel" data-a="rclear">Show every recipe</button>' : ''}`) +
-    (hid ? `<p class="sm mut">${hid} more ${hid === 1 ? 'recipe is' : 'recipes are'} hidden by your allergy filter.</p>` : '');
+  const el = $('#rl'); if (!el) return; if (!book) { el.innerHTML = waitBook(); return; }
+  if (S.rq.trim()) { const { list } = R.find(book, { q: S.rq, seed: dayKey() }), max = 24 + S.more; el.innerHTML = list.length ? `<div class="recs">${list.slice(0, max).map(recCard(avoid())).join('')}</div>${list.length > max ? '<button class="big lt" data-a="more">Show more</button>' : ''}` : '<p>None of your recipes match that.</p>'; return; }
+  const n = loose().length, shelf = (t, l, edit) => `<div class="row" style="min-height:48px;margin-bottom:-8px"><h2 class="grow">${esc(t)}</h2>${edit ? `<button class="rnd" data-a="cat" data-t="${esc(t)}" aria-label="Change ${esc(t)}">${ic('edit', 20)}</button>` : ''}</div><div class="shelf">${l.map(b => { const k = inBook(b.id).length; return `<button data-a="openbook" data-id="${b.id}" aria-label="${esc(b.t)}, ${count(k)}">${cover(b)}<span class="sm b8 cut">${esc(b.t)}</span><span class="sm">${count(k)}</span></button>`; }).join('')}</div>`;
+  const cats = db.cats.map(c => [c, db.books.filter(b => b.cat === c)]).filter(x => x[1].length), rest = db.books.filter(b => !db.cats.includes(b.cat));
+  el.innerHTML = `${draftCard()}<button class="meal" style="background:var(--l)" data-a="mine">${pic('taco', 54, art)}<span class="grow"><h3>My recipes</h3><span class="sm">${n ? count(n) : 'From Instagram, a website or your own head'}</span></span>${ic('next')}</button>
+  ${cats.map(([c, l]) => shelf(c, l, true)).join('')}${rest.length ? shelf(cats.length ? 'No category yet' : 'Cookbooks', rest) : ''}
+  ${db.books.length ? '' : `<div class="note"><h3 style="margin-bottom:8px">Bring in your cookbooks</h3><ol style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Add a book from your shelf, or import a PDF or ebook.</li><li>Scan a page. Big Dill reads the recipe and works out the macros.</li><li>Log it as a meal, or send what it needs to your shopping list.</li></ol></div>`}<button class="big yel" data-a="newbook">${ic('plus', 20, 3)}Add a cookbook</button>`;
 }
 function recipe() {
   if (!book) return `<header>${top('Recipe')}</header><main>${bookErr ? '<p>The recipes didn’t load. Check your connection.</p><button class="big yel" data-a="rebook">Try again</button>' : '<p>Getting the recipe…</p>'}</main>`;
@@ -353,7 +368,7 @@ function recipe() {
   const n = S.serves ||= r.n, a = avoid(), v = (k, u) => `${show(k, r.per[k])}${r.gap.includes(k) ? '+' : ''}${u}`, has = [...a].filter(x => r.al.includes(x)).join(''), look = R.labels(book, r, a);
   const fact = (t, x, c) => `<div style="background:var(--${c})"><b>${x}</b>${t}</div>`, nt = (t, x) => `<div class="nut"><span>${t}</span><b>${x}</b></div>`;
   return `<header style="text-align:center"><div class="row" style="justify-content:space-between;position:relative"><button class="rnd" data-a="back" aria-label="Back">${ic('back')}</button><span class="row">${r.mine ? `<button class="rnd" data-a="editmine" aria-label="Change recipe">${ic('edit')}</button>` : ''}${heart(r)}</span></div><div style="display:grid;place-items:center;margin:-34px 0 10px">${pic(r.pic, 210, art)}</div><h1 style="font-size:28px">${esc(r.t)}</h1><p class="b7" style="margin-top:6px">${r.min ? `${r.min} minutes${r.tags.includes('ahead') ? ', plus time ahead' : ''}, serves` : 'Serves'} ${r.n}</p></header>
-  <main>${has ? `<p class="note bad b7">Contains ${esc(R.allergyText(has))}, which your allergy filter hides.</p>` : ''}${look.length ? `<div class="note warn"><p class="b8">Check these labels</p>${look.map(l => `<p>${esc(l.n)}: some have ${esc(R.allergyText(l.x.toUpperCase()))}</p>`).join('')}</div>` : ''}
+  <main>${has ? `<p class="note bad b7">Contains ${esc(R.allergyText(has))}, which your allergy filter watches for.</p>` : ''}${look.length ? `<div class="note warn"><p class="b8">Check these labels</p>${look.map(l => `<p>${esc(l.n)}: some have ${esc(R.allergyText(l.x.toUpperCase()))}</p>`).join('')}</div>` : ''}
   ${r.mine ? ownTop(r) : ''}<div class="facts">${fact('Calories', v('cal', ''), 'y')}${fact('Protein', v('p', ' g'), 'b')}${fact('Carbs', v('c', ' g'), 'r')}${fact('Fat', v('f', ' g'), 'p')}</div>
   <div class="card"><div class="two" style="gap:6px 24px">${nt('Fiber', v('fib', ' g'))}${nt('Sugar', v('sug', ' g'))}${nt('Sodium', v('sod', ' mg'))}${nt('Iron', v('fe', ' mg'))}</div><p class="sm mut" style="margin-top:8px">For 1 serving, added up from USDA figures for each ingredient.${r.gap.length ? r.mine && r.off.length ? ' A + means the real number is higher.' : ' A + means USDA doesn’t list part of it.' : ''}</p></div>
   <div class="row"><button class="big dark" style="color:#fff" data-a="tolist">${!onList(r.id) ? 'Add to list' : onList(r.id).n === n ? ic('check', 20, 3) + 'On your list' : 'Update list'}</button><button class="big" data-a="logrecipe">Log this meal</button></div>
@@ -364,32 +379,119 @@ function recipe() {
   <p class="sm mut">${r.al ? `Contains ${esc(R.allergyText(r.al))}. ` : r.unk?.length ? '' : 'No common allergens in the main ingredients. '}${r.unk?.length ? `Big Dill can’t check ${esc(R.list(r.unk))} for allergens. ` : ''}${r.chk && !r.unk?.length ? `Some brands also add ${esc(R.allergyText(r.chk))}. ` : ''}Always read the label if someone has an allergy.</p></main>`;
 }
 function allergies() {
-  return `<header class="y">${top('Allergy filter')}<p class="b7" style="margin-top:10px">Pick what to hide from your recipes.</p></header><main><div class="two" style="gap:10px">${Object.entries(R.ALLERGENS).map(([k, t]) => `<button class="big ${db.allergy.set.includes(k) ? 'dark' : ''}" style="${db.allergy.set.includes(k) ? 'color:#fff' : 'background:#fff'}" data-a="allergen" data-k="${k}" aria-pressed="${db.allergy.set.includes(k)}">${db.allergy.set.includes(k) ? ic('check', 20, 3) : ''}${t}</button>`).join('')}</div>
+  return `<header class="y">${top('Allergy filter')}<p class="b7" style="margin-top:10px">Pick what Big Dill should warn you about.</p></header><main><div class="two" style="gap:10px">${Object.entries(R.ALLERGENS).map(([k, t]) => `<button class="big ${db.allergy.set.includes(k) ? 'dark' : ''}" style="${db.allergy.set.includes(k) ? 'color:#fff' : 'background:#fff'}" data-a="allergen" data-k="${k}" aria-pressed="${db.allergy.set.includes(k)}">${db.allergy.set.includes(k) ? ic('check', 20, 3) : ''}${t}</button>`).join('')}</div>
   <p class="note">This checks the ingredients in each recipe. It can’t see what’s in the brand you buy, or whether it was made near an allergen, so always read the label. Recipes where that matters most say “Check labels”.</p><button class="big" data-a="back">Done</button></main>`;
 }
 
 // ---- My recipes: yours, from a pasted post
-const ownTop = r => (r.link ? `<a class="card row" style="padding:10px 16px;text-decoration:none;color:inherit" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer"><span class="grow"><h3>See it on ${esc(M.site(r.link))}</h3><span class="sm" style="text-decoration:underline;overflow-wrap:anywhere">${esc(M.shortLink(r.link))}</span></span>${ic('next')}</a>` : '') +
+const ownTop = r => (r.book && bookOf(r.book) ? `<button class="card row" style="padding:10px 16px;text-align:left" data-a="openbook" data-id="${r.book}"><span class="grow"><h3>${esc(bookOf(r.book).t)}</h3>${r.page ? `<span class="sm">Page ${esc(r.page)}</span>` : ''}</span>${ic('next')}</button>` : '') + (r.link ? `<a class="card row" style="padding:10px 16px;text-decoration:none;color:inherit" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer"><span class="grow"><h3>See it on ${esc(M.site(r.link))}</h3><span class="sm" style="text-decoration:underline;overflow-wrap:anywhere">${esc(M.shortLink(r.link))}</span></span>${ic('next')}</a>` : '') +
   (r.off.length ? `<div class="note warn"><p><b>Not counted:</b> ${esc(R.list(r.off))}.</p><button class="pill" style="margin-top:8px" data-a="editmine">Fix it</button></div>` : '') +
-  (r.said && Math.abs(r.said - r.per.cal) > Math.max(40, r.said * .1) ? `<p class="note">The post says ${n0(r.said)} calories. Big Dill gets ${n0(r.per.cal)} from the ingredients.</p>` : '');
+  (r.said && Math.abs(r.said - r.per.cal) > Math.max(40, r.said * .1) ? `<p class="note">The ${r.book ? 'book' : 'post'} says ${n0(r.said)} calories. Big Dill gets ${n0(r.per.cal)} from the ingredients.</p>` : '');
 function mine() {
-  if (!book) return `<header>${top('My recipes')}</header><main>${waitBook()}</main>`; const d = db.draft, l = book.own;
-  return `<header>${top('My recipes')}<button class="big yel" style="margin-top:14px" data-a="newmine">${ic('plus', 20, 3)}Add a recipe</button></header><main>
-  ${d ? `<div class="card row" style="padding:10px 10px 10px 16px"><button class="grow" style="text-align:left;min-height:48px" data-a="resume"><h3>${esc(d.t || 'Unfinished recipe')}</h3><span class="sm">Not saved yet. Tap to finish.</span></button><button class="rnd lt" data-a="dropdraft" aria-label="Throw away unfinished recipe">${ic('trash', 20)}</button></div>` : ''}
-  ${l.length ? `<div class="recs">${l.map(recCard(avoid())).join('')}</div>` : `<div class="note"><h3 style="margin-bottom:8px">From Instagram, TikTok or any site</h3><ol style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Tap Share, then Big Dill, to save the link.</li><li>Copy the caption and paste it in.</li><li>Check the ingredients. Big Dill adds up the nutrition.</li></ol></div>`}</main>`;
+  if (!book) return `<header>${top('My recipes')}</header><main>${waitBook()}</main>`; const l = inOrder(loose());
+  return `<header>${top('My recipes')}<div class="row" style="margin-top:14px"><button class="big yel" data-a="scanpage">${ic('cam', 22)}Scan</button><button class="big yel" data-a="newmine">${ic('edit', 20)}Type or paste</button></div></header><main>
+  ${draftCard()}${l.length ? `<div class="recs">${l.map(recCard(avoid())).join('')}</div>` : `<div class="note"><h3 style="margin-bottom:8px">From Instagram, TikTok or any site</h3><ol style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Tap Share, then Big Dill, to save the link.</li><li>Copy the caption and paste it in.</li><li>Check the ingredients. Big Dill adds up the nutrition.</li></ol></div>`}</main>`;
+}
+
+// ---- Cookbooks
+function bookPage() {
+  const b = bookOf(S.bid); if (!b) return `<header>${top('Cookbook')}</header><main><p>That cookbook isn’t here any more.</p></main>`; if (!book) return `<header>${top(b.t)}</header><main>${waitBook()}</main>`;
+  const l = inBook(b.id);
+  return `<header class="${{ y: 'y', b: 'b', r: 'r' }[INKS[b.c % 5]] || ''}"><div class="row" style="justify-content:space-between;margin-bottom:14px"><button class="rnd" data-a="back" aria-label="Back">${ic('back')}</button><button class="rnd" data-a="editbook" data-id="${b.id}" aria-label="Change cookbook">${ic('edit')}</button></div><div class="row" style="gap:16px">${cover(b)}<div class="grow" style="min-width:0;overflow-wrap:anywhere"><h1 style="font-size:${b.t.length > 40 ? 20 : 25}px">${esc(b.t)}</h1>${b.by ? `<p class="b7" style="margin-top:4px">${esc(b.by)}</p>` : ''}<p class="sm b7" style="margin-top:4px">${esc([b.cat, count(l.length)].filter(Boolean).join(', '))}</p></div></div>
+  <button class="big dark" style="margin-top:16px;color:#fff" data-a="scanpage" data-id="${b.id}">${ic('cam', 24)}Scan a recipe</button></header>
+  <main>${draftCard()}${l.length ? `<div class="recs">${l.map(recCard(avoid())).join('')}</div>` : b.file ? '' : '<p>Open the book to a recipe you like and scan the page. Ingredients, steps and macros end up here.</p>'}
+  <button class="big lt" data-a="newmine" data-id="${b.id}">${ic('edit', 20)}Type or paste a recipe</button><div id="found" class="col"></div></main>`;
+}
+// Recipes Big Dill found in an imported file, waiting to be added
+async function drawFound() {
+  const b = bookOf(S.bid), el = $('#found'); if (!el || !b?.file) return; if (S.fid !== b.id) { S.fl = await shelfFile.get(b.id).catch(() => null) || []; S.fid = b.id; S.fq = ''; S.fm = 0; } if (S.view !== 'book' || S.bid !== b.id || !$('#found')) return;
+  const done = new Set(db.mine.filter(r => r.book === b.id).map(r => r.src)), left = S.fl.filter((_, i) => !done.has(i)).length; if (!left) return;
+  $('#found').innerHTML = `<h2>${done.size ? 'More in this book' : 'Recipes in this book'}</h2><p class="sm mut">Tap one to check it and add it.</p>${left > 8 ? `<div class="box">${ic('search')}<label class="vh" for="fq">Search this book</label><input id="fq" type="search" autocomplete="off" placeholder="Search ${left} recipes" value="${esc(S.fq)}"></div>` : ''}<div id="fl" class="col" style="gap:8px"></div>`; drawFl();
+}
+function drawFl() {
+  const done = new Set(db.mine.filter(r => r.book === S.bid).map(r => r.src)), w = R.words(S.fq), l = S.fl.map((x, i) => ({ ...x, i })).filter(x => !done.has(x.i) && w.every(q => R.words(x.t + ' ' + (S.fq.length > 2 ? x.text : '')).some(y => y.startsWith(q)))).sort((a, b) => w.length ? w.every(q => R.words(b.t).some(y => y.startsWith(q))) - w.every(q => R.words(a.t).some(y => y.startsWith(q))) || a.i - b.i : 0), max = 40 + S.fm;
+  $('#fl').innerHTML = l.slice(0, max).map(x => `<button class="res" data-a="addfound" data-i="${x.i}"><span class="grow"><span class="b8" style="display:block">${esc(x.t)}</span>${x.page ? `<span class="sm">Page ${x.page}</span>` : ''}</span>${ic('plus')}</button>`).join('') + (l.length > max ? '<button class="big lt" data-a="morefound">Show more</button>' : '') || '<p>Nothing in this book matches that.</p>';
+}
+const IDEAS = ['Dinner', 'Baking', 'Healthy', 'Quick and easy', 'Kid friendly', 'Slow cooker'];
+function editbook() {
+  const b = S.bid && bookOf(S.bid); if (S.bid && !b) return `<header class="y">${top('Cookbook')}</header><main><p>That cookbook isn’t here any more.</p></main>`; const f = S.bf ||= b ? { ...b } : { t: '', by: '', cat: '', pic: '', c: db.books.length }, cats = [...new Set([...db.cats, ...(f.cat ? [f.cat] : []), ...IDEAS])];
+  if (S.imp) return `<header class="y">${top('Reading your cookbook', 'stopimp')}</header><main><div class="card col"><h3 class="cut">${esc(S.imp.name)}</h3><div id="imp"></div></div><button class="big lt" data-a="stopimp">Stop here</button><p class="sm mut">Keep Big Dill open. It all happens on your phone, so nothing is uploaded.</p></main>`;
+  return `<header class="y">${top(b ? 'About this book' : 'Add a cookbook')}${b ? '' : `<button class="big" style="background:#fff;margin-top:14px" data-a="importbook">${ic('file', 22)}Import a PDF or ebook</button>`}</header><main>
+  ${b ? '' : '<h2>Or one from your shelf</h2>'}<form class="col" style="gap:14px" data-f="book"><div class="row" style="gap:16px;align-items:stretch"><button type="button" data-a="coverpic" aria-label="Take a picture of the cover" style="position:relative">${cover({ ...f, t: f.t || 'Cover' })}<span class="rnd" style="position:absolute;right:-8px;bottom:-8px;background:var(--y)">${ic('cam', 22)}</span></button><div class="col grow" style="justify-content:center"><label class="fld"><span>Name</span><input name="t" class="lnk" maxlength="80" autocomplete="off" value="${esc(f.t)}"></label><label class="fld"><span>Author</span><input name="by" class="lnk" maxlength="60" autocomplete="off" placeholder="Skip" value="${esc(f.by)}"></label></div></div>
+  ${f.pic ? '<button type="button" class="pill lt" style="align-self:flex-start" data-a="nocover">Remove cover picture</button>' : ''}<h2>Category</h2><div class="chips" role="group" aria-label="Category">${cats.map(c => `<button type="button" class="pill chip pickme" data-a="pickcat" data-t="${esc(c)}" aria-pressed="${f.cat === c}">${esc(c)}</button>`).join('')}<button type="button" class="pill chip lt" data-a="newcat">${ic('plus', 16, 3)}New</button></div>
+  <button class="big">${b ? 'Save' : 'Add cookbook'}</button></form>${b ? `<button class="big lt" data-a="delbook">${ic('trash', 20)}Delete cookbook</button>` : ''}</main>`;
+}
+const readBook = () => { const f = $('form[data-f=book]'); if (f && S.bf) { S.bf.t = f.t.value; S.bf.by = f.by.value; } };
+const askCat = (title, val, ok, more = []) => sheet(title, '', [[val ? 'Save' : 'Add', '', () => { const t = $('#cat').value.trim().replace(/\s+/g, ' '); if (!t) { $('#cat').focus(); return false; } const same = db.cats.find(c => c.toLowerCase() === t.toLowerCase()); return ok(same && same !== val ? same : t); }], ...more, ['Cancel', 'lt']], `<label class="fld lt"><span>Name</span><input id="cat" class="lnk" maxlength="30" autocomplete="off" value="${esc(val)}"></label>`);
+function saveBook() {
+  readBook(); const f = S.bf, t = f.t.trim(); if (!t) { $('[name=t]').focus(); return toast('Give it a name first'); }
+  const old = structuredClone({ books: db.books, cats: db.cats }), id = f.id || 'b' + Date.now().toString(36), b = { id, t, by: f.by.trim(), cat: f.cat, pic: f.pic, c: f.c, ...(f.file ? { file: f.file } : {}) }; db.books = f.id ? db.books.map(x => x.id === id ? b : x) : [...db.books, b]; if (b.cat && !db.cats.includes(b.cat)) db.cats.push(b.cat); db.cats = db.cats.filter(c => db.books.some(x => x.cat === c));
+  if (!save()) { Object.assign(db, old); return toast('This phone is out of space, so that wasn’t saved'); } if (f.id && !f.fresh) history.back(); else { history.replaceState(null, '', '#book/' + id); route(); }
+}
+const pick = (accept, { many, cam } = {}) => new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = !!many; if (cam) i.setAttribute('capture', 'environment'); i.onchange = () => r([...i.files]); i.click(); });
+async function importBook() {
+  const [f] = await pick('.pdf,.epub,application/pdf,application/epub+zip'); if (!f) return; if (!base) return toast('Still getting the food list. Try again in a moment.');
+  const job = S.imp = { name: f.name, go: true }; draw(); const bar1 = (i, n, scan) => { const el = $('#imp'); if (el) el.innerHTML = `<p class="b7" style="margin-bottom:8px">${scan ? 'Reading the pictures on page' : 'Page'} ${i} of ${n}</p>${bar(i, n, 'var(--g)')}${scan ? '<p class="sm mut" style="margin-top:8px">This book is made of pictures, so it takes a few seconds a page.</p>' : ''}`; };
+  let r; try { r = await file(base, f, { onProgress: bar1, go: () => job.go }); } catch (e) { console.warn('import', e); S.imp = null; if (S.view === 'editbook') draw(); return toast(e?.message === 'kind' ? 'Big Dill can import PDF and EPUB files' : e?.message === 'lib' ? 'The PDF reader isn’t on this phone yet. Connect once to download it.' : 'That file wouldn’t open. It may be damaged.'); }
+  S.imp = null; const no = r.locked ? 'That book is copy-protected, so apps can’t open it. Scan its pages instead.' : !r.found.length ? 'No recipes found in that file' : ''; if (no) { if (S.view === 'editbook') draw(); return toast(no); }
+  const id = 'b' + Date.now().toString(36), t = (r.t && !/untitled|\.(?:indd|docx?|pdf)|microsoft|^\W*$/i.test(r.t) ? r.t : r.name).slice(0, 80); try { await shelfFile.set(id, r.found); } catch { return toast('This phone is out of space, so that wasn’t saved'); }
+  db.books.push({ id, t, by: (r.by || '').slice(0, 60), cat: '', pic: '', c: db.books.length, file: r.found.length }); if (!save()) { db.books.pop(); shelfFile.del(id); return toast('This phone is out of space, so that wasn’t saved'); }
+  navigator.storage?.persist?.(); toast(`Found ${count(r.found.length)}`); S.bf = { ...bookOf(id), fresh: true }; history.replaceState(null, '', '#editbook/' + id); const keep = S.bf; route(); S.bf = keep;
+}
+function delBook() {
+  const b = bookOf(S.bid), ids = db.mine.filter(r => r.book === b.id).map(r => r.id), gone = async all => {
+    const old = structuredClone({ books: db.books, cats: db.cats, mine: db.mine, saved: db.saved, list: db.list, draft: db.draft }), fl = b.file ? await shelfFile.get(b.id).catch(() => null) : null;
+    db.books = db.books.filter(x => x !== b); db.cats = db.cats.filter(c => db.books.some(x => x.cat === c)); if (all) { db.mine = db.mine.filter(r => r.book !== b.id); db.saved = db.saved.filter(x => !ids.includes(x)); db.list.meals = db.list.meals.filter(m => !ids.includes(m.id)); } else db.mine = db.mine.map(r => r.book === b.id ? { ...r, book: '', src: undefined } : r); if (db.draft?.book === b.id) db.draft = { ...db.draft, book: '', src: undefined };
+    shelfFile.del(b.id).catch(() => {}); S.fid = ''; remix(); history.replaceState(null, '', '#meals'); route(); commit('Cookbook deleted', () => { Object.assign(db, old); if (fl) shelfFile.set(b.id, fl); remix(); });
+  };
+  sheet(`Delete ${b.t}?`, '', ids.length ? [[`Delete it and ${count(ids.length)}`, 'yel', () => { gone(true); }], ['Keep the recipes', 'lt', () => { gone(false); }], ['Cancel', 'lt']] : [['Delete', 'yel', () => { gone(true); }], ['Cancel', 'lt']]);
+}
+
+// ---- Scanning a page
+function snapPage() {
+  const s = S.snap ||= { q: [] }, b = db.draft?.book && bookOf(db.draft.book);
+  if (!s.img) return `<header class="y">${top(db.draft?.lines ? 'Scan the next page' : 'Scan a recipe')}${b ? `<p class="b7" style="margin-top:10px">${esc(b.t)}</p>` : ''}</header><main><button class="big" style="min-height:96px;font-size:20px" data-a="takepic">${ic('cam', 30)}Take a photo</button><button class="big lt" data-a="choosepic">Choose photos</button>
+  <div class="note"><h3 style="margin-bottom:8px">For the best read</h3><ul style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Lay the book flat in good light.</li><li>Fill the screen with the page, straight on.</li><li>Tap the screen to focus before you shoot.</li></ul></div></main>`;
+  return `<header class="y">${top(s.busy ? 'Reading the page' : 'Fit the box to one recipe', 'resnap')}</header><main><div id="stage"></div>${s.busy ? '<div class="card" id="rd"></div>' : `<div class="row"><button class="big lt" style="flex:1" data-a="turn">${ic('turn', 22)}Turn</button><button class="big" style="flex:2" data-a="readpic">Read it</button></div><p class="sm mut">Drag the corners to leave out other recipes. If it runs onto another page, you can scan that next.</p>`}</main>`;
+}
+function drawSnap() {
+  const s = S.snap, el = $('#stage'); if (!el || !s?.img) return; const w = Math.min(480, innerWidth - 40), k = Math.min(w / s.img.width, innerHeight * .62 / s.img.height), c = s.view ||= Object.assign(document.createElement('canvas'), { width: Math.round(s.img.width * k * 2), height: Math.round(s.img.height * k * 2) }); if (!s.drawn) { c.getContext('2d').drawImage(s.img, 0, 0, c.width, c.height); s.drawn = true; } c.style.cssText = `width:${s.img.width * k}px;display:block;border-radius:14px`; el.style.width = `${s.img.width * k}px`; el.append(c); if (s.busy) return drawRead();
+  const box = document.createElement('div'); box.className = 'crop'; el.append(box); const at = () => { const [a, b, c1, d] = s.crop; Object.assign(box.style, { left: a * 100 + '%', top: b * 100 + '%', right: (1 - c1) * 100 + '%', bottom: (1 - d) * 100 + '%' }); }; at();
+  box.innerHTML = [[0, 1, 'top left'], [2, 1, 'top right'], [0, 3, 'bottom left'], [2, 3, 'bottom right']].map(([x, y, t]) => `<button data-x="${x}" data-y="${y}" aria-label="Move the ${t} corner" style="${x ? 'right' : 'left'}:-24px;${y > 1 ? 'bottom' : 'top'}:-24px"></button>`).join('');
+  const move = (x, y, fx, fy) => { const lim = (i, v) => i > 1 ? Math.max(s.crop[i - 2] + .12, Math.min(1, v)) : Math.min(s.crop[i + 2] - .12, Math.max(0, v)); s.crop[x] = lim(x, fx); s.crop[y] = lim(y, fy); at(); };
+  for (const h of box.children) { const x = +h.dataset.x, y = +h.dataset.y; h.onpointerdown = e => { h.setPointerCapture(e.pointerId); h.onpointermove = m => { const r = c.getBoundingClientRect(); move(x, y, (m.clientX - r.left) / r.width, (m.clientY - r.top) / r.height); }; }; h.onpointerup = h.onpointercancel = () => { h.onpointermove = null; }; h.onkeydown = e => { const d = { ArrowLeft: [-.02, 0], ArrowRight: [.02, 0], ArrowUp: [0, -.02], ArrowDown: [0, .02] }[e.key]; if (d) { e.preventDefault(); move(x, y, s.crop[x] + d[0], s.crop[y] + d[1]); } }; }
+}
+function drawRead() { const el = $('#rd'); if (el) el.innerHTML = `<p class="b7" style="margin-bottom:8px">${S.snap.pct ? 'Reading the words' : 'Getting ready'}</p>${bar(S.snap.pct || .04, 1, 'var(--g)')}`; }
+async function nextPic(files) {
+  const s = S.snap; if (files) s.q = files; const f = s.q.shift(); if (!f) return; let img; try { img = await createImageBitmap(f); } catch { return toast('That picture wouldn’t open. Try a JPG or a new photo.'); }
+  if (S.snap !== s) return; Object.assign(s, { img, view: null, drawn: false, crop: [0, 0, 1, 1], busy: false, pct: 0 }); draw(); scrollTo(0, 0);
+}
+const turned = (img, a) => { const q = a % 180, c = Object.assign(document.createElement('canvas'), { width: q ? img.height : img.width, height: q ? img.width : img.height }), g = c.getContext('2d'); g.translate(c.width / 2, c.height / 2); g.rotate(a * Math.PI / 180); g.drawImage(img, -img.width / 2, -img.height / 2); return c; };
+async function readPic() {
+  const s = S.snap; if (!s || s.busy) return; if (!base) return toast('Still getting the food list. Try again in a moment.'); s.busy = true; draw(); scrollTo(0, 0);
+  const [a, b, c, d] = s.crop, w = s.img.width, h = s.img.height, cut = Object.assign(document.createElement('canvas'), { width: Math.round((c - a) * w), height: Math.round((d - b) * h) }); cut.getContext('2d').drawImage(s.img, a * w, b * h, cut.width, cut.height, 0, 0, cut.width, cut.height);
+  let best = null; try { for (const t of [0, 90, 270]) { const p = await photo(t ? turned(cut, t) : cut, x => { if (S.snap === s) { s.pct = x; drawRead(); } }), r = P.one(base, p.lines); if (S.snap !== s) return; if (!best || r.ing.length + r.steps.length > best.r.ing.length + best.r.steps.length) best = { p, r }; if (best.r.ing.length > 1 || best.r.ing.length + best.r.steps.length > 0 && p.sure > 70) break; } } catch (e) { console.warn('scan', e); if (S.snap !== s) return; s.busy = false; draw(); return toast(navigator.onLine ? 'The page reader didn’t start. Try again.' : 'The page reader isn’t on this phone yet. Connect once to download it.'); }
+  const { p, r } = best; s.busy = false; if (!r.ing.length && !r.steps.length) { draw(); return toast('Couldn’t find a recipe there. Try closer, flatter and in more light.'); }
+  addPage(r, p); if (s.q.length) return nextPic(); S.snap = null; history.replaceState(null, '', '#fix'); route(); lookUp();
+}
+/** Adds what was read on a page to the recipe being made. Each ingredient keeps a picture of its line until the recipe is saved. */
+function addPage(r, p) {
+  const lines = r.ing.flatMap(x => { const img = p?.cut ? p.cut(x.lines) : ''; return M.split(base, x.t).map(t => { const l = M.line(base, t.replace(/^\? /, '')); if (img) l.img = img; if (x.check || r.check?.includes(x.t)) l.chk = 1; return l; }); }), d = db.draft ||= {};
+  if (d.lines) { d.lines.push(...lines); d.steps = [d.steps, ...r.steps].filter(Boolean).join('\n'); } else { const x = M.readPost(base, P.asText(r)); Object.assign(d, { t: r.t, link: d.link || '', n: x.n, min: x.min, m: r.t ? M.mealsFor(r.t) : [guessMeal()], said: x.said, lines, steps: r.steps.join('\n'), page: d.page || p?.page || '', scan: !!p }); }
+  if (r.t && !d.t) d.t = r.t; if (d.n == null || !d.min) { const x = M.readPost(base, P.asText(r)); d.n ??= x.n; d.min ||= x.min; } S.ln = null; keep();
 }
 function post() {
   const d = db.draft || {};
   return `<header class="y">${top('Add a recipe')}</header><main><form class="col" style="gap:14px" data-f="post"><label class="fld"><span>Link</span><input class="lnk" id="pl" inputmode="url" autocomplete="off" placeholder="Paste a link, or skip" value="${esc(d.link)}"></label>
   <label class="fld"><span>Caption or recipe</span><textarea id="pt" rows="9" placeholder="Paste the ingredients and steps here">${esc(d.text)}</textarea></label><button type="button" class="big lt" data-a="paste">Paste what I copied</button><button class="big">Next</button></form><p class="sm mut">Big Dill can’t open the post itself, so copy the caption. If the recipe is only spoken in the video, type it or use the microphone on your keyboard.</p></main>`;
 }
-const SAY = { ask: 'Is this right?', amt: 'How much?', food: 'Pick a food' };
+const SAY = { chk: 'Check this line', ask: 'Is this right?', amt: 'How much?', food: 'Pick a food' };
 const lineFood = l => l.k ? M.foodOf(base, l.k).n : l.f ? l.f.name + (l.f.brand ? ` (${l.f.brand})` : '') : '';
 function lineRow(l, i) {
   const st = M.state(base, l), g = M.grams(base, l), cal = st === 'skip' || st === 'free' ? null : M.lineCal(base, l), open = S.ln === i, odd = SAY[st];
   const sub = st === 'skip' ? 'Not counted' : st === 'free' ? 'No calories' : st === 'little' ? 'Too little to matter' : st === 'food' ? l.wait ? 'Looking it up…' : 'No match yet' : `${lineFood(l)}${g ? `, ${g.about ? 'about ' : ''}${g.g < 10 ? n1(g.g) : n0(g.g)} g` : ''}`;
-  return `<div class="card ln ${odd ? 'odd' : ''}"><button class="row" style="width:100%;text-align:left;min-height:52px" data-a="ln" data-i="${i}" aria-expanded="${open}"><span class="grow"><span class="b8" style="display:block">${esc(l.raw)}</span><span class="sm">${esc(sub)}</span>${odd ? `<span class="chk" style="display:table;margin-top:4px;background:var(--y)">${odd}</span>` : ''}</span>${cal == null ? '' : `<b class="d" style="font-size:18px">${n0(cal)}</b>`}${ic('edit', 18)}</button>${open ? `<div class="col" style="margin-top:10px">
-    ${st === 'ask' ? '<button type="button" class="big yel" data-a="lnyes">Yes, that’s right</button>' : ''}
+  return `<div class="card ln ${odd ? 'odd' : ''}"><button class="row" style="width:100%;text-align:left;min-height:52px" data-a="ln" data-i="${i}" aria-expanded="${open}"><span class="grow"><span class="b8" style="display:block">${esc(l.raw)}</span><span class="sm">${esc(sub)}</span>${l.img ? `<img class="strip" src="${esc(l.img)}" alt="As printed in the book">` : ''}${odd ? `<span class="chk" style="display:table;margin-top:4px;background:var(--y)">${odd}</span>` : ''}</span>${cal == null ? '' : `<b class="d" style="font-size:18px">${n0(cal)}</b>`}${ic('edit', 18)}</button>${open ? `<div class="col" style="margin-top:10px">
+    ${st === 'ask' || st === 'chk' ? '<button type="button" class="big yel" data-a="lnyes">Yes, that’s right</button>' : ''}
     <label class="fld lt"><span>Amount and ingredient</span><input id="lr" class="lnk" autocomplete="off" value="${esc(l.raw)}"></label>
     <label class="fld lt"><span>Weight, in grams</span><input id="lg" inputmode="decimal" autocomplete="off" value="${g ? Math.round(g.g * 10) / 10 : ''}" placeholder="Like 28"></label>
     <label class="fld lt"><span>Count it as a different food</span><input id="lf" class="lnk" type="search" autocomplete="off" autocapitalize="off" placeholder="Search foods and brands"></label><div id="lfr" class="col" style="gap:6px"></div>
@@ -401,16 +503,17 @@ function fix() {
   <label class="fld"><span>Name</span><input data-d="t" maxlength="90" autocomplete="off" value="${esc(d.t)}"></label><label class="fld"><span>Link</span><input class="lnk" data-d="link" inputmode="url" autocomplete="off" placeholder="None" value="${esc(d.link)}"></label>
   <div class="two" style="gap:10px"><label class="fld"><span>Serves</span><input data-d="n" id="dn" inputmode="numeric" autocomplete="off" placeholder="How many?" value="${d.n || ''}"></label><label class="fld"><span>Minutes</span><input data-d="min" inputmode="numeric" autocomplete="off" placeholder="Skip" value="${d.min || ''}"></label></div>
   <div class="seg" role="group" aria-label="Good for">${MEALS.map(([m, t]) => `<button data-a="dmeal" data-m="${m}" aria-pressed="${d.m.includes(m)}">${t}</button>`).join('')}</div>
+  ${db.books.length ? `<div class="two" style="gap:10px;grid-template-columns:2fr 1fr"><label class="fld"><span>Cookbook</span><select data-d="book" class="lnk"><option value="">My recipes</option>${db.books.map(b => `<option value="${b.id}" ${d.book === b.id ? 'selected' : ''}>${esc(b.t)}</option>`).join('')}</select></label><label class="fld"><span>Page</span><input data-d="page" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Skip" value="${esc(d.page)}"></label></div>` : ''}
   <button class="pill" style="align-self:flex-start" data-a="dkids" aria-pressed="${!!d.kids}">Kid friendly</button>
-  <h2>Ingredients</h2><div class="col" style="gap:8px">${d.lines.map(lineRow).join('')}</div><form class="box" data-f="addline">${ic('plus')}<label class="vh" for="la">Add an ingredient</label><input id="la" autocomplete="off" enterkeyhint="done" placeholder="Add one, like 2 tbsp olive oil"></form>
+  <h2>Ingredients</h2>${d.scan ? `<p class="sm mut">Big Dill found ${d.lines.length}. Check each one against the page, then add any it missed.</p>` : ''}<div class="col" style="gap:8px">${d.lines.map(lineRow).join('')}</div><form class="box" data-f="addline">${ic('plus')}<label class="vh" for="la">Add an ingredient</label><input id="la" autocomplete="off" enterkeyhint="done" placeholder="Add one, like 2 tbsp olive oil"></form>
   <div id="dsum" class="col"></div>
   <h2>Steps</h2><label class="fld"><span class="vh">Steps</span><textarea data-d="steps" rows="${Math.max(5, Math.min(16, d.steps.split('\n').length + Math.round(d.steps.length / 38)))}" placeholder="One step on each line">${esc(d.steps)}</textarea></label>
-  <button class="big" data-a="savemine">Save recipe</button>${d.id ? `<button class="big lt" data-a="delmine">${ic('trash', 20)}Delete recipe</button>` : ''}</main>`;
+  ${d.scan ? `<button class="big yel" data-a="nextpage">${ic('cam', 22)}Scan the next page</button>` : ''}<button class="big" data-a="savemine">Save recipe</button>${d.id ? `<button class="big lt" data-a="delmine">${ic('trash', 20)}Delete recipe</button>` : ''}</main>`;
 }
 function drawSum() {
   const el = $('#dsum'), d = db.draft; if (!el || !base) return; const n = +d.n, left = d.lines.filter(l => SAY[M.state(base, l)]).length; if (!d.lines.length) { el.innerHTML = ''; return; }
   const r = M.build(base, { ...d, id: 'x', n: n > 0 ? n : 1, steps: [] }), fact = (t, k, c) => `<div style="background:var(--${c})"><b>${show(k, r.per[k])}${r.gap.includes(k) ? '+' : ''}${k === 'cal' ? '' : ' g'}</b>${t}</div>`;
-  el.innerHTML = `<h2>${n > 0 ? 'For 1 serving' : 'For the whole recipe'}</h2><div class="facts">${fact('Calories', 'cal', 'y')}${fact('Protein', 'p', 'b')}${fact('Carbs', 'c', 'r')}${fact('Fat', 'f', 'p')}</div>${left ? `<p class="note warn">${left} ingredient${left === 1 ? ' needs' : 's need'} a look. Tap the yellow label${left === 1 ? '' : 's'}.</p>` : ''}${n > 0 && d.said ? `<p class="sm mut">The post says ${n0(d.said)} calories.</p>` : ''}`;
+  el.innerHTML = `<h2>${n > 0 ? 'For 1 serving' : 'For the whole recipe'}</h2><div class="facts">${fact('Calories', 'cal', 'y')}${fact('Protein', 'p', 'b')}${fact('Carbs', 'c', 'r')}${fact('Fat', 'f', 'p')}</div>${left ? `<p class="note warn">${left} ingredient${left === 1 ? ' needs' : 's need'} a look. Tap the yellow label${left === 1 ? '' : 's'}.</p>` : ''}${n > 0 && d.said ? `<p class="sm mut">The ${d.scan || d.src != null ? 'book' : 'post'} says ${n0(d.said)} calories.</p>` : ''}`;
 }
 const keep = () => { if (!save()) toast('This phone is out of space, so that wasn’t saved'); };
 function setDraft(d, msg) { const old = db.draft; db.draft = d; S.ln = null; if (msg && old && (old.lines?.length || old.text)) commit(msg, () => { db.draft = old; }); else keep(); }
@@ -440,9 +543,9 @@ const cur = () => db.draft.lines[S.ln], lineDone = () => { S.ln = null; keep(); 
 function saveMine() {
   const d = db.draft, link = d.link ? M.link(d.link) : ''; if (!d.t?.trim()) return toast('Give it a name first'); if (!(+d.n >= 1 && +d.n <= 60)) { $('#dn')?.focus(); return toast('How many does it serve? The nutrition depends on it.'); }
   if (!d.lines.length) return toast('Add at least one ingredient'); if (!d.m.length) return toast('Pick a meal it’s good for'); if (d.link && !link) return toast('That link doesn’t look right');
-  const lines = d.lines.map(({ wait, tried, ...l }) => l), id = d.id || 'my-' + Date.now().toString(36), r = { id, v: Date.now().toString(36), t: d.t.trim(), link, m: MEALS.map(x => x[0]).filter(m => d.m.includes(m)), min: +d.min > 0 ? Math.round(+d.min) : null, n: Math.round(+d.n), kids: !!d.kids, said: d.said || null, lines, steps: d.steps.split('\n').map(x => x.trim()).filter(Boolean) };
+  const lines = d.lines.map(({ wait, tried, img, ...l }) => l), id = d.id || 'my-' + Date.now().toString(36), r = { id, v: Date.now().toString(36), t: d.t.trim(), link, m: MEALS.map(x => x[0]).filter(m => d.m.includes(m)), min: +d.min > 0 ? Math.round(+d.min) : null, n: Math.round(+d.n), kids: !!d.kids, said: d.said || null, lines, steps: d.steps.split('\n').map(x => x.trim()).filter(Boolean), ...(d.book && bookOf(d.book) ? { book: d.book, page: String(d.page || '').trim(), ...(d.src != null ? { src: d.src } : {}) } : {}) };
   const old = structuredClone({ mine: db.mine, draft: d }); db.mine = d.id ? db.mine.map(x => x.id === id ? r : x) : [r, ...db.mine]; db.draft = null; if (!save()) { Object.assign(db, old); return toast('This phone is out of space, so that wasn’t saved'); }
-  navigator.storage?.persist?.(); remix(); S.rid = id; S.serves = onList(id)?.n || 0; if (d.id) history.back(); else { history.replaceState(null, '', '#recipe/' + id); route(); } toast('Saved to My recipes');
+  navigator.storage?.persist?.(); remix(); S.rid = id; S.serves = onList(id)?.n || 0; if (d.id) history.back(); else { history.replaceState(null, '', '#recipe/' + id); route(); } toast(`Saved to ${r.book ? bookOf(r.book).t : 'My recipes'}`);
 }
 
 // ---- Kitchen
@@ -452,11 +555,11 @@ const CHIP = { Produce: 'var(--l)', 'Meat and fish': '#FFB39E', 'Dairy and eggs'
 function setKit(kit, msg) { const old = db.kit, y = scrollY; db.kit = [...new Set(kit)]; commit(msg, () => db.kit = old); draw(); scrollTo(0, y); }
 function kitchen() {
   if (!book) return `<header class="r"><h1>What have you got?</h1></header><main>${waitBook()}</main>`;
-  const dry = k => ['Pantry', 'Spices'].includes(book.ing[k].a), kit = [...db.kit].filter(k => book.ing[k]).reverse().sort((x, y) => dry(x) - dry(y)), few = S.kall ? kit : kit.slice(0, 12), chip = k => `<button class="pill chip" style="background:${CHIP[book.ing[k].a]}" data-a="unhave" data-k="${k}" aria-label="Remove ${esc(nameOf(k))}">${esc(nameOf(k).split(',')[0])}${ic('x', 16)}</button>`;
+  const dry = k => ['Pantry', 'Spices'].includes(book.ing[k].a), kit = [...db.kit].filter(k => book.ing[k]).reverse().sort((x, y) => dry(x) - dry(y)), few = S.kall ? kit : kit.slice(0, 12), chip = k => `<button class="pill chip" style="background:${CHIP[book.ing[k].a]}" data-a="unhave" data-k="${k}" aria-label="Used up ${esc(nameOf(k))}">${esc(nameOf(k).split(',')[0])}${ic('x', 16)}</button>`;
   return `<header class="r"><h1>What have you got?</h1><form class="box" style="margin:14px 0 12px" data-f="kitchen">${ic('plus')}<label class="vh" for="kq">Add an ingredient</label><input id="kq" enterkeyhint="done" autocomplete="off" autocapitalize="off" placeholder="Type or say an ingredient"><button type="button" class="rnd" id="mic" data-a="mic" aria-label="Say it">${ic('mic')}</button></form>
   <div id="ks" class="chips"></div><div class="chips">${few.map(chip).join('')}${kit.length > 12 ? `<button class="pill dark chip" data-a="kall">${S.kall ? 'Show fewer' : `Show all ${kit.length}`}</button>` : ''}</div>
   <button class="big yel" style="margin-top:12px" data-a="stock">${ic('check', 20, 3)}Check off what you have</button></header>
-  <main><div class="tags" role="group" aria-label="Show">${[['all', 'All'], ['meals', 'Meals'], ['snacks', 'Snacks'], ['quick', 'Quick']].map(([k, t]) => `<button class="pill" data-a="kshow" data-k="${k}" aria-pressed="${S.kshow === k}">${t}</button>`).join('')}</div>${kitchenIdeas()}</main>`;
+  <main>${book.recipes.length ? `<div class="tags" role="group" aria-label="Show">${[['all', 'All'], ['meals', 'Meals'], ['snacks', 'Snacks'], ['quick', 'Quick']].map(([k, t]) => `<button class="pill" data-a="kshow" data-k="${k}" aria-pressed="${S.kshow === k}">${t}</button>`).join('')}</div>${kitchenIdeas()}` : '<p>Add recipes to your cookbooks, and Big Dill shows which ones you can make with what you have.</p><button class="big yel" data-a="tab" data-v="meals">Open cookbooks</button>'}</main>`;
 }
 function kitchenIdeas() {
   const a = avoid(), x = K.ideas(book, db.kit, { show: S.kshow, avoid: a });
@@ -466,6 +569,12 @@ function kitchenIdeas() {
   return (part('Ready to make', x.ready, 'var(--g)', most) + part('Almost there', x.almost, 'var(--y)', most) + part('A good start', start, 'var(--b)', 8) || `<p>${db.kit.length > 2 ? 'Nothing matches yet. Add a few more things, like meat, vegetables or eggs.' : 'Add what’s in your fridge and pantry, and see what you can make.'}</p>`) +
     (Math.max(x.ready.length, x.almost.length) > most ? '<button class="big lt" data-a="kmore">Show more</button>' : '') + (x.hid ? `<p class="sm mut">${x.hid} more ${x.hid === 1 ? 'recipe is' : 'recipes are'} hidden by your allergy filter.</p>` : '') + (x.ready.length ? '<p class="sm mut">Big Dill knows what you have, not how much, so check the amounts before you start.</p>' : '');
 }
+/** Takes something out of the Kitchen, and puts it on the list if it should be bought again. */
+function usedUp(k, buy) {
+  const old = structuredClone({ kit: db.kit, list: db.list }), y = scrollY; db.kit = db.kit.filter(x => x !== k); db.list.again = [...(db.list.again || []).filter(x => x !== k), ...(buy ? [k] : [])]; if (buy) forget(k);
+  commit(buy ? `${nameOf(k).split(',')[0]} is on your shopping list` : `Removed ${low(k)}`, () => { Object.assign(db, old); }); draw(); scrollTo(0, y);
+}
+const forget = k => { if (db.list.sent) delete db.list.sent[k]; }; // so Walmart offers it again
 function drawKs() { const q = $('#kq').value; $('#ks').innerHTML = K.suggest(book, q, db.kit).map(k => `<button class="pill dark chip" data-a="have" data-k="${k}">${ic('plus', 16, 3)}${esc(nameOf(k))}</button>`).join(''); }
 function hear(text, typed) {
   const { keys, left } = K.parse(book, text), add = keys.filter(k => !db.kit.includes(k)), miss = left.length ? `No match for ${R.list(left.map(w => `“${w}”`))}` : '';
@@ -482,28 +591,28 @@ function stock() {
 const onList = id => db.list.meals.find(m => m.id === id);
 function setList(f, msg) { const old = structuredClone({ list: db.list, kit: db.kit }), y = scrollY; f(db.list); commit(msg, msg && (() => Object.assign(db, old))); draw(); scrollTo(0, y); }
 const things = n => `${n} thing${n === 1 ? '' : 's'}`;
-const toBuy = () => { const all = K.shopping(book, db.list.meals); return { need: all.filter(x => !db.kit.includes(x.k)), have: all.filter(x => db.kit.includes(x.k)), own: db.list.own.filter(x => !x.got), got: db.list.own.filter(x => x.got) }; };
+const toBuy = () => { const all = K.shopping(book, db.list.meals, db.list.again); return { need: all.filter(x => !db.kit.includes(x.k)), have: all.filter(x => db.kit.includes(x.k)), own: db.list.own.filter(x => !x.got), got: db.list.own.filter(x => x.got) }; };
 function shop() {
   if (!book) return `<header><h1>Shopping list</h1></header><main>${waitBook()}</main>`;
   const ms = db.list.meals.map(m => ({ ...m, r: book.recipes.find(r => r.id === m.id) })).filter(m => m.r), { need, have, own, got } = toBuy(), n = need.length + own.length;
   const li = (id, name, qty, on, a, hint = '') => `<label class="item ${on ? '' : 'off'}"><input type="checkbox" ${on ? 'checked' : ''} data-c="${a}" data-id="${esc(id)}"><span class="grow"><span class="b7">${esc(name)}</span>${hint ? `<span class="sm" style="display:block">${esc(hint)}</span>` : ''}</span><span class="qt">${esc(qty)}</span></label>`;
   const grp = (t, c, l) => l ? `<section class="aisle" style="background:${c}"><h2>${t}</h2>${l}</section>` : '';
-  return `<header><h1>Shopping list</h1><p class="b7" style="margin-top:3px">${ms.length ? `${n ? things(n) : 'Nothing'} to buy for ${ms.length} meal${ms.length === 1 ? '' : 's'}` : n ? things(n) + ' to buy' : 'Pick some meals to get started'}</p>
+  return `<header><h1>Shopping list</h1><p class="b7" style="margin-top:3px">${ms.length ? db.list.again?.length ? `${n ? things(n) : 'Nothing'} to buy` : `${n ? things(n) : 'Nothing'} to buy for ${ms.length} meal${ms.length === 1 ? '' : 's'}` : n ? things(n) + ' to buy' : 'Pick some meals to get started'}</p>
   ${ms.length ? `<div class="tags" style="margin-top:12px;gap:10px">${ms.map(m => `<div class="lm"><button data-a="recipe" data-id="${m.id}">${pic(m.r.pic, 76, art)}<span class="sm b8 nm">${esc(m.r.t)}</span><span class="sm">Serves ${m.n}</span></button><button class="rnd" data-a="unlist" data-id="${m.id}" aria-label="Take ${esc(m.r.t)} off the list">${ic('x', 18, 3)}</button></div>`).join('')}</div>` : ''}</header>
   <main><form class="box" data-f="own">${ic('plus')}<label class="vh" for="lq">Add something else</label><input id="lq" enterkeyhint="done" autocomplete="off" maxlength="60" placeholder="Add anything else"></form>
-  ${ms.length ? '' : '<p>Open a recipe and tap “Add to list”. Everything it needs shows up here, added together.</p><button class="big yel" data-a="tab" data-v="meals">Find meals</button>'}
+  ${ms.length || need.length ? '' : '<p>Open a recipe and tap “Add to list”. Everything it needs shows up here, added together.</p><button class="big yel" data-a="tab" data-v="meals">Open cookbooks</button>'}
   ${need.length ? '<p class="sm mut">Untick what you already have or pick up. It goes into your Kitchen.</p>' : ''}
-  ${K.AISLES.map(([a, c]) => grp(a, c, need.filter(x => x.a === a).map(x => { const s = K.standIn(x.k, db.kit); return li(x.k, x.n, x.qty, true, 'k', s ? `Or use your ${low(s)}` : ''); }).join('') + (a === 'Other' ? own.map(x => li(x.id, x.t, '', true, 'o')).join('') : ''))).join('')}
+  ${K.AISLES.map(([a, c]) => grp(a, c, need.filter(x => x.a === a).map(x => { const s = K.standIn(x.k, db.kit); return li(x.k, x.n, x.qty, true, 'k', s ? `Or use your ${low(s)}` : x.from.length ? '' : 'Used up'); }).join('') + (a === 'Other' ? own.map(x => li(x.id, x.t, '', true, 'o')).join('') : ''))).join('')}
   ${n ? `<div class="row"><button class="big lt" data-a="sendlist">Send list</button><button class="big lt" data-a="bought">I got it all</button></div><button class="big yel" data-a="walmart">${ic('cart')}Shop ${n} item${n === 1 ? '' : 's'} at Walmart</button>` : ''}
   ${grp('Already have', '#fff', have.map(x => li(x.k, x.n, x.qty, false, 'k')).join('') + got.map(x => li(x.id, x.t, '', false, 'o')).join(''))}
-  ${ms.length || own.length || got.length ? '<button class="big lt" data-a="newlist">Start a new list</button>' : ''}</main>`;
+  ${ms.length || own.length || got.length || need.length || have.length ? '<button class="big lt" data-a="newlist">Start a new list</button>' : ''}</main>`;
 }
 // ---- Walmart: pick a product once per item, then fill the cart in one tap
 const ownKey = t => 'own:' + t.toLowerCase().trim();
 function wmItems() {
   const { need, own } = toBuy(), L = db.list;
   return [...need.map(x => ({ ...x, ing: book.ing[x.k] })), ...own.map(x => ({ k: ownKey(x.t), n: x.t, qty: '' }))].filter((x, i, a) => a.findIndex(y => y.k === x.k) === i).map(x => {
-    const p = db.wm.items[x.k], auto = p && x.ing ? W.packs(x.g, W.packGrams(p.name, x.ing)) : null; return { ...x, p, auto, q: L.q?.[x.k] || auto || 1, sent: !!p && L.sent?.[x.k] === p.id };
+    const p = db.wm.items[x.k], auto = p && x.ing && x.g ? W.packs(x.g, W.packGrams(p.name, x.ing)) : null; return { ...x, p, auto, q: L.q?.[x.k] || auto || 1, sent: !!p && L.sent?.[x.k] === p.id };
   });
 }
 function walmart() {
@@ -512,7 +621,7 @@ function walmart() {
   if (got) return `<header class="b">${top('Which item is this?', 'wmskip')}<p class="b7" style="margin-top:10px">${esc(got.name)}</p></header><main>${all.length ? [...find, ...all.filter(x => x.p)].map(x => `<button class="res" data-a="wmis" data-k="${esc(x.k)}"><span class="grow"><span class="b8">${esc(x.n)}</span>${x.p ? `<span class="sm" style="display:block">Now: ${esc(x.p.name)}</span>` : ''}</span>${esc(x.qty)}</button>`).join('') : '<p>Your shopping list is empty, so there’s nothing to match this to.</p>'}<button class="big lt" data-a="wmskip">Skip this one</button></main>`;
   const need = x => x.qty ? `Need ${esc(x.qty)}` : '';
   const card = x => `<div class="card wm"><div class="row"><span class="grow"><h3>${esc(x.n)}</h3><button class="sm lk" data-a="wmpage" data-id="${x.p.id}">${esc(x.p.name)}</button></span><button class="pill lt" data-a="wmfind" data-k="${esc(x.k)}">Change</button></div>
-    <div class="row"><span class="sm b7 grow">${need(x)}${x.ing && !x.auto && !db.list.q?.[x.k] ? `${x.qty ? '. ' : ''}Check how many` : ''}</span><button class="rnd lt" data-a="wmq" data-k="${esc(x.k)}" data-n="-1" aria-label="Fewer">${ic('minus')}</button><b class="d" style="font-size:20px;min-width:26px;text-align:center">${x.q}</b><button class="rnd lt" data-a="wmq" data-k="${esc(x.k)}" data-n="1" aria-label="More">${ic('plus')}</button></div>${wait === x.k ? help(x) : ''}</div>`;
+    <div class="row"><span class="sm b7 grow">${need(x)}${x.ing && x.qty && !x.auto && !db.list.q?.[x.k] ? `${x.qty ? '. ' : ''}Check how many` : ''}</span><button class="rnd lt" data-a="wmq" data-k="${esc(x.k)}" data-n="-1" aria-label="Fewer">${ic('minus')}</button><b class="d" style="font-size:20px;min-width:26px;text-align:center">${x.q}</b><button class="rnd lt" data-a="wmq" data-k="${esc(x.k)}" data-n="1" aria-label="More">${ic('plus')}</button></div>${wait === x.k ? help(x) : ''}</div>`;
   const help = x => `<div class="note"><p>In Walmart, open the one you want, tap <b>Share</b>, then <b>Big Dill</b>. Or copy its link and paste it here.</p><form class="box" style="margin-top:10px" data-f="wmlink"><label class="vh" for="wl">Walmart product link</label><input id="wl" autocomplete="off" inputmode="url" placeholder="Paste link"><button class="pill dark">Save</button></form></div>`;
   return `<header class="b">${top('Shop at Walmart')}<p class="b7" style="margin-top:10px">${find.length ? 'Pick a product for each item. Big Dill remembers it for next time.' : all.length ? 'Every item has a product.' : 'Nothing left to buy.'}</p></header><main>
   ${S.asked ? `<div class="note col"><h3>Did everything land in your cart?</h3><div class="row"><button class="big" data-a="wmyes">Yes</button><button class="big yel" data-a="wmno">No</button></div></div>` : ''}
@@ -545,12 +654,18 @@ app.addEventListener('change', e => {
 
 // ---- actions
 const A = {
-  mine: () => { S.ys[S.view] = scrollY; go('mine'); }, newmine: () => { setDraft(null, 'Started a new recipe'); go('post'); }, resume: () => go(db.draft?.lines ? 'fix' : 'post'), dropdraft: () => { const old = db.draft; db.draft = null; commit('Thrown away', () => { db.draft = old; }); draw(); },
+  openbook: d => { S.ys[S.view] = scrollY; go('book/' + d.id); }, newbook: () => { S.ys[S.view] = scrollY; go('editbook'); }, editbook: d => go('editbook/' + d.id), importbook: importBook, stopimp: () => { if (S.imp) S.imp.go = false; }, delbook: delBook,
+  pickcat: d => { readBook(); S.bf.cat = S.bf.cat === d.t ? '' : d.t; redraw(); }, newcat: () => askCat('New category', '', t => { readBook(); S.bf.cat = t; redraw(); }), nocover: () => { readBook(); S.bf.pic = ''; redraw(); },
+  cat: ({ t }) => askCat('Change category', t, n => { const old = structuredClone({ books: db.books, cats: db.cats }); db.books.forEach(b => { if (b.cat === t) b.cat = n; }); db.cats = [...new Set(db.cats.map(c => c === t ? n : c))]; commit('Category renamed', () => Object.assign(db, old)); redraw(); }, [['Remove category', 'yel', () => { const old = structuredClone({ books: db.books, cats: db.cats }); db.books.forEach(b => { if (b.cat === t) b.cat = ''; }); db.cats = db.cats.filter(c => c !== t); commit('Category removed. The books are still here.', () => Object.assign(db, old)); redraw(); }]]),
+  coverpic: async () => { const [f] = await pick('image/*'); if (!f || !S.bf) return; let i; try { i = await createImageBitmap(f); } catch { return toast('That picture wouldn’t open. Try a JPG or a new photo.'); } const k = Math.max(240 / i.width, 320 / i.height), c = Object.assign(document.createElement('canvas'), { width: 240, height: 320 }), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(i, (240 - i.width * k) / 2, (320 - i.height * k) / 2, i.width * k, i.height * k); readBook(); S.bf.pic = c.toDataURL('image/webp', .7); redraw(); },
+  addfound: d => { const x = S.fl[d.i], b = S.bid, r = P.one(base, x.text.split('\n').filter(Boolean).map((t, i) => ({ t, col: 1, x0: 0, x1: 1, left: 0, right: 1, h: 1, y0: i * 10, y1: i * 10 + 1 }))); r.t = x.t; if (x.check) r.check = x.check; S.ys.book = scrollY; setDraft({ book: b, page: x.page || '', src: +d.i }, 'Started a new recipe'); addPage(r); go('fix'); lookUp(); }, morefound: () => { S.fm += 40; drawFl(); },
+  scanpage: d => { S.ys[S.view] = scrollY; setDraft({ book: d.id || '' }, 'Started a new recipe'); S.snap = null; go('snap'); }, nextpage: () => { S.snap = null; go('snap'); }, takepic: async () => nextPic(await pick('image/*', { cam: true })), choosepic: async () => nextPic(await pick('image/*', { many: true })), resnap: () => { S.snap = { q: [] }; draw(); }, readpic: readPic, turn: () => { const s = S.snap; Object.assign(s, { img: turned(s.img, 90), view: null, drawn: false, crop: [0, 0, 1, 1] }); redraw(); },
+  mine: () => { S.ys[S.view] = scrollY; go('mine'); }, newmine: d => { setDraft(d.id ? { book: d.id } : null, 'Started a new recipe'); go('post'); }, resume: () => { S.ys[S.view] = scrollY; go(db.draft?.lines ? 'fix' : 'post'); }, dropdraft: () => { const old = db.draft; db.draft = null; commit('Thrown away', () => { db.draft = old; }); draw(); },
   paste: async () => { try { const t = await navigator.clipboard.readText(); if (!t.trim()) return toast('Nothing copied yet'); const link = M.link(t), only = link && t.replace(/https?:\/\/\S+/g, '').trim().length < 20; if (only) $('#pl').value = link; else { $('#pt').value = t.trim(); if (link && !$('#pl').value) $('#pl').value = link; } db.draft = { ...db.draft, link: $('#pl').value, text: $('#pt').value }; keep(); } catch { toast('Hold your finger on the box and tap Paste'); } },
   editmine: () => { const r = db.mine.find(x => x.id === S.rid); if (!r) return; setDraft({ ...structuredClone(r), steps: r.steps.join('\n') }, db.draft?.id === r.id ? '' : 'Opened to change'); go('fix'); },
   dkids: () => { db.draft.kids = !db.draft.kids; keep(); redraw(); }, dmeal: d => { const x = db.draft; x.m = x.m.includes(d.m) ? x.m.filter(m => m !== d.m) : [...x.m, d.m]; keep(); redraw(); }, savemine: saveMine,
   delmine: () => { const id = db.draft.id, old = structuredClone({ mine: db.mine, saved: db.saved, list: db.list }); db.mine = db.mine.filter(r => r.id !== id); db.saved = db.saved.filter(x => x !== id); db.list.meals = db.list.meals.filter(m => m.id !== id); db.draft = null; remix(); history.replaceState(null, '', '#mine'); route(); commit('Recipe deleted', () => { Object.assign(db, old); remix(); }); },
-  ln: d => { S.ln = S.ln === +d.i ? null : +d.i; redraw(); }, lnyes: () => { delete cur().ask; lineDone(); }, lnskip: () => { const l = cur(); l.skip ? delete l.skip : l.skip = 1; lineDone(); }, lndel: () => { const i = S.ln, [l] = db.draft.lines.splice(i, 1), d = db.draft; lineDone(); toast('Removed', () => d.lines.splice(i, 0, l)); },
+  ln: d => { S.ln = S.ln === +d.i ? null : +d.i; redraw(); }, lnyes: () => { delete cur().ask; delete cur().chk; lineDone(); }, lnskip: () => { const l = cur(); l.skip ? delete l.skip : l.skip = 1; lineDone(); }, lndel: () => { const i = S.ln, [l] = db.draft.lines.splice(i, 1), d = db.draft; lineDone(); toast('Removed', () => d.lines.splice(i, 0, l)); },
   lnfood: d => { const l = cur(), x = S.lf[d.i]; for (const k of ['k', 'f', 'ask', 'skip', 'own', 'ck']) delete l[k]; if (x.k) l.k = x.k; else l.f = x.f; if (M.grams(base, l)) lineDone(); else { keep(); redraw(); $('#lg')?.focus(); } },
   back, tab: d => go(d.v), now: () => { S.day = dayKey(); draw(); }, day: d => { S.day = d.d; draw(); }, week: d => { S.day = shift(S.day, +d.n); draw(); },
   add: d => go('add', { meal: d.m || (S.view === 'meal' ? S.meal : guessMeal()), q: '', res: null, preset: null }), meal: d => go('meal', { meal: d.m }), close: () => home(),
@@ -562,16 +677,14 @@ const A = {
   log: logFood, del: () => { const undo = snap(S.day); db.log[S.day] = entries().filter(x => x.id !== S.edit.id); if (!db.log[S.day].length) delete db.log[S.day]; S.edit = S.food = null; home(); commit('Removed', undo); },
   water: d => { db.water[S.day] = Math.max(0, Math.min(40, (db.water[S.day] || 0) + +d.n)); commit(); const y = scrollY; draw(); scrollTo(0, y); },
   goal: () => { S.goalForm = null; go('goal'); }, gset: d => { readGoal(); S.goalForm[d.n] = d.v; const y = scrollY; draw(); scrollTo(0, y); }, savegoal: saveGoal,
-  rmeal: d => { S.rm = S.rm === d.m ? '' : d.m; S.more = 0; drawMeals(); }, rtag: d => { S.rt = S.rt.includes(d.k) ? S.rt.filter(x => x !== d.k) : [...S.rt, d.k]; S.more = 0; drawMeals(); },
-  saved: () => { S.saved = !S.saved; if (S.saved) { S.rm = ''; S.rt = []; S.rq = $('#rq').value = ''; } S.more = 0; $('#svd').setAttribute('aria-pressed', S.saved); drawMeals(); }, more: () => { S.more += 24; drawMeals(); }, rebook: () => { loadBook(); draw(); },
-  rclear: () => { Object.assign(S, { rq: '', rm: '', rt: [], saved: false, more: 0 }); draw(); },
+  more: () => { S.more += 24; drawMeals(); }, rebook: () => { loadBook(); draw(); },
   recipe: d => { S.ys[S.view] = scrollY; go('recipe/' + d.id); }, serves: d => { S.serves = Math.max(1, Math.min(24, S.serves + +d.n)); const y = scrollY; draw(); scrollTo(0, y); app.querySelector(`[data-a=serves][data-n="${d.n}"]`)?.focus({ preventScroll: true }); },
-  save: d => { const on = db.saved.includes(d.id); db.saved = on ? db.saved.filter(x => x !== d.id) : [d.id, ...db.saved]; commit(on ? 'Removed from saved' : 'Saved'); app.querySelector('[data-a=save]')?.setAttribute('aria-pressed', !on); },
-  logrecipe: () => { const r = book.recipes.find(x => x.id === S.rid), m = guessMeal(); S.meal = r.m.includes(S.rm) ? S.rm : r.m.includes(m) ? m : r.m[0]; S.preset = null; openFood(R.asFood(r)); },
-  allergies: () => { S.ys[S.view] = scrollY; go('allergies'); }, allergy: () => { if (!db.allergy.set) return A.allergies(); db.allergy.on = !db.allergy.on; commit(); const y = scrollY; draw(); scrollTo(0, y); },
+  save: d => { const on = db.saved.includes(d.id); db.saved = on ? db.saved.filter(x => x !== d.id) : [d.id, ...db.saved]; commit(on ? r0(d.id) ? 'Taken out of My recipes' : 'No longer a favorite' : 'Favorites come first'); app.querySelector('[data-a=save]')?.setAttribute('aria-pressed', !on); },
+  logrecipe: () => { const r = book.recipes.find(x => x.id === S.rid), m = guessMeal(); S.meal = r.m.includes(m) ? m : r.m[0]; S.preset = null; openFood(R.asFood(r)); },
+  allergies: () => { readGoal(); S.ys[S.view] = scrollY; go('allergies'); }, allergy: () => { readGoal(); if (!db.allergy.set) return A.allergies(); db.allergy.on = !db.allergy.on; commit(); const y = scrollY; draw(); scrollTo(0, y); },
   allergen: d => { const a = db.allergy; a.set = Object.keys(R.ALLERGENS).filter(k => k === d.k ? !a.set.includes(k) : a.set.includes(k)).join(''); a.on = !!a.set; commit(); draw(); app.querySelector(`[data-k="${d.k}"]`)?.focus(); },
-  have: d => { setKit([...db.kit, d.k], `Added ${low(d.k)}`); $('#kq').focus(); }, unhave: d => setKit(db.kit.filter(k => k !== d.k), `Removed ${low(d.k)}`), kall: () => { S.kall = !S.kall; draw(); }, kshow: d => { S.kshow = d.k; S.more = 0; const y = scrollY; draw(); scrollTo(0, y); }, kmore: () => { S.more += 12; const y = scrollY; draw(); scrollTo(0, y); },
-  stock: () => { S.ys.kitchen = 0; go('stock'); }, stockset: d => { const on = db.kit.includes(d.k); db.kit = on ? db.kit.filter(k => k !== d.k) : [...db.kit, d.k]; commit(); app.querySelector(`[data-a=stockset][data-k="${d.k}"]`).setAttribute('aria-pressed', !on); }, basics: () => setKit([...K.BASICS.filter(k => book.ing[k]), ...db.kit], 'Added. Untap anything you don’t have'),
+  have: d => { setKit([...db.kit, d.k], `Added ${low(d.k)}`); $('#kq').focus(); }, unhave: d => sheet(`Used up your ${low(d.k)}?`, '', [['Add to shopping list', 'yel', () => { usedUp(d.k, true); }], ['Just remove it', 'lt', () => { usedUp(d.k); }], ['Keep it', 'lt']]), kall: () => { S.kall = !S.kall; draw(); }, kshow: d => { S.kshow = d.k; S.more = 0; const y = scrollY; draw(); scrollTo(0, y); }, kmore: () => { S.more += 12; const y = scrollY; draw(); scrollTo(0, y); },
+  stock: () => { S.ys.kitchen = 0; go('stock'); }, stockset: d => { const on = db.kit.includes(d.k); db.kit = on ? db.kit.filter(k => k !== d.k) : [...db.kit, d.k]; if (on) db.list.again = (db.list.again || []).filter(k => k !== d.k); commit(on ? `Removed ${low(d.k)}` : '', on && (() => { db.list.again = [...(db.list.again || []), d.k]; forget(d.k); }), 'Add to list'); app.querySelector(`[data-a=stockset][data-k="${d.k}"]`).setAttribute('aria-pressed', !on); }, basics: () => setKit([...K.BASICS.filter(k => book.ing[k]), ...db.kit], 'Added. Untap anything you don’t have'),
   tolist: () => { const id = S.rid, was = onList(id), n = S.serves; setList(l => { l.meals = was?.n === n ? l.meals.filter(m => m.id !== id) : was ? l.meals.map(m => m.id === id ? { id, n } : m) : [...l.meals, { id, n }]; }, was?.n === n ? 'Taken off your list' : was ? 'List updated' : 'Added to your list'); },
   unlist: d => setList(l => { l.meals = l.meals.filter(m => m.id !== d.id); }, 'Taken off your list'),
   bought: () => { const { need, own } = toBuy(); setList(l => { db.kit = [...new Set([...db.kit, ...need.map(x => x.k)])]; own.forEach(x => x.got = true); }, need.length ? 'Put away in your Kitchen' : 'All done'); },
@@ -588,15 +701,16 @@ const A = {
     try { if (navigator.share) await navigator.share({ title: 'Shopping list', text }); else { await navigator.clipboard.writeText(text); toast('List copied'); } } catch (e) { if (e.name !== 'AbortError') toast('Couldn’t send the list'); }
   },
   weight: () => go('weight'), delw: d => { const v = db.weights[d.d]; delete db.weights[d.d]; commit('Removed', () => db.weights[d.d] = v); draw(); },
-  backup: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([backup()], { type: 'application/json' })); a.download = `big-dill-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Backup saved to your downloads'); },
-  restore: () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const old = backup(); restore(await i.files[0].text()); remix(); S.goalForm = null; home(); toast('Backup loaded', () => { restore(old); remix(); }); } catch (e) { toast(e.message === 'no room on this phone' ? 'There’s no room on this phone for that backup' : 'That file isn’t a Big Dill backup'); } }; i.click(); }
+  backup: async () => { const fl = {}; for (const b of db.books) if (b.file) { const x = await shelfFile.get(b.id).catch(() => null); if (x) fl[b.id] = x; } const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([backup(fl)], { type: 'application/json' })); a.download = `big-dill-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Backup saved to your downloads'); },
+  restore: () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const old = backup(); const fl = restore(await i.files[0].text()); for (const [k, v] of Object.entries(fl)) await shelfFile.set(k, v); S.fid = ''; remix(); S.goalForm = null; home(); toast('Backup loaded', () => { restore(old); remix(); }); } catch (e) { toast(e.message === 'no room on this phone' ? 'There’s no room on this phone for that backup' : 'That file isn’t a Big Dill backup'); } }; i.click(); }
 };
 app.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (WEB.has(b.dataset.a) && !navigator.onLine) return toast('You’re offline. Walmart needs the internet.'); A[b.dataset.a](b.dataset); });
 app.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.dataset.f;
   if (f === 'recipes') $('#rq').blur();
   if (f === 'kitchen' && $('#kq').value.trim()) hear($('#kq').value, true);
-  if (f === 'post') { const l = $('#pl').value.trim(), link = M.link(l || $('#pt').value); if (l && !link) return toast('That link doesn’t look right. Fix it or clear it.'); if (!base) return toast('Still getting the food list. Try again in a moment.'); db.draft = { link, text: $('#pt').value }; readDraft(); }
+  if (f === 'post') { const l = $('#pl').value.trim(), link = M.link(l || $('#pt').value); if (l && !link) return toast('That link doesn’t look right. Fix it or clear it.'); if (!base) return toast('Still getting the food list. Try again in a moment.'); db.draft = { ...db.draft, link, text: $('#pt').value }; readDraft(); }
+  if (f === 'book') saveBook();
   if (f === 'addline' && $('#la').value.trim()) { for (const x of M.split(base, $('#la').value)) db.draft.lines.push(M.line(base, x)); S.ln = null; keep(); redraw(); lookUp(); $('#la').focus({ preventScroll: true }); }
   if (f === 'wmlink' && $('#wl').value.trim()) wmGot($('#wl').value);
   if (f === 'own') { const t = $('#lq').value.trim(); if (!t) return; setList(l => { l.own.push({ id: 'x' + Date.now().toString(36), t, got: false }); }); $('#lq').focus(); }

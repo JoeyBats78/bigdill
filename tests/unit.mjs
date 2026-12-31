@@ -164,3 +164,24 @@ test('own recipes: only safe web links', () => {
   a.equal(M.link('see https://www.instagram.com/reel/ABC/?igsh=MT&utm_source=x'), 'https://www.instagram.com/reel/ABC/'); a.equal(M.link('javascript:alert(1)'), ''); a.equal(M.link('https://u:p@evil.com/x'), ''); a.equal(M.link('2.5 cups of milk'), ''); a.equal(M.site('https://vm.tiktok.com/x'), 'TikTok');
 });
 test('own recipes: a damaged one never breaks the book', () => { const w = console.warn; console.warn = () => {}; const b = M.merge(mb, [{ id: 'my-bad' }]); console.warn = w; a.equal(b.recipes.length, mb.recipes.length); });
+// ---- cookbook pages
+const Pg = await import('../js/pages.js'), Rd = await import('../js/amounts.js');
+// Lays text out like a page: [x, y, 'text', size]
+const page = l => l.map(([x, y, t, h = 20]) => { let at = x; return Pg.makeLine(t.split(' ').map(w => { const o = { t: w, x0: at, x1: at + w.length * h * .5, y0: y, y1: y + h, h }; at = o.x1 + h * .25; return o; })); });
+const read = l => Pg.one(mb, Pg.order(page(l))), ings = r => r.ing.map(i => i.t);
+test('pages: two columns, wrapped lines, steps', () => {
+  const r = read([[50, 20, 'Winter Lentil Stew', 40], [50, 80, 'SERVES 6'], [50, 130, 'Ingredients'], [400, 130, 'Method'], [50, 160, '1 tablespoon olive oil'], [400, 160, '1 Heat the oil and brown the sausage for'], [50, 190, '2 carrots, peeled and'], [400, 190, '8 minutes.'], [62, 214, 'sliced'], [400, 220, '2 Add 1 cup water and simmer until soft.'],
+    [50, 245, '⅛ teaspoon red pepper'], [62, 269, 'flakes'], [50, 300, 'Salt and pepper'], [50, 330, '6 cups low-sodium'], [62, 354, 'chicken broth'], [50, 385, '2 tbsp red wine vinegar'], [400, 250, '3 Stir in the vinegar.']]);
+  a.equal(r.t, 'Winter Lentil Stew'); a.deepEqual(r.info, ['SERVES 6']); a.deepEqual(ings(r), ['1 tablespoon olive oil', '2 carrots, peeled and sliced', '⅛ teaspoon red pepper flakes', 'Salt and pepper', '6 cups low-sodium chicken broth', '2 tbsp red wine vinegar']); a.deepEqual(r.steps, ['Heat the oil and brown the sausage for 8 minutes.', 'Add 1 cup water and simmer until soft.', 'Stir in the vinegar.']);
+});
+test('pages: what is and is not an ingredient', () => {
+  for (const t of ['½ cup sugar', '1 (14.5-ounce) can diced tomatoes', '2 large eggs', '12 ounces spaghetti', '? cup milk']) a.ok(Pg.isIng(mb, t), t);
+  for (const t of ['1 Heat the oven to 350°F', 'Serves 4', '45 minutes', '3 Add everything else, cover and roast for 3 hours.', '8 bananas, then stir in the sugar', '107', 'Cook in butter for 3 minutes a side.']) a.ok(!Pg.isIng(mb, t), t);
+});
+test('pages: a whole book, with a recipe over two pages and an index', () => {
+  const rec = (t, x) => page([[50, 20, t, 40], [50, 70, 'I love this one, and 2 cups of it is never enough for anyone.'], [50, 100, 'Serves 4'], [50, 130, '1 cup rice'], [50, 160, '2 cups milk'], ...x]);
+  const f = Pg.find(mb, [page([[50, 20, 'Introduction', 40], [50, 70, 'Cooking is a pleasure in the cold months of the year.']]), rec('Rice Pudding', [[50, 200, '1. Simmer the rice in the milk.']]), rec('Milk Rice', []), page([[50, 20, '1. Warm the milk.'], [50, 50, '2. Add the rice.']]), page([[50, 20, 'Index', 40], [50, 70, 'Milk Rice, 3'], [50, 100, 'Rice Pudding, 2']])].map(Pg.order));
+  a.deepEqual(f.map(r => [r.t, r.page, r.ing.length, r.steps.length]), [['Rice Pudding', 2, 2, 1], ['Milk Rice', 3, 2, 2]]); const back = M.readPost(mb, Pg.asText(f[0])); a.equal(back.n, 4); a.equal(back.lines.length, 2); a.equal(back.steps.length, 1);
+});
+test('serves beats makes, and an amount keeps its space', () => { a.equal(M.readPost(mb, 'Banana bread\nMakes 1 loaf, serves 10\n1 cup flour').n, 10); a.equal(M.readPost(mb, 'Cookies\nMakes 12\n1 cup flour').n, 12); a.equal(L('3½ pounds beef chuck').raw, '3 1/2 pounds beef chuck'); a.ok(Math.abs(L('3½ pounds beef chuck').q - 3.5) < .001); });
+test('used up: back on the list without an amount, and once only', () => { const l = K.shopping(mb, [], ['milk', 'gone']); a.equal(l.length, 1); a.equal(l[0].qty, ''); a.equal(l[0].k, 'milk'); });
