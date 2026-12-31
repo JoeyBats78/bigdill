@@ -136,3 +136,177 @@ espresso|Espresso|Coffee, espresso|Pantry||c=240,T=15,e=30|
 bakedbeans|Baked beans|Baked beans|Pantry|wy|c=260,can=454|x
 canolaspray|Cooking spray|Oil, PAM cooking spray, original|Pantry|y|e=0.3,t=4.5|
 water|Water|Water, tap|Pantry||c=237,T=14.8,t=4.9,e=240|
+# Cookbook foods, added 2026-12-31. Weights are USDA portions.
+corseed|Coriander seeds|Spices, coriander seed|Spices||T=5,t=1.8|
+cardamompod|Cardamom pods|Spices, cardamom|Spices||t=2,T=5.8|
+cuminseed|Cumin seeds|Spices, cumin seed|Spices||T=6,t=2.1|
+caraway|Caraway seeds|Spices, caraway seed|Spices||T=6.7,t=2.1|
+anise|Aniseed|Spices, anise seed|Spices||T=6.7,t=2.1|
+celeryseed|Celery seeds|Spices, celery seed|Spices||T=6.5,t=2|
+tarragon|Dried tarragon|Spices, tarragon, dried|Spices||t=0.6,T=1.8|
+marjoram|Dried marjoram|Spices, marjoram, dried|Spices||T=1.7,t=0.6|
+saffron|Saffron|Spices, saffron|Spices||T=2.1,t=0.7|
+mace|Ground mace|Spices, mace, ground|Spices||T=5.3,t=1.7|
+mustseed|Mustard seeds|Spices, mustard seed, ground|Spices||T=6.3,t=2|
+freshthyme|Fresh thyme|Thyme, fresh|Produce||t=0.8,T=2.4|
+freshrosemary|Fresh rosemary|Rosemary, fresh|Produce||T=1.7,t=0.7|
+chives|Chives|Chives, raw|Produce||T=3,t=1|
+redchile|Red chiles|Peppers, hot chili, red, raw|Produce||e=45,c=150|
+greenchile|Green chiles|Peppers, hot chili, green, raw|Produce||e=45,c=150|
+ancho|Dried ancho chiles|Peppers, ancho, dried|Spices||e=17|
+pasilla|Dried pasilla chiles|Peppers, pasilla, dried|Spices||e=7|
+driedchile|Dried red chiles|Peppers, hot chile, sun-dried|Spices||e=0.5,c=37|
+tamarind|Tamarind|Tamarinds, raw|Pantry||c=120,T=7.5|
+lemonzest|Lemon zest|Lemon peel, raw|Produce||T=6,t=2|
+orangezest|Orange zest|Orange peel, raw|Produce||T=6,t=2|
+celeriac|Celery root|Celeriac, raw|Produce||c=156|
+phyllo|Phyllo dough|Phyllo dough|Frozen|W|e=19|
+paneer|Paneer|Cheese, paneer|Dairy and eggs|M|c=246|
+farro|Farro|Spelt, uncooked|Pantry|W|c=174|
+semolina|Semolina|Semolina, enriched|Pantry|W|c=167|
+pearlonion|Pearl onions|Onions, frozen, whole, unprepared|Frozen||c=140|
+anchovy|Anchovies|Fish, anchovy, european, canned in oil, drained solids|Pantry|F|e=4,can=45|x
+piecrust|Pie crust|Pie crust, refrigerated, regular, unbaked|Dairy and eggs|Wm|e=229|
+rawcran|Fresh cranberries|Cranberries, raw|Produce||c=100|
+bitterchoc|Bittersweet chocolate|Chocolate, dark, 60-69% cacao solids|Pantry|my||
+bakingchoc|Unsweetened chocolate|Baking chocolate, unsweetened, squares|Pantry|my|c=132|
+rawsugar|Turbinado sugar|Sugar, turbinado|Pantry||c=202,t=4.6|
+cookingwine|Shaoxing or cooking wine|Alcoholic beverage, wine, cooking|Pantry|w|t=4.9,T=14.7,c=232|
+sake|Sake|Alcoholic beverage, rice (sake)|Pantry||T=14.6,c=233|
+sherry|Dry sherry|Alcoholic beverage, wine, dessert, dry|Pantry||T=14.8,c=236|
+brandy|Brandy|Brandy|Pantry||T=14,c=224|
+rum|Rum|Rum|Pantry||T=14,c=224|
+vodka|Vodka|Vodka|Pantry||T=14,c=224|
+nori|Nori|Seaweed, dried|Pantry||c=15,e=2.6|
+wakame|Wakame|Seaweed, wakame, raw|Pantry||T=5,c=80|
+lemongrass|Lemongrass|Lemon grass (citronella), raw|Produce||c=67,T=4.8|
+masa|Masa harina|Corn flour, masa, enriched, white|Pantry||c=114|
+gveal|Ground veal|Veal, ground, raw|Meat and fish|||x
+duckleg|Duck, with skin|Duck, domesticated, meat and skin, raw|Meat and fish|||x
+duckbreast|Duck breast, skinless|Duck, wild, breast, meat only, raw|Meat and fish||e=166|x
+lambshould|Lamb shoulder|Lamb, shoulder, arm, separable lean and fat, trimmed to 1/8" fat, choice, raw|Meat and fish|||x
+lambleg|Leg of lamb|Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/8" fat, choice, raw|Meat and fish|||x
+lambchop|Lamb chops|Lamb, loin, separable lean and fat, trimmed to 1/8" fat, choice, raw|Meat and fish|||x
+mussels|Mussels|Mollusks, mussel, blue, raw|Meat and fish|S|c=150|x
+rawclams|Fresh clams|Mollusks, clam, mixed species, raw|Meat and fish|S|c=227|x
+oysters|Fresh oysters|Oysters, raw|Meat and fish|S|c=225,e=15|x
+squid|Squid|Mollusks, squid, mixed species, raw|Meat and fish|S||x
+octopus|Octopus|Mollusks, octopus, common, raw|Meat and fish|S||x
+halibut|Halibut fillets|Fish, halibut, Atlantic and Pacific, raw|Meat and fish|F|e=170|x
+haddock|Haddock fillets|Fish, haddock, raw|Meat and fish|F|e=193|x
+snapper|Snapper fillets|Fish, snapper, mixed species, raw|Meat and fish|F|e=170|x
+seabass|Sea bass fillets|Fish, sea bass, mixed species, raw|Meat and fish|F|e=129|x
+catfish|Catfish fillets|Fish, catfish, channel, farmed, raw|Meat and fish|F|e=159|x
+swordfish|Swordfish steaks|Fish, swordfish, raw|Meat and fish|F|e=170|x
+freshtuna|Tuna steaks|Fish, tuna, fresh, yellowfin, raw|Meat and fish|F|e=170|x
+mackerel|Mackerel|Fish, mackerel, Atlantic, raw|Meat and fish|F|e=112|x
+smokedsalmon|Smoked salmon|Fish, salmon, chinook, smoked|Meat and fish|F|c=136|x
+freshcorn|Fresh corn|Corn, sweet, yellow, raw|Produce||c=145,e=102|
+rutabaga|Rutabaga|Rutabagas, raw|Produce||c=140,e=386|
+turnip|Turnips|Turnips, raw|Produce||c=130,e=122|
+radicchio|Radicchio|Radicchio, raw|Produce||c=40|
+endive|Escarole or curly endive|Endive, raw|Produce||c=50,e=513|
+belgian|Belgian endive|Chicory, witloof, raw|Produce||e=53,c=90|
+rapini|Broccoli rabe|Broccoli raab, raw|Produce||c=40|
+watercress|Watercress|Watercress, raw|Produce||c=34|
+freshbeets|Beets|Beets, raw|Produce||c=136,e=82|
+kohlrabi|Kohlrabi|Kohlrabi, raw|Produce||c=135|
+jicama|Jicama|Yambean (jicama), raw|Produce||c=130,e=659|
+cassava|Cassava|Cassava, raw|Produce||c=206,e=408|
+plantain|Plantains|Plantains, yellow, raw|Produce||e=270,c=148|
+nopales|Nopales|Nopales, raw|Produce||c=86|
+chayote|Chayote|Chayote, fruit, raw|Produce||c=132,e=203|
+mustgreens|Mustard greens|Mustard greens, raw|Produce||c=56|
+turnipgreens|Turnip greens|Turnip greens, raw|Produce||c=55|
+sunchoke|Jerusalem artichokes|Jerusalem-artichokes, raw|Produce||c=150|
+freshartichoke|Artichokes|Artichokes, (globe or french), raw|Produce||e=128|
+spagsquash|Spaghetti squash|Squash, winter, spaghetti, raw|Produce||c=101|
+freshpump|Fresh pumpkin|Pumpkin, raw|Produce||c=116|
+roastpepper|Roasted red peppers, jarred|Peppers, sweet, red, canned, solids and liquids|Pantry||c=140|
+oilsundried|Sun-dried tomatoes in oil|Tomatoes, sun-dried, packed in oil, drained|Pantry||c=110,e=3|
+fava|Fava beans|Beans, fava, in pod, raw|Produce||c=126,e=6.1|
+freshpeas|Fresh peas|Peas, green, raw|Produce||c=145|
+drychickpeas|Dried chickpeas|Chickpeas (garbanzo beans, bengal gram), mature seeds, raw|Pantry||c=200,T=12.5|
+dryblack|Dried black beans|Beans, black, mature seeds, raw|Pantry||c=194,T=12.1|
+drywhite|Dried white beans|Beans, white, mature seeds, raw|Pantry||c=202,T=12.6|
+drykidney|Dried kidney beans|Beans, kidney, all types, mature seeds, raw|Pantry||c=184|
+limas|Lima beans|Lima beans, immature seeds, frozen, baby, unprepared|Frozen||c=164|
+mung|Mung beans|Mung beans, mature seeds, raw|Pantry||c=207,T=13|
+blackeyed|Black-eyed peas|Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw|Pantry||c=167,T=10.5|
+almondpaste|Almond paste|Nuts, almond paste|Pantry|T|c=227|
+figs|Fresh figs|Figs, raw|Produce||e=50|
+dryfigs|Dried figs|Figs, dried, uncooked|Pantry||c=149,e=8.4|
+prunes|Prunes|Plums, dried (prunes), uncooked|Pantry||c=174,e=9.5|
+currants|Currants|Currants, zante, dried|Pantry||c=144|
+goldraisins|Golden raisins|Raisins, golden, seedless|Pantry||c=165|
+chestnuts|Chestnuts|Nuts, chestnuts, european, roasted|Pantry||c=143,e=8.4|
+persimmon|Persimmons|Persimmons, japanese, raw|Produce||e=168|
+papaya|Papaya|Papayas, raw|Produce||c=145,e=157|
+passionfruit|Passion fruit|Passion-fruit, (granadilla), purple, raw|Produce||c=236,e=18|
+rhubarb|Rhubarb|Rhubarb, raw|Produce||c=122|
+blackberries|Blackberries|Blackberries, raw|Produce||c=150,e=5|
+freshmango|Mangoes|Mangos, raw|Produce||c=165,e=336|
+honeydew|Honeydew|Melons, honeydew, raw|Produce||c=170,e=1000|
+apricot|Fresh apricots|Apricots, raw|Produce||c=155,e=35|
+limejuice|Lime juice|Lime juice, raw|Produce||c=242,T=15.4,t=5.1,e=44|
+lemonjuice|Lemon juice|Lemon juice, raw|Produce||c=244,T=15.2,t=5.1,e=48|
+distvin|White vinegar|Vinegar, distilled|Pantry||c=238,T=14.9,t=5|
+goldsyrup|Golden or cane syrup|Syrup, Cane|Pantry||T=21|
+chocsyrup|Chocolate syrup|Chocolate syrup|Pantry||c=320,T=20|
+besan|Chickpea flour|Chickpea flour (besan)|Pantry||c=92|
+riceflour|Rice flour|Rice flour, white, unenriched|Pantry||c=158|
+ryeflour|Rye flour|Rye flour, medium|Pantry|W|c=102|
+buckwheat|Buckwheat flour|Buckwheat flour, whole-groat|Pantry||c=120|
+wheatgerm|Wheat germ|Wheat germ, crude|Pantry|W|c=115|
+cakeflour|Cake flour|Wheat flour, white, cake, enriched|Pantry|W|c=137|
+friedtofu|Fried tofu|Tofu, fried|Produce|Y|e=13|
+bamboo|Canned bamboo shoots|Bamboo shoots, canned, drained solids|Pantry||c=131|
+picklginger|Pickled ginger|Ginger root, pickled|Pantry||c=240|
+blackbeansauce|Black bean sauce|Black bean sauce|Pantry|Yw|T=16|
+chilisauce|Chili sauce|Tomato chili sauce|Pantry||T=17|
+somen|Somen noodles|Noodles, japanese, somen, dry|Pantry|W||
+brisket|Beef brisket|Beef, brisket, whole, separable lean and fat, trimmed to 1/8" fat, all grades, raw|Meat and fish|||x
+oxtail|Oxtail|Beef, oxtails|Meat and fish|||x
+tenderloin|Beef tenderloin|Beef, tenderloin, steak, separable lean only, trimmed to 1/8" fat, choice, raw|Meat and fish|||x
+spareribs|Pork spareribs|Pork, fresh, spareribs, separable lean and fat, raw|Meat and fish|||x
+babyback|Baby back ribs|Pork, fresh, backribs, separable lean and fat, raw|Meat and fish|||x
+hamhock|Ham hocks|Pork, ham hocks|Meat and fish||e=85|x
+bratwurst|Bratwurst|Bratwurst, pork, cooked|Meat and fish|mwy|e=85|x
+chxwhole|Whole chicken|Chicken, broilers or fryers, meat and skin, raw|Meat and fish||e=920|x
+turkeywhole|Whole turkey|Turkey, whole, meat and skin, raw|Meat and fish||e=5002|x
+chxliver|Chicken livers|Chicken, liver, all classes, raw|Meat and fish||e=44|x
+calfliver|Beef liver|Beef, variety meats and by-products, liver, raw|Meat and fish|||x
+venison|Venison|Game meat, deer, raw|Meat and fish|||x
+bison|Ground bison|Game meat , bison, ground, raw|Meat and fish||e=113|x
+fishstock|Fish stock|Soup, stock, fish, home-prepared|Pantry|F|c=233|x
+fontina|Fontina|Cheese, fontina|Dairy and eggs|M|c=132|
+romano|Romano|Cheese, romano|Dairy and eggs|M|c=100,T=5|
+camembert|Camembert|Cheese, camembert|Dairy and eggs|M|c=246|
+munster|Muenster|Cheese, muenster|Dairy and eggs|M|c=132|
+kefir|Kefir|Kefir, lowfat, plain, LIFEWAY|Dairy and eggs|M|c=243,e=971|
+margarine|Margarine|Margarine, regular, 80% fat, composite, stick, with salt|Dairy and eggs|my|c=227,T=14,t=4.7,e=5|
+stuffing|Bread stuffing cubes|Bread, stuffing, dry mix|Pantry|Wmy||
+croutons|Croutons|Croutons, seasoned|Pantry|Wm|c=40|
+croissant|Croissants|Croissants, butter|Bakery|WMe|e=57|
+challah|Challah|Bread, egg|Bakery|WE|e=40|
+ladyfinger|Ladyfingers|Cookies, ladyfingers, without lemon juice and rind|Pantry|WE|e=11|
+vanwafer|Vanilla wafers|Cookies, vanilla wafers, higher fat|Pantry|Wem|e=3.75|
+gingersnap|Gingersnaps|Cookies, gingersnaps|Pantry|W|e=7|
+matzo|Matzo|Crackers, matzo, plain|Pantry|W|e=28|
+tapioca|Tapioca|Tapioca, pearl, dry|Pantry||c=152|
+wildrice|Wild rice|Wild rice, raw|Pantry||c=160|
+millet|Millet|Millet, raw|Pantry||c=200|
+amaranth|Amaranth|Amaranth grain, uncooked|Pantry||c=193|
+sweetapple|Applesauce, sweetened|Applesauce, canned, sweetened, with salt|Pantry||c=255|
+jelly|Jelly|Jellies|Pantry||e=14|
+marmalade|Marmalade|Marmalade, orange|Pantry||c=320,T=20|
+sweetcoco|Sweetened shredded coconut|Nuts, coconut meat, dried (desiccated), sweetened, shredded|Pantry|t|c=93|
+driedmush|Dried mushrooms|Mushrooms, shiitake, dried|Pantry||e=3.6|
+lightcream|Light cream|Cream, fluid, light (coffee cream or table cream)|Dairy and eggs|M|c=240,T=15|
+instcoffee|Instant coffee or espresso|Beverages, coffee, instant, regular, powder|Pantry||t=1,T=3|
+liqueur|Liqueur|Liqueur|Pantry||T=17,c=272|
+frozwaffle|Frozen waffles|Waffles, plain, frozen, ready-to-heat|Frozen|WEM|e=35|
+drymilk|Dry milk powder, nonfat|Milk, dry, nonfat, regular, with added vitamin A and vitamin D|Pantry|M|c=120,T=7.5,t=2.5|
+wholedrymilk|Dry milk powder, whole|Milk, dry, whole, with added vitamin D|Pantry|M|c=128,T=8,t=2.7|
+legskin|Chicken legs, with skin|Chicken, broilers or fryers, leg, meat and skin, raw|Meat and fish||e=344|x
+eyeround|Eye of round|Beef, round, eye of round roast, boneless, separable lean and fat, trimmed to 0" fat, all grades, raw|Meat and fish||e=675|x

@@ -1,6 +1,6 @@
 // Everything the person logs, kept on this phone.
 const KEY = 'bigdill.v1';
-const blank = () => ({ v: 1, foods: {}, log: {}, weights: {}, water: {}, goal: null, recent: [], saved: [], allergy: { on: false, set: '' }, kit: ['salt', 'pepper'], list: { meals: [], own: [] }, wm: { items: {}, wait: '' }, mine: [], draft: null, books: [], cats: [] });
+const blank = () => ({ v: 1, foods: {}, log: {}, weights: {}, water: {}, goal: null, recent: [], saved: [], allergy: { on: false, set: '' }, kit: ['salt', 'pepper'], kown: [], at: {}, heard: '', list: { meals: [], own: [] }, wm: { items: {}, wait: '' }, mine: [], draft: null, books: [], cats: [] });
 export let db = read();
 function read() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return { ...blank(), ...d }; } catch {} return blank(); }
 export function reload() { db = read(); }
@@ -11,7 +11,7 @@ export const shift = (k, n) => { const d = toDate(k); d.setDate(d.getDate() + n)
 export const dayNo = k => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
 export function restore(text) {
   const d = JSON.parse(text);
-  if (!d || d.app !== 'big-dill' || !d.data || d.data.v !== 1 || typeof d.data.log !== 'object' || typeof d.data.foods !== 'object' || ['mine', 'books', 'cats'].some(k => d.data[k] && !Array.isArray(d.data[k]))) throw Error('not a Big Dill backup');
+  if (!d || d.app !== 'big-dill' || !d.data || d.data.v !== 1 || typeof d.data.log !== 'object' || typeof d.data.foods !== 'object' || ['mine', 'books', 'cats', 'kown'].some(k => d.data[k] && !Array.isArray(d.data[k]))) throw Error('not a Big Dill backup');
   for (const l of Object.values(d.data.log)) for (const e of l) if (!d.data.foods[e.k] || !(e.q > 0) || !(e.g > 0)) throw Error('damaged backup');
   const old = db; db = { ...blank(), ...d.data }; if (!save()) { db = old; save(); throw Error('no room on this phone'); }
   return d.found && typeof d.found === 'object' ? d.found : {};

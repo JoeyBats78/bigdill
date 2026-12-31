@@ -9,7 +9,8 @@ Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice
 - `js/nutrition.js`: calorie goal, macros, amounts, barcodes, speech. Pure functions.
 - `js/foods.worker.js`: food search and barcode lookup, over `data/*.gz`.
 - `js/recipes.js`: recipe search, allergies, kitchen amounts. `js/plates.js`: recipe pictures.
-- `js/kitchen.js`: what you have, what you can make with it, and the shopping list. An item is "already have" on the list exactly when it is in the Kitchen.
+- `js/kitchen.js`: what you have, what you can make with it, and the shopping list. An item is "already have" on the list exactly when it is in the Kitchen. Fridge, freezer and pantry places, and reading a spoken list (`hear`).
+- `js/staples.js`: everyday things that are not in the food list (paper towels, waffles) with where they go, and brand words to ignore in a spoken list.
 - `js/walmart.js`: Walmart product links and the add-to-cart link. Nothing is fetched from Walmart; the app only opens its pages.
 - `js/mine.js`: My recipes. Reads a pasted caption, matches each ingredient to a USDA food and adds it up. A line with no match or amount says so and is never guessed; totals with something missing show a +.
 - `js/reader.js`: reads photos, PDFs and EPUBs on the phone; nothing is uploaded. `js/amounts.js`: a small network for amounts, because Tesseract misreads fractions (made with `tools/amounts/`: `fonts.py`, `gen.py`, `train.py`, `export.py`). `js/pages.js`: turns the words on a page into title, ingredients and steps, and finds the recipes in a whole book. An amount the reader is unsure of is marked "Check this line", next to a picture of the printed line.
@@ -27,7 +28,7 @@ Written for this app in `recipes/*.txt`; `python3 tools/build_recipes.py -v` mak
 
 Kid friendly recipes are `recipes/kids.txt` plus the `KIDS` list in the builder, which stops on whole nuts, popcorn, hot spices, over 700 mg sodium or 12.5 g added sugar a serving. The toddler tips on each one (`toddler` in `js/recipes.js`) follow USDA and CDC choking advice for under 4, and the honey (under 1) and added sugar (under 2) rules.
 
-`recipes/more.txt` (more foods) and `recipes/names.txt` (everyday names for foods, so "soy sauce" means the regular kind) are only for recipes people add themselves.
+`recipes/more.txt` (more foods) and `recipes/names.txt` (everyday names for foods, so "soy sauce" means the regular kind) are for recipes people add and for the Kitchen. When a cookbook line turns yellow that should not, add its food or name there, and the line to `tests/fixtures/cookbook-lines.txt`.
 
 ## Calorie goal
 Mifflin-St Jeor resting energy × activity (1.2, 1.375, 1.55, 1.725), 3,500 calories a pound to set the pace, and a week-by-week forecast that lets burn fall with weight. Never plans below 1,200 (women) or 1,500 (men), more than 2 lb a week, a goal under BMI 18.5, or for anyone under 18. After two weeks of logs and weigh-ins, it blends in the burn they show.

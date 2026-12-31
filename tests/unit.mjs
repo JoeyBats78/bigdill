@@ -65,13 +65,16 @@ test('kitchen amounts', () => {
 // ---- kitchen and shopping
 import * as K from '../js/kitchen.js';
 const by = id => book.recipes.find(r => r.id === id);
-test('hears what is in the kitchen', () => {
-  const t = (s, keys, left = []) => a.deepEqual(K.parse(book, s), { keys: keys.split(' ').filter(Boolean), left }, s);
-  t('I have eggs, chicken and brown rice', 'egg chxbreast brownrice'); t('eggs chicken rice spinach garlic bread olive oil', 'egg chxbreast whiterice spinach garlic wwbread oliveoil');
-  t('peanut butter bananas milk and some oatmeal', 'pb banana milk oats'); t('chicken broth and sour cream in my fridge', 'chxbroth sourcream'); t('salt and pepper', 'salt pepper');
-  t('onion powder and unicorn meat', 'onionpow', ['unicorn']); t('curry powder, cherries, cherry tomatoes and a pork shoulder', 'curry cherries cherry porkshould'); t('salmon, canned salmon, bacon, turkey bacon, mushrooms and sugar', 'salmon cansalmon bacon turkeybacon mushroom sugar'); t('orange juice, oranges, rotisserie chicken, hot sauce', 'oj orange rotis hotsauce'); t('half and half, sweet corn, cream cheese and greens', 'halfhalf corn creamch greens'); t('polenta, ground lamb, coconut milk, green olives and basil', 'grits glamb coconutmilk greenolives basil'); t('half a dozen eggs and two cans of tuna', 'egg tuna'); t('', '');
-  for (const [k, v] of Object.entries(book.ing)) a.ok(K.parse(book, v.n.replace(/,/g, '')).keys.includes(k), v.n);
+test('hears what is in the kitchen', async () => {
+  const M = await import('../js/mine.js'), all = M.merge(book, [], new Set()), f = x => `${x.key ? x.k : x.t + (x.k ? '=' + x.k : '')}/${(x.p || (x.k ? K.place(all, x.k) : '?')).slice(0, 3)}`;
+  const t = (s, want) => a.equal(K.hear(all, s).map(f).join(', '), want, s);
+  t('I have eggs, chicken and brown rice', 'egg/fri, chxbreast/fri, brownrice/pan'); t('peanut butter bananas milk and some oatmeal', 'pb/pan, banana/pan, milk/fri, Oatmeal=oats/pan'); t('', ''); t('um let’s see we’ve got a dozen eggs', 'egg/fri');
+  t('in the freezer I have chicken nuggets frozen peas and two pounds of ground beef in the fridge milk and leftover pizza in the pantry spaghetti two cans of corn cheerios', 'Chicken nuggets/fre, peas/fre, beef80/fre, milk/fri, Leftover pizza/fri, Spaghetti=pasta/pan, Canned corn/pan, Cheerios/pan');
+  t('chicken in the freezer rice in the pantry', 'chxbreast/fre, whiterice/pan'); t('milk, eggs, in the freezer, peas, waffles', 'milk/fri, egg/fri, peas/fre, Waffles/fre'); t('half and half, cream cheese and greens', 'halfhalf/fri, fullcreamch/fri, greens/fri');
+  t('mac and cheese ketchup soy sauce', 'Mac and cheese/pan, ketchup/fri, fullsoy/pan'); t('frozen broccoli, paper towels', 'Frozen broccoli=broccoli/fre, Paper towels/pan'); a.ok(K.hear(all, 'zzyzx gummies')[0].ask);
+  for (const [k, v] of Object.entries(all.ing)) a.ok(K.hear(all, v.n.replace(/,/g, '')).some(x => x.k === k), v.n + ' ' + JSON.stringify(K.hear(all, v.n.replace(/,/g, ''))));
   for (const [k, v] of Object.entries(book.ing)) a.ok(K.suggest(book, v.n).includes(k), v.n);
+  for (const k of Object.keys(all.ing)) a.ok(K.PLACES.some(p => p[0] === K.place(all, k)), k);
 });
 test('matches recipes to the kitchen', () => {
   const r = by('beef-tacos'), all = r.ing.map(i => i[0]); a.equal(K.match(r, all).miss.length, 0); a.deepEqual(K.match(r, all.filter(k => k !== 'salsa')).miss, ['salsa']);
@@ -130,9 +133,20 @@ test('own recipes: amounts are read the way people write them', () => {
   a.ok(G('2 cups cooked rice') > 100 && G('2 cups cooked rice') < 125); a.equal(G('2 cups rice'), 370); // cooked rice is mostly water
 });
 test('own recipes: nothing is guessed silently', () => {
-  a.equal(M.state(mb, L('olive oil')), 'amt'); a.equal(M.state(mb, L('salt to taste')), 'amt'); a.equal(M.state(mb, L('oregano')), 'little'); a.equal(M.state(mb, L('1 cup water')), 'free');
+  a.equal(M.state(mb, L('olive oil')), 'none'); a.equal(M.state(mb, L('salt to taste')), 'none'); a.equal(M.state(mb, L('cilantro, for garnish')), 'little'); a.equal(M.state(mb, L('? salmon')), 'amt'); a.equal(M.state(mb, L('oregano')), 'little'); a.equal(M.state(mb, L('1 cup water')), 'free');
   for (const s of ['2 tbsp gochujang', '1 cup sugar free maple syrup', '1 cup unicorn dust']) a.equal(M.state(mb, L(s)), 'food', s);
   a.equal(M.pickFood({ plain: [], brands: [{ name: 'Vegan Butternut Squash Bisque', per: { cal: 38 } }] }, 'vegan butter'), null); a.equal(M.pickFood({ dropped: 'x', plain: [{ name: 'Cottage cheese', per: { cal: 82 } }], brands: [] }, 'cottage cheese wrap'), null);
+});
+test('cookbook lines: right weights, very little yellow', async () => {
+  const fs = await import('fs'), lines = fs.readFileSync(new URL('./fixtures/cookbook-lines.txt', import.meta.url), 'utf8').trim().split('\n').flatMap(x => M.split(mb, x)), c = {}; for (const x of lines) { const s = M.state(mb, L(x)); c[s] = (c[s] || 0) + 1; }
+  a.ok(lines.length > 390 && ((c.food || 0) + (c.amt || 0) + (c.ask || 0)) / lines.length < .13, JSON.stringify(c)); // before the USDA search fills in most of the rest
+  for (const [s, k, g] of [['1 tsp Urfa or Aleppo chile flakes', 'flakes', 1.8], ['1 onion, thinly sliced (1 1/4 cups/160g)', 'onion', 160], ['3 1/2 tbsp/50g unsalted butter', 'unsalted', 50], ['1 lb 2 oz/500g cherry tomatoes', 'cherry', 500], ['2 large eggplants (1 lb 9 oz/700g)', 'eggplant', 709], ['1/2 cup walnuts or pecans, chopped', 'walnuts', 58.5], ['1 pound dried spaghetti', 'pasta', 454], ['2 cups half-and-half', 'halfhalf', 484], ['1 baguette', 'sourdough', 250], ['1 9-inch pie crust', 'piecrust', 229], ['14 oz/400g canned chickpeas, drained and rinsed', 'chickpeas', 240], ['2 pounds mussels, scrubbed', 'mussels', 227]]) { const l = L(s); a.equal(l.k, k, s); a.ok(Math.abs(M.grams(mb, l).g - g) < Math.max(.6, g * .02), s + ' ' + M.grams(mb, l).g); }
+  for (const s of ['1/2 cup candied ginger', '2 cups pumpkin butter', '2 dried limes']) a.equal(M.state(mb, L(s)), 'food', s); // not the plain food
+  a.match(M.build(mb, { id: 'x', v: 1, t: 'x', n: 1, m: ['dinner'], steps: [], lines: [L('1 cup shrimp stock')] }).al, /S/);
+  a.deepEqual(M.split(mb, '1 whole head of garlic, top sliced off').map(x => L(x).k), ['garlic']); a.equal(M.state(mb, L('1 quart peanut oil, for frying')), 'none'); a.equal(M.state(mb, L('2 tbsp olive oil, for frying')), 'ok'); a.equal(L('2 tablespoons nonfat dry milk').k, 'drymilk');
+  a.equal(Math.round(M.grams(mb, L('2 lb bone-in, skin-on chicken thighs')).g), 726); // a fifth is bone
+  a.equal(M.pickFood({ plain: [{ name: 'Celery root 100% juice', per: { cal: 20 } }], brands: [{ name: 'Lemongrass Chicken', per: { cal: 150 } }] }, 'celery root'), null);
+  const open = [{ ...L('1 cup unicorn'), raw: '1 tsp Urfa or Aleppo chile flakes', k: undefined }, { ...L('salt'), own: 5 }], next = M.again(mb, open); a.equal(next[0].k, 'flakes'); a.equal(next[1], open[1]);
 });
 const posts = ["HIGH PROTEIN LASAGNA SOUP 🍝🔥\n\nSave this one for later! It's SO good.\n\nServes 4 | 480 cals | 42g protein\n\nIngredients:\n- 1 lb 93/7 ground beef\n- 1 yellow onion, diced\n- 4 cloves garlic, minced\n- 1 (24 oz) jar marinara sauce\n- 4 cups low sodium beef broth\n- 8 oz lasagna noodles, broken\n- 1 cup cottage cheese\n- 1/2 cup shredded mozzarella\n- 1 tsp Italian seasoning\n- Salt & pepper to taste\n\nInstructions:\n1. Brown the beef with the onion and garlic.\n2. Add marinara and broth. Bring to a boil.\n3. Add noodles and cook 12 minutes.\n4. Top with cottage cheese and mozzarella.\n\nFollow @fitfoodie for more! 💪\n#highprotein #lasagnasoup", "Hot Honey Chicken Bowls 🍯🌶️\n\n✨What you’ll need:\nFor the chicken:\n• 1.5 lbs chicken thighs\n• 2 tbsp avocado oil\n• 1 tsp each: smoked paprika, garlic powder, onion powder, salt\nFor the bowls:\n• 2 cups cooked rice\n• 1 avocado\n• 1 cucumber\nHot honey sauce:\n• ¼ cup honey\n• 1 tbsp hot sauce\n\nHow to make it:\n1️⃣ Toss the chicken with oil and spices.\n2️⃣ Air fry at 400F for 15 min.\n3️⃣ Mix honey and hot sauce, drizzle over and serve!\n\nMakes 4 bowls\nPer bowl: 520 calories, 38P 45C 20F", "3 Ingredient Banana Pancakes\n\n2 ripe bananas\n4 eggs\n1/2 cup oats\n\nBlend everything until smooth. Cook on a greased pan over medium heat 2 min per side. Top with berries!", "Viral Marry Me Chicken! Ingredients: 2 chicken breasts, 1 tbsp olive oil, 3 cloves garlic, 1/2 cup heavy cream, 1/2 cup chicken broth, 1/3 cup sun dried tomatoes, 1/2 cup parmesan, 1 tsp oregano. Instructions: 1. Sear the chicken 5 min per side. 2. Remove it and cook the garlic. 3. Add cream, broth, parmesan and tomatoes. 4. Return the chicken and simmer until 165F.", "Overnight oats\n40g oats\n200ml almond milk\n1 tbsp chia seeds\n30g vanilla protein powder\n100g blueberries\nMix it all, leave in the fridge overnight", "the easiest weeknight dinner you'll make all month\n\ncreamy tuscan shrimp pasta\nserves 4 (25 min)\n\n8oz pasta\n1lb shrimp\nolive oil\nsalt, pepper, paprika\n3 garlic cloves\n1 cup half + half\nhandful spinach\n\nboil pasta. season shrimp and sear 2 min each side in oil. add garlic, half and half, spinach. toss it together."];
 test('own recipes: whole captions', () => {
@@ -142,7 +156,7 @@ test('own recipes: whole captions', () => {
   const b = M.build(mb, { id: 'my-1', v: 1, ...bowl }); a.ok(Math.abs(b.per.cal - 520) < 26, 'near the stated 520: ' + b.per.cal); a.deepEqual(b.off, []); a.deepEqual(M.readPost(mb, '').lines, []);
 });
 test('own recipes: allergens and labels stay careful', () => {
-  const mk = t => M.build(mb, { id: 'x', v: 1, n: 1, m: ['dinner'], t: 'X', min: null, steps: [], lines: t.split('|').map(L) });
+  const mk = t => M.build(mb, { id: 'x', v: 1, t: 'x', n: 1, m: ['dinner'], t: 'X', min: null, steps: [], lines: t.split('|').map(L) });
   const o = mk('1 cup mystery cashew cream|1 cup broccoli'); a.match(o.al, /T/); a.ok(!o.tags.includes('vegan') && !o.tags.includes('vegetarian')); a.match(o.chk, /m/); a.deepEqual(o.gap.length, 8);
   a.ok(mk('1 cup broccoli|1 tbsp olive oil').tags.includes('vegan')); a.ok(!mk('1 cup broccoli|1 tbsp honey').tags.includes('vegan')); a.ok(!mk('2 eggs').tags.includes('vegan'));
   a.equal(M.allergens('butternut squash'), ''); a.equal(M.allergens('almond milk'), 'T'); a.match(M.allergens('peanut butter'), /P/); a.ok(!M.allergens('peanut butter').includes('M'));

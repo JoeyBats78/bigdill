@@ -18,26 +18,39 @@ export const shortLink = url => { try { const u = new URL(url), s = u.hostname.r
 
 // ---- names
 const stem = w => w.length > 3 ? w.replace(/(l|r)eaves$/, '$1eaf').replace(/^leaves$/, 'leaf').replace(/ies$/, 'y').replace(/(sh|ch|x|o)es$/, '$1').replace(/([^s])s$/, '$1') : w;
-const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/half (and|&|n|\+) half/g, 'halfandhalf').replace(/half[- ]?half/g, 'halfandhalf');
-const toks = s => (plain(s).replace(/-/g, ' ').match(/\d+\/\d+|\d+%|[a-z0-9]+/g) || []).filter(w => !/^(of|the|a|an|and|or|to|for|s)$/.test(w)).map(stem);
+const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/half[- ](and|&|n|\+)[- ]half/g, 'halfandhalf').replace(/half[- ]?half/g, 'halfandhalf');
+export const toks = s => (plain(s).replace(/-/g, ' ').match(/\d+\/\d+|\d+%|[a-z0-9]+/g) || []).filter(w => !/^(of|the|a|an|and|or|to|for|s)$/.test(w)).map(stem);
 const set = s => new Set(s.split(' '));
 // Words that don't change which food it is.
-const LOOK = set('fresh freshly chopped diced minced sliced slice thinly thin finely fine roughly coarsely grated shredded crushed cubed cube halved quartered peeled deveined trimmed rinsed drained washed ripe large medium small extra jumbo big organic raw uncooked boneless skinles skinless good quality favorite your store bought homemade room temperature temp softened melted cold warm toasted roasted unsalted salted packed heaping plus more into cut canned can tin jar bag box package packet block torn crumbled pitted seeded deseeded juiced zested stemmed leaf sprig floret piece strip chunk bite size sized divided each plain unsweetened smashed pressed mashed about approx approximately optional in on with cooked leftover long short hard boiled hardboiled soft beaten whisked lightly pure natural pasteurized wild caught tail off removed squeezed squeeze juice bulb container carton bottle bunch head stalk rib clove handful wedge spear half very well patted dry patty link loose ball premade ready made creamy smooth steamed cleaned instant');
+export const LOOK = set('fresh freshly chopped diced minced sliced slice thinly thin finely fine roughly coarsely grated shredded crushed cubed cube halved quartered peeled deveined trimmed rinsed drained washed ripe large medium small extra jumbo big organic raw uncooked boneless skinles skinless good quality favorite your store bought homemade room temperature temp softened melted cold warm toasted roasted unsalted salted packed heaping plus more into cut canned can tin jar bag box package packet block torn crumbled pitted seeded deseeded juiced zested stemmed leaf sprig floret piece strip chunk bite size sized divided each plain unsweetened smashed pressed mashed about approx approximately optional in on with cooked leftover long short hard boiled hardboiled soft beaten whisked lightly pure natural pasteurized wild caught tail off removed squeezed squeeze juice bulb container carton bottle bunch head stalk rib clove handful wedge spear half very well patted dry patty link loose ball premade ready made creamy smooth steamed cleaned instant jarred tightly loosely firmly old fashioned stone meal shelled hulled seedless artisan rustic split butterflied tender woody end frenched flaked crisp vacuum preferably slab log round bone skin center outer inner stem core scrubbed strained sifted lump tart local thickly unsulphured unsulfured unbleached bleached enriched prepared range grass fed raised thawed shaved unpeeled best super regular standard');
 // Words worth a second look: the match is close, not exact.
-const SOFT = set('low lower reduced sodium salt added no less style blend mix mini baby thick lean');
-let names, namesOf;
-function lexicon(base) {
+const SOFT = set('mild small italian style low lower reduced sodium salt added no less style blend mix mini baby thick lean');
+// Endings that say little about what the food is ("goose egg" is close, "pumpkin butter" is not), and words that change it.
+const LONE = set('butter milk cream oil water sugar bread roll bun cheese juice sauce wing breast spray chip cake pie jam jelly liver veal wrap shell trout stevia protein salt pepper vinegar chocolate syrup'), BLOCK = /\b(candied|crystalli[sz]ed|fermented|pickled|fried|smoked|condensed|powdered|dried|dehydrated|vegan|imitation|flavou?red|substitute|free|sugarless|diet)\b/;
+let names, namesOf, short;
+export function lexicon(base) {
   if (namesOf === base) return names; namesOf = base; names = new Map(); const put = (s, k) => { const t = toks(s).join(' '); if (t && !names.has(t)) names.set(t, k); };
   for (const [k, s] of Object.entries(base.also)) for (const x of s.split(', ')) put(x, k);
   for (const [k, v] of [...Object.entries(base.ing), ...Object.entries(base.more)]) { put(v.n, k); put(v.n.split(',')[0], k); }
+  short = new Map(); for (const [t, k] of names) { const x = t.split(' ').filter(w => !LOOK.has(w)).join(' '); if (x.includes(' ') && !names.has(x) && !short.has(x)) short.set(x, k); }
   return names;
 }
 export const foodOf = (base, k) => base.ing[k] || base.more[k];
 /** { k, sure } for the food a phrase names, or null. Every word has to be accounted for. */
 export function match(base, phrase) {
   phrase = phrase.replace(/\blite\b/gi, 'light'); const L = lexicon(base), tries = [phrase, phrase.split(',')[0], phrase.split(/ or |\/(?=[a-z])/i)[0].split(',')[0]];
-  for (const cut of [null, LOOK]) for (const p of tries) { const t = toks(p).filter(w => !cut?.has(w)).join(' '); if (t && L.has(t)) return { k: L.get(t), sure: true }; const lf = t.replace(/\blight\b/, 'low fat'); if (lf !== t && L.has(lf)) return { k: L.get(lf), sure: true }; }
-  const t = toks(tries[2]).filter(w => !LOOK.has(w) && !SOFT.has(w)).join(' '); return t && L.has(t) ? { k: L.get(t), sure: false } : null;
+  for (const cut of [null, LOOK]) for (const p of tries) { const t = toks(p).filter(w => !cut?.has(w)).join(' '); if (t && L.has(t)) return { k: L.get(t), sure: true }; const lf = t.replace(/\blight\b/, 'low fat'); if (lf !== t && L.has(lf)) return { k: L.get(lf), sure: true }; if (cut && short.has(t)) return { k: short.get(t), sure: true }; }
+  const t = toks(tries[2]).filter(w => !LOOK.has(w) && !SOFT.has(w)).join(' '); if (t && L.has(t)) return { k: L.get(t), sure: false };
+  // "dried spaghetti", "dry lentils": sold dry anyway. Dried fruit and herbs are other foods.
+  if (/\bdr(?:ied|y)\b/i.test(phrase)) { const m = match(base, phrase.replace(/\bdr(?:ied|y)\b/gi, ' ')); if (m && foodOf(base, m.k)?.a === 'Pantry') return m; }
+  // "Urfa or Aleppo chile flakes", "walnuts or pecans": the first choice that is a food here
+  const or = phrase.split(',')[0].split(/\s+(?:or|and\/or)\s+/i); if (or.length > 1 && or.length < 4) { const end = or.at(-1).split(' '); for (const o of or) for (let i = 0; i < Math.min(4, end.length); i++) { const m = match(base, i || o === or.at(-1) ? `${o === or.at(-1) ? '' : o + ' '}${end.slice(o === or.at(-1) ? i : -i).join(' ')}` : o); if (m) return { ...m, sure: m.sure && i < 2 }; } }
+  return null;
+}
+/** The end of a name that is a food by itself: "stone-ground Carolina grits" -> grits. Never sure. */
+export function tail(base, phrase) {
+  const L = lexicon(base), w = toks(phrase.split(',')[0]).filter(x => !LOOK.has(x)); if (BLOCK.test(plain(phrase))) return null;
+  for (let i = 1; i < w.length; i++) { const t = w.slice(i).join(' '); if (L.has(t) && (w.length - i > 1 || !LONE.has(t))) return { k: L.get(t), sure: false }; } return null;
 }
 /** Foods to offer by name while someone fixes a line. */
 export function suggest(base, q) {
@@ -50,8 +63,8 @@ export function suggest(base, q) {
 // ---- amounts
 const VOL = { t: 1, T: 3, c: 48 }, WT = { g: 1, oz: 28.35, lb: 453.6 };
 const UNIT = [['T', /^(?:tablespoons?|tbsps?|tbs?|tblsp|T)(?![a-zA-Z])/], ['t', /^(?:teaspoons?|tsps?|t)(?![a-zA-Z])/], ['c', /^(?:cups?|C|c)(?![a-zA-Z])/], ['floz', /^(?:fl\.? ?oz|fluid ounces?)\b/i], ['oz', /^(?:ounces?|oz)\b/i], ['lb', /^(?:pounds?|lbs?)\b/i], ['kg', /^(?:kilograms?|kilos?|kgs?)\b/i], ['g', /^(?:grams?|grm?s?|g)(?![a-zA-Z])/i], ['ml', /^(?:millilit(?:er|re)s?|mls?)\b/i], ['l', /^(?:lit(?:er|re)s?|l)(?![a-zA-Z])/i],
-  ['quart', /^(?:quarts?|qts?)\b/i], ['pint', /^pints?\b/i],
-  ...'clove slice stick pinch dash handful scoop bunch head sprig stalk rib fillet filet piece link strip sheet block packet package pkg pack box bag jar bottle container carton tub can tin knob drizzle splash square envelope'.split(' ').map(u => [{ filet: 'fillet', rib: 'stalk', pkg: 'package', pack: 'package', packet: 'package', envelope: 'package', container: 'tub', carton: 'tub', tin: 'can' }[u] || u, new RegExp(`^${u}(?:e?s)?\\b`, 'i')])];
+  ['leaf', /^lea(?:f|ves)\b/i], ['quart', /^(?:quarts?|qts?)\b/i], ['pint', /^pints?\b/i],
+  ...'clove slice stick pinch dash handful scoop bunch head sprig stalk rib fillet filet piece link strip sheet block packet package pkg pack box bag jar bottle container carton tub can tin knob drizzle splash square envelope rack'.split(' ').map(u => [{ filet: 'fillet', rib: 'stalk', pkg: 'package', pack: 'package', packet: 'package', envelope: 'package', container: 'tub', carton: 'tub', tin: 'can' }[u] || u, new RegExp(`^${u}(?:e?s)?\\b`, 'i')])];
 const PACKS = new Set(['can', 'jar', 'package', 'box', 'bag', 'block', 'bottle', 'tub', 'stick', 'piece', 'fillet', 'link', 'sheet', 'head', 'bunch']);
 const N1 = '(?:\\d+\\s+\\d{1,2}/\\d{1,2}|\\d{1,2}/\\d{1,2}|\\d+(?:\\.\\d+)?|\\.\\d+)';
 const val = s => { const p = s.trim().split(/\s+/).map(x => x.includes('/') ? x.split('/')[0] / x.split('/')[1] : +x); return p.reduce((a, b) => a + b, 0); };
@@ -65,12 +78,14 @@ const unitAt = s => { for (const [u, re] of UNIT) { const m = s.match(re); if (m
 const numAt = s => { const m = s.match(new RegExp(`^(${N1})(?:\\s*(?:-|to)\\s*(${N1}))?(?![\\d/%])`)); if (!m || !isFrac(m[1]) || m[2] && !isFrac(m[2])) return null; const x = val(m[1]), y = m[2] ? val(m[2]) : x; return [y > x ? (x + y) / 2 : x, s.slice(m[0].length)]; };
 const SIZE = /^(?:heaping|heaped|level|scant|rounded|generous|packed|large|small|big|medium|thick|thin)\s+/i;
 const toG = (q, u) => WT[u] ? q * WT[u] : u === 'kg' ? q * 1000 : null;
-const weightIn = s => { const m = s.match(new RegExp(`(${N1})\\s*-?\\s*(ounces?|oz|pounds?|lbs?|kgs?|grams?|g|ml)\\b`, 'i')); if (!m || !isFrac(m[1])) return null; const u = unitAt(m[2]); return u[0] === 'ml' ? val(m[1]) : toG(val(m[1]), u[0]); };
-const TAIL = /[,(]?\s*\b(?:to taste|for (?:garnish|garnishing|serving|topping|dipping|the top|frying|drizzling|dusting|the pan|greasing)|to (?:serve|garnish|top)|as needed|if needed|if desired|optional|(?:of|or)(?: your)? choice|of your choosing|any (?:kind|colou?r|brand).*|mixed with .*|or more|or to taste|plus more.*|plus extra.*|at room temp(?:erature)?)\b.*$/i;
+const weightIn = s => { const two = s.match(new RegExp(`(${N1})\\s*(?:pounds?|lbs?)\\s*(${N1})\\s*(?:ounces?|oz)\\b`, 'i')); if (two) return val(two[1]) * 453.6 + val(two[2]) * 28.35; const m = s.match(new RegExp(`(${N1})\\s*-?\\s*(ounces?|oz|pounds?|lbs?|kgs?|grams?|g|ml)\\b`, 'i')); if (!m || !isFrac(m[1])) return null; const u = unitAt(m[2]); return u[0] === 'ml' ? val(m[1]) : toG(val(m[1]), u[0]); };
+const TAIL = /[,(]?\s*\b(?:to taste|with (?:their|its|the) (?:juices?|liquid|oil|skins?|leaves|greens|tops)|in (?:their|its) (?:own )?(?:juices?|liquid|shells?)|white (?:and light green )?parts? only|(?:light |pale )?green parts? only|for (?:garnish|garnishing|serving|topping|dipping|the top|frying|drizzling|dusting|the pan|greasing)|to (?:serve|garnish|top)|as needed|if needed|if desired|optional|(?:of|or)(?: your)? choice|of your choosing|any (?:kind|colou?r|brand).*|mixed with .*|or more|or to taste|plus more.*|plus extra.*|at room temp(?:erature)?)\b.*$/i;
 /** One written ingredient -> what it says. Nothing is looked up here. */
 export function readLine(raw) {
   let s = clean(raw).replace(/^(?:about|approx\.?|approximately|around|~)\s*/i, ''), q = null, u = null, w = null, tot = null, m, r;
+  if ((m = s.match(/^(?:the )?(?:finely )?(?:grated )?(zest|juice) (?:of|from) (.+?)\s+(lemon|lime|orange)s?\b/i)) && !(m[1][0] === 'j' && m[3][0] === 'o')) s = `${m[2]} ${m[3]} ${m[1]}`.replace('lime zest', 'lemon zest');
   if ((m = s.match(/^(?:the )?(?:zest|juice)(?: (?:and|&) (?:zest|juice))? (?:of|from) (.+)$/i))) s = m[1];
+  s = s.replace(/^(\d[^:]*[a-z]):\s.*$/i, '$1'); // "2 lemons: grate the zest, then juice them"
   s = s.replace(/^half (?:a|an|of an?) /i, '1/2 ').replace(/^an? (?:few|little|bit of)\b/i, '');
   if ((m = s.match(/^([a-z]+) (?=[a-z(])/i)) && WORDS[m[1].toLowerCase()] && !/^half (?:and|&|n) half/i.test(s)) s = WORDS[m[1].toLowerCase()] + ' ' + s.slice(m[0].length);
   if (/^(?:big |small |large |good )?(?:pinch|dash|handful|drizzle|splash|knob|bunch|squeeze)(?:es|s)?\b/i.test(s)) s = '1 ' + s;
@@ -80,20 +95,23 @@ export function readLine(raw) {
     if ((m = x.match(new RegExp(`^\\(?\\s*(?:about )?(${N1})\\s*-?\\s*(ounces?|oz|pounds?|lbs?|kgs?|grams?|g|ml)\\b\\.?\\s*(?:each)?\\s*\\)?\\s*(?=[a-z])`, 'i')))) { w = weightIn(m[0]); x = x.slice(m[0].length); had = true; }
     x = x.replace(/^-\s*(?=[a-z])/i, '').replace(/^(?:inch|in|")(?:es)?\.?[- ](?:(?:piece|knob|chunk|nub)s?\b)?\s*(?=(?:of )?(?:fresh )?ginger)/i, 'piece ');
     const y = x.replace(SIZE, ''); r = unitAt(y) && !/^(?:sticks?|squares?|heads?|links?) (?:of )?(?:cinnamon)?$/i.test(y) ? unitAt(y) : unitAt(x); if (r) { u = r[0]; x = r[1]; }
+    if (u === 'lb' && (m = x.match(new RegExp(`^(?:and )?(${N1})\\s*(?:ounces?|oz)\\b\\.?\\s*`, 'i')))) { q += val(m[1]) / 16; x = x.slice(m[0].length); }
     if (WT[u]) x = x.replace(/^(?:bag|box|package|pkg|pack|can|jar|block|tub|container|carton|tube|log|bottle)s?\s+(?:of )?(?=[a-z])/i, '');
     if (u && (m = x.match(new RegExp(`^(?:\\+|plus|and|&)\\s*(${N1})\\s*`))) && VOL[u]) { const z = unitAt(x.slice(m[0].length)); if (z && VOL[z[0]] && isFrac(m[1])) { q += val(m[1]) * VOL[z[0]] / VOL[u]; x = z[1]; } }
     if (u && (m = x.match(new RegExp(`^[/|,]\\s*(${N1})\\s*`)))) { const z = unitAt(x.slice(m[0].length)); if (z) { tot = toG(val(m[1]), z[0]); x = z[1]; } }
-    s = x; if (had && !u) u = 'e';
+    x = x.replace(/^of\s+/i, ''); if (!u) { const z = unitAt(x.replace(/^(?:whole|large|small|medium)\s+(?=(?:heads?|bunch(?:es)?|cloves?|sprigs?|stalks?|cans?|jars?)\b)/i, '')); if (z && !VOL[z[0]] && !WT[z[0]] && /^(?:whole|large|small|medium)\s/i.test(x) && x !== z[1]) [u, x] = z; } s = x; if (had && !u) u = 'e';
   } else if ((m = s.match(new RegExp(`^(.*?[a-z)])\\s*(?:[-:,(]|\\s)\\s*(${N1}(?:\\s*(?:-|to)\\s*${N1})?)\\s*([a-z]+\\.?)?\\s*\\)?$`, 'i'))) && (r = numAt(m[2]))) {
     const z = m[3] ? unitAt(m[3]) : null; if (z ? !z[1] : !m[3] && /[-:(]\s*[\d./ ]+\)?$/.test(s)) { q = r[0]; u = z ? z[0] : null; s = m[1].replace(/[-:(,\s]+$/, ''); }
   }
   // "(240g)" after the unit or the name: the whole amount, unless it says each
   for (const p of s.matchAll(/\(([^)]*)\)/g)) { const g = weightIn(p[1]); if (g == null || q == null) continue; if (/\beach\b/i.test(p[1]) || PACKS.has(u)) w ??= g; else if (!toG(1, u) && !/calorie|protein/i.test(p[1])) tot ??= g; }
+  // "1 preserved lemon (2 tbsp)": the measure in brackets, for when the count alone isn't enough
+  let alt = null; if (q != null && !VOL[u] && !WT[u]) for (const p of raw.matchAll(/\(([^)]*)\)/g)) { const n = numAt(clean(p[1]).replace(/^(?:about|approx\.?|from|roughly|scant|generous|heaping|heaped)\s+/i, '')), z = n && unitAt(n[1].trim()); if (z && VOL[z[0]] && !/juice|zest|liquid/i.test(p[1])) { alt = { q: n[0], u: z[0] }; break; } }
   if (q != null && u === 'kg') { q *= 1000; u = 'g'; } if (q != null && ['floz', 'ml', 'l', 'quart', 'pint'].includes(u)) { q *= { floz: 2, ml: 1 / 14.787, l: 67.63, quart: 64, pint: 32 }[u]; u = 'T'; }
-  let name = s.replace(/\([^)]*\)?/g, ' ').replace(TAIL, '').replace(/\s+/g, ' ').replace(/^(?:of|the)\s+/i, '').replace(/^[\s,.:;-]+|[\s,.:;*-]+$/g, '');
+  let name = s.replace(/\([^)]*\)?/g, ' ').replace(TAIL, '').replace(/\s+/g, ' ').replace(/^(?:of|the)\s+/i, '').replace(/^\d+(?:\.\d+)?[- ]?(?:inch|in\.?|")[- ](?:thick |wide |long |round |deep[- ]dish )?/i, '').replace(/^[\s,.:;-]+|[\s,.:;*-]+$/g, '');
   if (q != null && !u) u = 'e';
   if (/^(?:salt|pepper)$/i.test(name)) name = name.toLowerCase();
-  return { name: name || clean(raw), q, u, ...(w ? { w } : {}), ...(tot ? { tot } : {}), ...(/\b(?:cooked|leftover|steamed)\b/i.test(raw) && !/uncooked/i.test(raw) ? { ck: 1 } : {}), ...(/\b(?:mini|baby)\b/i.test(name) ? { sm: 1 } : {}) };
+  return { name: name || clean(raw), q, u, ...(w ? { w } : {}), ...(tot ? { tot } : {}), ...(alt ? { alt } : {}), ...(/\b(?:can|canned|tins?|tinned)\b/i.test(raw) && /drained/i.test(raw) ? { dr: 1 } : {}), ...(/\b(?:cooked|leftover|steamed)\b/i.test(raw) && !/uncooked/i.test(raw) ? { ck: 1 } : {}), ...(/\b(?:mini|baby)\b/i.test(name) ? { sm: 1 } : {}) };
 }
 // Typical sizes, for foods USDA lists only by weight. Shown as "about" so people can fix them.
 const TYP = {
@@ -103,6 +121,9 @@ const TYP = {
   marinara: { jar: 680 }, alfredo: { jar: 425 }, pesto: { jar: 180, c: 256 }, salsa: { jar: 454 }, enchilada: { jar: 283 }, sundried: { jar: 120, e: 3 }, chxbroth: { box: 907, tub: 907 }, fullchxbroth: { box: 907, tub: 907 }, corn: { bag: 340, e: 90, can: 255 }, peas: { bag: 340, can: 255 }, greenbeans: { bag: 340, can: 240, e: 5.5 }, broccoli: { e: 350, head: 350, bag: 340, floret: 11 }, cauliflower: { e: 575, head: 575, bag: 340 }, cauli: { bag: 340 }, cabbage: { e: 900, head: 900, bag: 397 }, redcabbage: { e: 840, head: 840 }, napa: { e: 840, head: 840 }, bokchoy: { e: 140, head: 140 },
   romaine: { bag: 255, head: 350, leaf: 10 }, greens: { bag: 142 }, spinach: { bag: 142, tub: 142, bunch: 340 }, arugula: { bag: 142 }, kale: { bunch: 180, bag: 283 }, cilantro: { bunch: 50, sprig: 1 }, parsley: { bunch: 60, sprig: 1 }, basil: { bunch: 40, e: .5, package: 20 }, dill: { bunch: 30, sprig: 1 }, mint: { bunch: 40, sprig: 1, c: 45, e: .5 }, thyme: { sprig: .3 }, rosemary: { sprig: .7 }, scallion: { bunch: 90, c: 100 }, asparagus: { e: 16, bunch: 400, c: 134 }, mushroom: { e: 18, package: 227, tub: 227 }, cherry: { e: 17, tub: 284 }, sprouts: { e: 19, bag: 454 }, garlic: { head: 40, T: 8.5, t: 2.8 }, ginger: { e: 15, piece: 15, knob: 15 }, celery: { c: 101, bunch: 450 },
   avocado: { c: 150 }, onion: { slice: 14, T: 10 }, redonion: { slice: 14, T: 10 }, tomato: { slice: 20 }, lemon: { slice: 8, wedge: 7 }, lime: { slice: 7, wedge: 5 }, cucumber: { slice: 7 }, eggplant: { slice: 20 }, butternut: { e: 900 }, pickle: { slice: 7, c: 155 }, olives: { e: 3.8, can: 170 }, greenolives: { e: 3.8, jar: 160 }, strawberries: { e: 12 }, blueberries: { e: 1.4 }, raspberries: { e: 1.9 }, grapes: { e: 5 }, banana: { c: 150 }, apple: { c: 110 }, almonds: { e: 1.2 }, walnuts: { e: 4 }, pecans: { e: 3 }, cashews: { e: 1.6 }, darkchoc: { square: 10, c: 170, T: 10.6, e: 85 }, milkchoc: { e: 44 }, chocchips: { bag: 340 }, oreo: { package: 405 }, hashbrown: { bag: 850, c: 100 }, potato: { slice: 10, baby: 50 }, cinnamon: { stick: 2.6, e: 2.6 }, raisins: { box: 43 }, vanilla: { e: 4.2 }, egg: { c: 243 }, whey: { scoop: 31 }, chia: { c: 168 }, spaghetti: {}, canolaspray: { splash: 1 }, oliveoil: { splash: 7 }, soy: { splash: 8 }, fullsoy: { splash: 8 }, biscuitdough: { can: 454 }, puffpastry: { sheet: 245, package: 490 }, velveeta: { c: 260, block: 454 }, fries: { bag: 850 }, coffee: { shot: 30 }, espresso: { shot: 30 }, yeast: { package: 7.2 }, gelatin: { package: 7 }, creamchx: { e: 305 }, creammush: { e: 305 }, marshmallows: { bag: 283, e: 7.2 }, tortilla: {}, shortribs: { e: 85 }, porkbelly: { slice: 60 }, stewbeef: { c: 225 }, gbeef: { c: 225 }, beef80: { c: 225 }, gturkey: { c: 225 }, gchx: { c: 225 }, tuna: { package: 74 }, lobster: { e: 150 } };
+Object.assign(TYP, { romaine: { ...TYP.romaine, leaf: 10 }, cabbage: { ...TYP.cabbage, leaf: 23 }, napa: { ...TYP.napa, leaf: 25 }, collards: { bunch: 300, leaf: 36 }, basil: { ...TYP.basil, leaf: .5 }, mint: { ...TYP.mint, leaf: .3 }, whitebread: { c: 40 }, sourdough: { c: 40 }, duckleg: { e: 170 }, duckbreast: { e: 166 }, lambchop: { e: 80 }, lambshould: { e: 300 }, lambleg: { e: 2000 }, lemongrass: { stalk: 15, e: 15 }, radish: { bunch: 115 }, chard: { bunch: 300, c: 36, leaf: 48 }, mustgreens: { bunch: 300 }, turnipgreens: { bunch: 300 }, watercress: { bunch: 85 }, rapini: { bunch: 450 }, freshbeets: { bunch: 330 }, radicchio: { e: 230, head: 230 }, belgian: { head: 53 }, endive: { head: 513 }, celeriac: { e: 500 }, roastpepper: { jar: 340, e: 70, tub: 340 }, chives: { bunch: 25, e: .5 }, fennel: { bunch: 234 }, kohlrabi: { e: 200 }, nori: { sheet: 2.6 }, phyllo: { sheet: 19, package: 454 }, puffpastry: { sheet: 245, package: 490, e: 245 }, vanilla: { e: 4.2 }, sourdoughloaf: {}, squid: { c: 225 }, smokedsalmon: { slice: 20 }, hotsauce: { e: 10, can: 198 }, lemonzest: { e: 6, strip: 1, piece: 1 }, orangezest: { e: 12, strip: 1.5, piece: 1.5 }, shiitake: { e: 19 }, driedmush: { c: 28 }, anchovy: { fillet: 4 }, bakingchoc: { square: 29 }, bitterchoc: { c: 170, e: 100, T: 10.6 }, tamarind: { block: 200 }, bay: { e: .6, leaf: .2 }, allspice: { e: .1 }, cloves: { e: .1 }, pepper: { e: .03 }, nutmeg: { e: 6 }, cardamompod: { e: .2 }, fennelseed: { e: .7 }, freshthyme: { sprig: .5, bunch: 20 }, freshrosemary: { sprig: 2, bunch: 25 }, sage: { e: .5, leaf: .5 }, tarragon: { sprig: .5 }, oregano: { sprig: .3 }, croutons: { bag: 142 }, tenderloin: { e: 170 }, hamhock: { e: 85 }, chxliver: { c: 225 }, spareribs: { rack: 1100 }, babyback: { rack: 700, e: 700 }, rawcran: { bag: 340, package: 340 }, sprouts: { e: 19, bag: 454, c: 88 }, sweetcoco: { bag: 397 }, whitewine: { splash: 15 }, paneer: { block: 226, package: 226 }, gochujang: {} });
+// Shells and bones: how much of what you buy is food.
+const EDIBLE = { mussels: .25, rawclams: .15, chxwhole: .61, duckleg: .63, oxtail: .56 };
 // Weight of a cooked cup, and how much heavier it is cooked than dry (from the calories USDA gives for each).
 const COOKED = { whiterice: [158, 2.8], brownrice: [195, 3], quinoa: [185, 3.1], pasta: [130, 2.35], wwpasta: [130, 2.4], orzo: [150, 2.35], eggnoodles: [160, 2.8], ricenoodles: [176, 3.4], lentils: [198, 3], couscous: [157, 3.4], barley: [157, 2.9], bulgur: [182, 4.1], grits: [242, 5.6], oats: [234, 5.3] };
 const SMALL = { redpepper: 28, carrot: 10, potato: 50, cucumber: 100, bokchoy: 100, marshmallows: .7, mushroom: 14, portobello: 14, naan: 45, chocchips: .3, eggplant: 90 };
@@ -113,7 +134,13 @@ const byVolume = (t, q, u) => { const near = Object.keys(VOL).filter(v => t[v]).
 export function weigh(ing, k, l) {
   const { q, u, w, tot, ck } = l, own = ing.u, typ = TYP[k] || {}, all = { ...typ, ...own }, dry = ck && COOKED[k];
   const ok = (g, about = false) => g > 0 && g < 20000 ? { g: dry ? g / dry[1] : g, about } : null;
+  if ((tot || WT[u]) && /\bbone[- ]in\b/i.test(l.raw) && ing.a === 'Meat and fish') return ok((tot || q * WT[u]) * .8, true); // about a fifth is bone
+  if (EDIBLE[k] && (tot || WT[u]) && !/shelled|boneless|\bmeat\b/i.test(l.name)) return ok((tot || q * WT[u]) * EDIBLE[k], true);
+  // "14 oz/400g canned chickpeas, drained": the weight on the can, before draining
+  if (tot > 370 && l.dr && DRAIN[k]) return ok(tot * DRAIN[k], true);
   if (tot) return ok(tot); if (!(q > 0)) return null;
+  if (u === 'e' && !w && k === 'pasta' && /lasagn/i.test(l.name)) return ok(q * 20, true);
+  if (u === 'e' && !w && k === 'sourdough' && (/baguette|ciabatta|loaf|boule/i.test(l.name) || !/slice|toast/i.test(l.name))) return ok(q * (/baguette|ciabatta/i.test(l.name) ? 250 : 454), true);
   if (w) return ok(q * w * (u === 'can' && DRAIN[k] || 1)); if (WT[u]) return ok(q * WT[u]);
   if (dry && VOL[u]) return ok(q * VOL[u] / 48 * dry[0]);
   if (VOL[u]) { const g = byVolume(own, q, u); return g != null ? ok(g) : ok(byVolume(typ, q, u), true); }
@@ -121,6 +148,7 @@ export function weigh(ing, k, l) {
   if (u === 'e' && l.sm && (SMALL[k] || all.e)) return ok(q * (SMALL[k] || all.e * .4), true);
   if (own[u]) return ok(q * own[u]); if (typ[u]) return ok(q * typ[u], true);
   if (u === 'handful') return ok(byVolume(all, q / 2, 'c'), true); if (u === 'splash') return ok(byVolume(all, q, 't'), true);
+  if (l.alt && (own.c || own.T || own.t || typ.c)) { const g = byVolume({ ...typ, ...own }, l.alt.q, l.alt.u); if (g) return ok(g); }
   if (['clove', 'stalk', 'fillet', 'piece', 'link', 'strip', 'sheet', 'scoop', 'head', 'package', 'jar', 'slice', 'can'].includes(u)) { if (u === 'slice' && ing.a === 'Produce') return null; if (['package', 'jar', 'can'].includes(u)) return null; return own.e ? ok(q * own.e) : typ.e && u !== 'slice' && u !== 'strip' ? ok(q * typ.e, true) : null; }
   return null;
 }
@@ -129,28 +157,39 @@ export function weighFood(f, l) {
   const { q, u, w, tot } = l, ok = (g, about = false) => g > 0 && g < 20000 ? { g, about } : null, P = portions(f); if (tot) return ok(tot); if (!(q > 0)) return null; if (w) return ok(q * w); if (WT[u]) return ok(q * WT[u]);
   const at = re => P.find(p => re.test(p.t))?.g, t = { c: at(/^(1 )?cups?\b/i), T: at(/^(1 )?(tbsp|tablespoons?)\b/i), t: at(/^(1 )?(tsp|teaspoons?)\b/i) }; if (f.unit === 'ml') t.T ||= 14.787;
   const serv = f.hh && f.ss && f.hh.match(/^([\d./ ]+) (cups?|tbsp|tsp)\b/i); if (serv) { const v = val(serv[1]), n = { c: 'c', 't': /^tb/i.test(serv[2]) ? 'T' : 't' }[serv[2][0].toLowerCase()]; if (v > 0) t[n] ||= f.ss / v; }
-  if (VOL[u]) return ok(byVolume(t, q, u)); if (u === 'pinch' || u === 'dash') return ok(byVolume(t, q / 12, 't'), true); if (u === 'handful') return ok(byVolume(t, q / 2, 'c'), true);
+  if (!VOL[u] && l.alt) { const g = byVolume(t, l.alt.q, l.alt.u) || l.alt.q * VOL[l.alt.u] * 5; return ok(g, true); }
+  // No spoon size listed: most spoonable foods weigh about what water does. Only used when it can't matter much.
+  if (VOL[u]) { const g = byVolume(t, q, u), n = q * VOL[u] * 5; return g != null ? ok(g) : n * (f.per.cal ?? 900) / 100 < 100 ? ok(n, true) : null; } if (u === 'pinch' || u === 'dash') return ok(byVolume(t, q / 12, 't'), true); if (u === 'handful') return ok(byVolume(t, q / 2, 'c'), true);
   if (u !== 'e') { const g = at(new RegExp(`^(1 )?${u}`, 'i')); if (g) return ok(q * g); }
   if (['e', 'slice', 'piece', 'scoop', 'link', 'fillet', 'strip'].includes(u)) { const g = at(/^1 (medium|regular|large|each|item|piece|whole|slice|scoop)\b/i) || (f.hh && /^1 (?!cup|tbsp|tsp|oz)/i.test(f.hh) ? f.ss : null); return ok(q * g, true); }
   return null;
 }
 
+// Extra words that don't make it another food ("celery root 100% juice" and "lemongrass chicken" do).
+const LEAD = set('gochujang harissa mirin ssamjang furikake ajvar mole chamoy chimichurri tkemali pesto aioli');
+const PLUS = set('cheese noodle pasta fillet style mexican italian spanish greek korean thai japanese indian chinese imported traditional classic authentic premium pure select no nf not further specified regular type whole sheet spice variety kind hot mild 100% product brand gourmet');
 /** The best food in a search of the big list, or null when nothing really fits. The person still has to say yes. */
 export function pickFood(r, q) {
   if (!r || r.dropped) return null; const w = toks(q).filter(x => !LOOK.has(x)); if (!w.length) return null;
-  const fits = f => { const t = toks(f.name); return f.per.cal != null && !f.flag && w.every(x => t.includes(x)) && t.length <= w.length + 3; }, by = (a, b) => toks(a.name).length - toks(b.name).length;
+  const fits = f => { const t = toks(f.name); return f.per.cal != null && !f.flag && w.every(x => t.includes(x)) && t.every(x => w.includes(x) || LOOK.has(x) && x !== 'juice' || PLUS.has(x) || LEAD.has(w.join(' ')) && /^(sauce|seasoning|paste|aji|kikkoman|chili|chile|pepper|condiment|cooking|wine)$/.test(x)); }, by = (a, b) => toks(a.name).length - toks(b.name).length;
   return r.plain.filter(fits).sort(by)[0] || r.brands.filter(fits).sort(by)[0] || null;
 }
-export const lookFor = l => toks(l.name.replace(/\([^)]*\)/g, '').split(',')[0]).filter(x => !LOOK.has(x)).join(' ');
+export const lookFor = l => toks(l.name.replace(/\brose harissa/i, 'harissa').replace(/\bharissa paste/i, 'harissa').replace(/\([^)]*\)/g, '').split(',')[0]).filter(x => !LOOK.has(x)).join(' ');
 
 // ---- one line, matched
 /** Reads a line and matches it. A line keeps what was written; f is a food from the big list. */
-export function line(base, raw) { const l = { raw: tidy(fractions(raw)).slice(0, 200), ...readLine(raw) }, m = match(base, l.ck ? 'cooked ' + l.name.replace(/\bcooked\b/i, '') : l.name) || match(base, l.name); return m ? { ...l, k: m.k, ...(m.sure ? {} : { ask: 1 }) } : l; }
+export function line(base, raw) { const l = { raw: tidy(fractions(raw)).slice(0, 200), ...readLine(raw) }, m = match(base, l.ck ? 'cooked ' + l.name.replace(/\bcooked\b/i, '') : l.name) || match(base, l.name) || tail(base, l.name); return m ? { ...l, k: m.k, ...(m.sure ? {} : { ask: 1 }) } : l; }
 export const grams = (base, l) => l.own ? { g: l.own, about: false } : l.k ? weigh(foodOf(base, l.k), l.k, l) : l.f ? weighFood(l.f, l) : null;
-/** ok, chk (check the amount), ask (check the match), amt (no amount), food (no match), little (a spice with no amount), free (water), skip */
+/** A cup or more of oil to fry in: most of it stays in the pan. */
+export const frying = l => (/\boil\b/i.test(l.name) || /oil$/.test(l.k || '')) && /\bfor (?:the )?(?:pan[- ]|deep[- ]|shallow[- ])*(?:fry|frying|deep)/i.test(l.raw) && l.q * (VOL[l.u] || 0) >= 32;
+// Small amounts of something unknown that can't move the numbers: a pinch of a spice, a few leaves.
+const TINY = l => l.q != null && !/salt|bouillon|stock cube|\boil\b|butter|\bfat\b|sauce|syrup|sugar|paste|honey|nut\b|nuts\b/i.test(l.name) && (l.u === 'pinch' || l.u === 'dash' || l.u === 't' && l.q <= 2 || l.u === 'sprig' || l.u === 'leaf' || l.u === 'e' && l.q <= 12 && /\b(?:leaf|leaves|pods?|anise|garni|berries|petals|flowers|blossoms|rind)\b/i.test(l.name));
+const GARNISH = set('basil cilantro parsley dill mint chives scallion freshthyme freshrosemary sage tarragon lemon lime lemonzest orangezest watercress canolaspray bay jalapeno redchile greenchile lemonjuice limejuice');
+/** Anything a person has to look at is yellow. The rest is said quietly: a match that isn't certain only asks when it could change the numbers.
+ *  ok, chk (check the amount), ask (check the match), amt (no amount), food (no match), none (the recipe gives no amount), little (too little to matter), free (water), skip */
 export function state(base, l) {
-  if (l.skip) return 'skip'; if (l.k === 'water') return 'free'; if (!l.k && !l.f) return 'food';
-  if (!grams(base, l)) return l.k && (foodOf(base, l.k).a === 'Spices' && !['salt', 'tacoseas'].includes(l.k) || l.k === 'canolaspray') ? 'little' : 'amt'; return l.chk ? 'chk' : l.ask ? 'ask' : 'ok';
+  if (l.skip) return 'skip'; if (l.k === 'water') return 'free'; if (!l.own && frying(l)) return 'none'; const open = l.q == null && !l.own && !/^\?/.test(l.raw); if (!l.k && !l.f) return TINY(l) ? 'little' : open ? 'none' : 'food';
+  if (!grams(base, l)) return l.k && (foodOf(base, l.k).a === 'Spices' && !['salt', 'tacoseas'].includes(l.k) || open && GARNISH.has(l.k) || l.k === 'canolaspray') || TINY(l) ? 'little' : open ? 'none' : 'amt'; return l.chk ? 'chk' : l.ask && !(lineCal(base, l) < 100) ? 'ask' : 'ok';
 }
 const PER = (base, l) => l.k ? foodOf(base, l.k).per : KEYS.map(k => l.f.per[k]);
 export const lineCal = (base, l) => { const g = grams(base, l), c = g && PER(base, l)[0]; return c == null ? null : c * g.g / 100; };
@@ -209,6 +248,17 @@ const SAYS = { M: /milk|cheese|butter|cream|yogurt|whey|casein|ghee|custard|parm
 const NOT = /\b(?:coconut|almond|oat|soy|cashew|rice|peanut|nut|apple|cocoa|shea|sunflower|seed|vegan|dairy[- ]free) (?:milk|butter|cream|cheese|yogurt)\b|butternut|butter ?(?:bean|lettuce)s?|cream of tartar|egg ?plants?|(?:almond|coconut|rice|oat|corn|chickpea|cassava|tapioca) (?:flour|noodles?)|corn tortillas?|egg roll/gi;
 export function allergens(text, nutsOnly) { const all = plain(text), t = all.replace(NOT, ' '); return Object.keys(ALLERGENS).filter(k => nutsOnly ? 'TPN'.includes(k) && SAYS[k].test(all) : SAYS[k].test('TPYN'.includes(k) ? all : t)).join(''); }
 
+/** Is this just the food's own name? If not ("shrimp stock", "udon"), its own words are checked for allergens too. */
+export const isName = (f, t) => { const n = new Set([...toks(f.n), 'cheese']); return toks(t).every(x => n.has(x) || LOOK.has(x) || SOFT.has(x)); };
+
+/** Lines saved by an older release, matched again with today's list. What the person picked or weighed stays as it is. */
+export function again(base, lines) {
+  return lines.map(l => {
+    if (l.skip || l.own || !['chk', 'ask', 'amt', 'food'].includes(state(base, l))) return l; const n = line(base, l.raw), picked = (l.k || l.f) && !l.ask;
+    if (picked || !n.k && l.f) { for (const k of ['k', 'f', 'ask']) if (l[k]) n[k] = l[k]; else delete n[k]; } if (l.chk) n.chk = l.chk; if (l.img) n.img = l.img;
+    return n;
+  });
+}
 // ---- the finished recipe, in the same shape as the built-in ones
 const UNITS = { c: ['cup', 'cups'], T: ['tbsp', 'tbsp'], t: ['tsp', 'tsp'], e: ['', ''], box: ['box', 'boxes'], bunch: ['bunch', 'bunches'], pinch: ['pinch', 'pinches'], dash: ['dash', 'dashes'], splash: ['splash', 'splashes'], oz: ['oz', 'oz'], lb: ['lb', 'lb'], g: ['g', 'g'] };
 export function amountText(l, times = 1) {
@@ -218,26 +268,26 @@ export function amountText(l, times = 1) {
   return `${u === 'g' ? Math.round(q) : frac(q)}${name ? ' ' + name : ''}${size}`;
 }
 export function build(base, r) {
-  const tot = KEYS.map(() => 0), miss = KEYS.map(() => 0), ing = [], extra = {}, al = new Set(), off = [], show = [], unk = [], tags = new Set(); let known = true, full = true, veg = true, honey = false;
+  const some = [], fry = [], tot = KEYS.map(() => 0), miss = KEYS.map(() => 0), ing = [], extra = {}, al = new Set(), off = [], show = [], unk = [], tags = new Set(); let known = true, full = true, veg = true, honey = false;
   for (const l of r.lines) {
     const st = state(base, l), f = l.k && foodOf(base, l.k), g = st === 'free' ? null : grams(base, l), k = l.k || (l.f ? 'f:' + l.f.key : 't:' + l.name.toLowerCase()), nice = l.name[0].toUpperCase() + l.name.slice(1);
     show.push({ n: nice, l, k }); if (st === 'free') continue;
     if (!f) { const caps = allergens(l.raw + ' ' + (l.f ? l.f.name : '')); extra[k] = { n: l.f ? l.f.name : nice, a: 'Other', u: {}, al: [...Object.keys(ALLERGENS)].map(x => caps.includes(x) ? x : x.toLowerCase()).join(''), per: l.f ? PER(base, l) : null }; known = false; unk.push(nice); if (/chicken|beef|pork|bacon|ham\b|turkey|sausage|fish|shrimp|meat/i.test(l.raw)) veg = false; }
-    else { if (!base.ing[l.k]) extra[k] = f; if (f.mt) tags.add(f.mt); if (f.fl?.includes('x')) veg = false; if (f.fl?.includes('h')) honey = true; for (const c of allergens(l.raw, true)) al.add(c); }
+    else { if (!base.ing[l.k]) extra[k] = f; if (f.mt) tags.add(f.mt); if (f.fl?.includes('x')) veg = false; if (f.fl?.includes('h')) honey = true; for (const c of allergens(l.raw, isName(f, l.name))) al.add(c); }
     for (const c of (f || extra[k]).al) al.add(c);
-    if (st === 'skip' || st === 'amt' || st === 'food') { off.push(nice); if (st !== 'skip') full = false; } else if (g) PER(base, l).forEach((v, j) => v == null ? miss[j] += g.g / r.n : tot[j] += v * g.g / 100);
+    if (st === 'none') { (frying(l) ? fry : some).push(nice); if (l.k === 'salt') miss[KEYS.indexOf('sod')] += 99; else full = false; } else if (st === 'skip' || st === 'amt' || st === 'food') { off.push(nice); if (st !== 'skip') full = false; } else if (g) PER(base, l).forEach((v, j) => v == null ? miss[j] += g.g / r.n : tot[j] += v * g.g / 100);
     const u = ['clove', 'slice', 'stalk', 'fillet', 'piece', 'link'].includes(l.u) && f?.u.e ? 'e' : l.u;
-    ing.push([k, l.q, u, st === 'food' ? 0 : g?.g || 0, amountText(l) && { l }]);
+    ing.push([k, l.q, u, g?.g || 0, amountText(l) && { l }]);
   }
   const per = Object.fromEntries(KEYS.map((k, j) => [k, Math.round(tot[j] / r.n * 10) / 10])), snack = r.m.join() === 'snack';
   if (known && veg) { tags.add('vegetarian'); if (!honey && !al.has('M') && !al.has('E')) tags.add('vegan'); }
   if (r.min && r.min <= 20) tags.add('quick'); if (r.kids) tags.add('kids');
   if (full && !off.length) { if (per.cal <= (snack ? 250 : 550) && per.sod <= (snack ? 300 : 700) && (per.fib >= (snack ? 3 : 5) || per.p >= (snack ? 8 : 25))) tags.add('healthy'); if (per.p >= (snack ? 12 : 30)) tags.add('protein'); }
   const caps = [...al].filter(x => x === x.toUpperCase());
-  return { id: r.id, t: r.t, m: r.m, min: r.min, n: r.n, link: r.link, said: r.said, v: r.v, mine: true, book: r.book || '', page: r.page || '', pic: picture(r.t, [...tags]), tags: [...tags], al: caps.sort().join(''), chk: [...al].filter(x => x !== x.toUpperCase() && !caps.includes(x.toUpperCase())).sort().join(''), gap: full ? KEYS.filter((_, j) => miss[j] >= 15) : [...KEYS], per, ing, steps: r.steps, show, off, unk, extra };
+  return { id: r.id, t: r.t, m: r.m, min: r.min, n: r.n, link: r.link, said: r.said, v: r.v, mine: true, book: r.book || '', page: r.page || '', pic: picture(r.t, [...tags]), tags: [...tags], al: caps.sort().join(''), chk: [...al].filter(x => x !== x.toUpperCase() && !caps.includes(x.toUpperCase())).sort().join(''), gap: full ? KEYS.filter((_, j) => miss[j] >= 15) : [...KEYS], per, ing, steps: r.steps, show, off, some, fry, unk, extra };
 }
 /** Someone's own recipes, then the built-in ones in keep (all of them without it). A damaged one is left out rather than breaking the rest. */
 export function merge(base, mine, keep) {
-  const ing = { ...base.ing }, own = []; for (const r of mine) { try { const b = build(base, r); Object.assign(ing, b.extra); own.push(b); } catch (e) { console.warn('recipe skipped', r?.id, e); } }
+  const ing = { ...base.ing, ...base.more }, own = []; for (const r of mine) { try { const b = build(base, r); Object.assign(ing, b.extra); own.push(b); } catch (e) { console.warn('recipe skipped', r?.id, e); } }
   return { ...base, ing, recipes: [...own, ...(keep ? base.recipes.filter(r => keep.has(r.id)) : base.recipes)], common: base.recipes, own };
 }
