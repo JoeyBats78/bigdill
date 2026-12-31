@@ -78,6 +78,15 @@ test('family sharing: the same on both phones, and nothing odd gets in', async (
   assert.equal(F.codeIn('Join: https://joeybats78.github.io/bigdill/#join/abcdefghijklmnopqrstuvwx'), 'abcdefghijklmnopqrstuvwx'); assert.equal(F.codeIn('hello'), '');
 });
 
+test('family sharing: one shelf from two phones', () => {
+  const same = (x, y) => F.sameBook({ t: x }, { t: y }); assert.ok(same('Ottolenghi Simple Too', 'OTTOLENGHI  simple too')); assert.ok(same('The Winter Table', 'Winter Table: 100 Suppers')); assert.ok(!same('Ottolenghi Simple', 'Ottolenghi Simple Too')); assert.ok(!same('Baking: Bread', 'Baking: Cakes')); assert.ok(!same('', '')); assert.ok(!same('手料理', '家庭料理'));
+  const mine = { id: 'a', t: 'Simple Too', kept: 'epub', file: 3 }, hers = { id: 'b', t: 'Simple too', from: 1, f: 4, cov: 'book' }, only = { id: 'c', t: 'Plenty', from: 1, cov: 'book' }, paper = { id: 'd', t: 'Grandma', from: 1 }, books = [mine, hers, only, paper];
+  assert.deepEqual(books.map(b => F.hidden(books, b)), [false, true, true, false]); assert.ok(F.hidden([...books, { id: 'e', t: 'Grandma' }], paper)); assert.ok(!F.hidden(books, { ...only, kept: 'pdf' }));
+  const r = [{ id: '1', t: 'Soup', book: 'a', src: 0 }, { id: '2', t: 'soup', book: 'b', src: 0 }, { id: '3', t: 'Rice', book: 'b', src: 2 }, { id: '4', t: 'Pie', book: 'c', src: 1 }, { id: '5', t: 'Ham', book: 'd' }], was = JSON.stringify(r), o = F.placed({ books, mine: r });
+  assert.deepEqual(o.map(x => [x.book, x.src, !!x.dup, x.was]), [['a', 0, false, undefined], ['a', 0, true, undefined], ['a', 2, false, undefined], ['', undefined, false, 'Plenty'], ['d', undefined, false, undefined]]); assert.equal(JSON.stringify(r), was);
+  hers.f = 9; assert.deepEqual(F.placed({ books, mine: r })[2].seek, 'Rice'); assert.equal(F.placed({ books, mine: r })[2].src, undefined);
+});
+
 // ---- kitchen and shopping
 import * as K from '../js/kitchen.js';
 const by = id => book.recipes.find(r => r.id === id);

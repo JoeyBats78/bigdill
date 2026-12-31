@@ -1,5 +1,5 @@
 // Bump VERSION on every release. The big food files are cached by js/foods.worker.js, not here.
-const VERSION = 'v15', CACHE = 'bigdill-' + VERSION;
+const VERSION = 'v16', CACHE = 'bigdill-' + VERSION;
 const FILES = ['./', 'app.css', 'js/app.js', 'js/art.js', 'js/plates.js', 'js/recipes.js', 'js/kitchen.js', 'js/staples.js', 'js/walmart.js', 'js/mine.js', 'js/pages.js', 'js/reader.js', 'js/bookread.js', 'js/pics.js', 'js/amounts.js', 'js/store.js', 'js/family.js', 'js/nutrition.js', 'js/foods.worker.js', 'data/manifest.json', 'data/recipes.json', 'fonts/fredoka.woff2', 'fonts/nunito.woff2', 'manifest.webmanifest', 'icons/icon.svg', 'icons/192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('bigdill-v') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
