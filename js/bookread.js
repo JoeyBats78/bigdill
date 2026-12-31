@@ -165,7 +165,7 @@ export async function reader(host, o) {
   paint(); const self = { close, draw };
   const wait = setTimeout(() => { if (!k && !gone) el.innerHTML = '<p class="rwait">Opening the book…</p>'; }, 250);
   const opts = { ...o, gone: () => gone, moved, tap: does.bars, fail: oops };
-  try { k = await (b.kept === 'epub' ? epubBook : pdfBook)(el, opts); if (gone) { k.close(); return self; } clearTimeout(wait); before = null; if (o.start?.rec != null) { if (await k.recipe(o.start.rec) === false) await k.go(b.read, 'open'); } else await k.go(o.start?.page ? o.start : b.read, 'open'); } catch (e) { clearTimeout(wait); close(); throw e; }
+  try { k = await (b.kept === 'epub' ? epubBook : pdfBook)(el, opts); if (gone) { k.close(); return self; } clearTimeout(wait); before = null; if (o.start?.rec != null) { if (await k.recipe(o.start.rec) === false) { await k.go(b.read, 'open'); o.ui.toast('Couldn’t find that recipe’s page'); } } else await k.go(o.start?.page ? o.start : b.read, 'open'); } catch (e) { clearTimeout(wait); close(); throw e; }
   if (gone) return self; if (bars) { o.look().hint = 1; o.save(); o.ui.toast('Tap the sides or swipe to turn the page. Tap the middle for the menu.'); }
   let w = el.clientWidth, h = el.clientHeight, t; eye = new ResizeObserver(() => { if (el.clientWidth === w && el.clientHeight === h) return; w = el.clientWidth; h = el.clientHeight; clearTimeout(t); t = setTimeout(() => !gone && k.size(), 120); }); eye.observe(el); document.fonts?.ready.then(() => !gone && b.kept === 'epub' && k.size()); el.focus({ preventScroll: true }); return self;
 }

@@ -160,7 +160,7 @@ app.addEventListener('input', e => {
   else if (t.id === 'fq') { S.fq = t.value; S.fm = 0; drawFl(); }
   else if (t.id === 'lf') lineSearch(t.value);
   else if (t.id === 'pl' || t.id === 'pt') { db.draft = { ...db.draft, link: $('#pl').value, text: $('#pt').value }; keep(); }
-  else if (t.dataset.d) { const k = t.dataset.d; db.draft[k] = k === 'n' || k === 'min' ? (num(t.value) > 0 ? num(t.value) : null) : t.value; keep(); if (k === 'n') drawSum(); }
+  else if (t.dataset.d) { const k = t.dataset.d; db.draft[k] = k === 'n' || k === 'min' ? (num(t.value) > 0 ? num(t.value) : null) : t.value; if (k === 'book') { delete db.draft.src; delete db.draft.at; $('#inbook')?.remove(); } keep(); if (k === 'n') drawSum(); }
   else if (t.id === 'st') { const e = ears; if (e) { e.typed = true; hush(); } sayS().text = t.value; clearTimeout(deb); deb = setTimeout(() => { db.heard = sayS().text; save(); drawSay(); }, 200); }
   else if (t.id === 'q') { S.q = t.value; S.preset = null; $('#clr').style.visibility = S.q ? 'visible' : 'hidden'; clearTimeout(deb); deb = setTimeout(search, 160); }
   else if (t.id === 'qty') { S.pick.q = t.value; drawFood(true); }
@@ -390,8 +390,9 @@ function allergies() {
 }
 
 // ---- My recipes: yours, from a pasted post
-const inFile = r => !!(bookOf(r.book)?.kept && (r.src != null || r.at)); // its page can be opened in the book
-const ownTop = r => (r.book && bookOf(r.book) ? `<button class="card row" style="padding:10px 16px;text-align:left" data-a="${inFile(r) ? 'readbook' : 'openbook'}" data-id="${r.book}" ${r.at ? `data-at="${r.at}"` : r.src != null ? `data-i="${r.src}"` : ''}><span class="grow"><h3>${esc(bookOf(r.book).t)}</h3>${r.page ? `<span class="sm">Page ${esc(r.page)}</span>` : ''}</span>${ic(inFile(r) ? 'book' : 'next')}</button>` : '') + (r.link ? `<a class="card row" style="padding:10px 16px;text-decoration:none;color:inherit" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer"><span class="grow"><h3>See it on ${esc(M.site(r.link))}</h3><span class="sm" style="text-decoration:underline;overflow-wrap:anywhere">${esc(M.shortLink(r.link))}</span></span>${ic('next')}</a>` : '') +
+const inFile = r => !!(r.book && bookOf(r.book) && (r.src != null || r.at)); // its page can be opened in the book
+const seeBook = r => { const t = bookOf(r.book).t; return `<button class="card row" id="inbook" style="padding:12px 16px;text-align:left;background:var(--y);width:100%" data-a="readbook" data-id="${r.book}" ${r.at ? `data-at="${r.at}"` : `data-i="${r.src}"`}>${ic('book', 26)}<span class="grow"><h3>Open the book to this page</h3><span class="sm cut" style="display:block">${esc(t)}${r.page ? `, page ${esc(r.page)}` : ''}</span></span>${ic('next')}</button>`; };
+const ownTop = r => (inFile(r) ? seeBook(r) : r.book && bookOf(r.book) ? `<button class="card row" style="padding:10px 16px;text-align:left" data-a="openbook" data-id="${r.book}"><span class="grow"><h3>${esc(bookOf(r.book).t)}</h3>${r.page ? `<span class="sm">Page ${esc(r.page)}</span>` : ''}</span>${ic('next')}</button>` : '') + (r.link ? `<a class="card row" style="padding:10px 16px;text-decoration:none;color:inherit" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer"><span class="grow"><h3>See it on ${esc(M.site(r.link))}</h3><span class="sm" style="text-decoration:underline;overflow-wrap:anywhere">${esc(M.shortLink(r.link))}</span></span>${ic('next')}</a>` : '') +
   (r.off.length ? `<div class="note warn"><p><b>Not counted:</b> ${esc(R.list(r.off))}.</p><button class="pill" style="margin-top:8px" data-a="editmine">Fix it</button></div>` : '') + (r.some?.length ? `<p class="sm mut">The recipe gives no amount for ${esc(R.list(r.some))}, so ${r.some.length > 1 ? 'they aren’t' : 'it isn’t'} counted.</p>` : '') + (r.fry?.length ? '<p class="sm mut">The oil for frying isn’t counted. Most of it stays in the pan, but the food soaks up some.</p>' : '') +
   (r.said && Math.abs(r.said - r.per.cal) > Math.max(40, r.said * .1) ? `<p class="note">The ${r.book ? 'book' : 'post'} says ${n0(r.said)} calories. Big Dill gets ${n0(r.per.cal)} from the ingredients.</p>` : '');
 function mine() {
@@ -428,7 +429,8 @@ async function openReader() {
   const leave = () => { if (S.rd === me) shutReader(); if (S.view === 'read') { history.replaceState(null, '', '#book/' + id); route(); } }; if (!f || !b.kept) { leave(); return askFile(id, start); }
   const mine = i => db.mine.find(r => r.book === id && r.src === i);
   try { const at = await reader($('#reader'), { book: () => bookOf(id), file: f, found: (found || []).map(x => P.junk(x.t) ? { ...x, t: '' } : x), start, look: () => db.look, ui: { esc, ic, sheet, shut: closeSheet, toast }, save: keep, back, added: i => !!mine(i),
-    recipe: async i => { const m = mine(i); if (m) return go('recipe/' + m.id); await loaded; if (!base) return toast('Still getting the food list. Try again in a moment.'); addFrom(found[i], id, i); },
+    recipe: async i => { const m = mine(i); if (m) return go('recipe/' + m.id); if (db.draft?.lines && db.draft.book === id && db.draft.src === i) return go('fix'); // already being checked: keep the changes
+      await loaded; if (!base) return toast('Still getting the food list. Try again in a moment.'); addFrom(found[i], id, i); },
     scan: (img, page) => { setDraft({ book: id, page, at: page }, 'Started a new recipe'); S.snap = { q: [], img, view: null, drawn: false, crop: [0, 0, 1, 1], busy: false, pct: 0 }; go('snap'); } });
     if (S.rd === me) me.at = at; else at.close();
   } catch (e) { console.warn('open', e); if (S.rd !== me) return; leave(); toast(e?.message === 'lib' ? 'The PDF reader isn’t on this phone yet. Connect once to download it.' : 'That book wouldn’t open. Try choosing its file again.'); }
@@ -540,7 +542,7 @@ function lineRow(l, i) {
 }
 function fix() {
   if (!book) return `<header class="y">${top('Check your recipe')}</header><main>${waitBook()}</main>`; const d = db.draft;
-  return `<header class="y">${top(d.id ? 'Change recipe' : 'Check your recipe')}</header><main>
+  return `<header class="y">${top(d.id ? 'Change recipe' : 'Check your recipe')}</header><main>${inFile(d) ? seeBook(d) : ''}
   <label class="fld"><span>Name</span><input data-d="t" maxlength="90" autocomplete="off" value="${esc(d.t)}"></label><label class="fld"><span>Link</span><input class="lnk" data-d="link" inputmode="url" autocomplete="off" placeholder="None" value="${esc(d.link)}"></label>
   <div class="two" style="gap:10px"><label class="fld"><span>Serves</span><input data-d="n" id="dn" inputmode="numeric" autocomplete="off" placeholder="How many?" value="${d.n || ''}"></label><label class="fld"><span>Minutes</span><input data-d="min" inputmode="numeric" autocomplete="off" placeholder="Skip" value="${d.min || ''}"></label></div>
   <div class="seg" role="group" aria-label="Good for">${MEALS.map(([m, t]) => `<button data-a="dmeal" data-m="${m}" aria-pressed="${d.m.includes(m)}">${t}</button>`).join('')}</div>
