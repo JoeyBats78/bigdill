@@ -100,6 +100,8 @@ export function one(base, lines, titled) {
   });
   out.t = nice(out.t).replace(/^[a-z]/, c => c.toUpperCase()); return out;
 }
+/** Not a recipe: the page with the ISBN and copyright. */
+export const junk = t => /^(?:e-?)?isbn\b|\d[\d -]{8,}\d|copyright|library of congress|all rights reserved/i.test(t);
 /** Every recipe in a book, from pages of lines already in reading order. */
 export function find(base, pages) {
   const all = pages.flatMap((ls, i) => ls.map(l => Object.assign(l, { page: l.page ?? i + 1 }))), body = med(all.filter(l => l.t.length > 25).map(l => l.h)) || med(all.map(l => l.h)), parts = []; let cur = null;
@@ -116,7 +118,7 @@ export function find(base, pages) {
     if (last && p.page - last.end <= 1 && (sub || n(p) < 2)) { last.lines.push(...p.lines.slice(sub ? 0 : p.head)); last.end = p.lines.at(-1).page; if (n(p) < 2 && !sub) hold = p; continue; }
     if (n(p) >= 2) { const lead = !p.head && hold?.head && p.page - hold.page <= 1 ? hold : null; last = { title: p.head ? null : lead && lead.lines[0].t, lines: p.lines, page: lead ? lead.page : p.page, end: p.lines.at(-1).page }; out.push(last); hold = null; } else { hold = p; last = null; }
   }
-  return out.map(p => { const r = one(base, p.lines); if (p.title) r.t = nice(clean(p.title)); return { ...r, page: p.page }; }).filter(r => r.t && r.ing.length >= 2 && r.steps.length);
+  return out.map(p => { const r = one(base, p.lines); if (p.title) r.t = nice(clean(p.title)); return { ...r, page: p.page }; }).filter(r => r.t && !junk(r.t) && r.ing.length >= 2 && r.steps.length);
 }
 /** The recipe as plain text, for keeping and for reading again. */
 export const asText = r => [r.t, ...r.info, '', 'Ingredients:', ...r.ing.map(i => i.t), '', 'Steps:', ...r.steps.map((s, i) => `${i + 1}. ${s}`)].join('\n');

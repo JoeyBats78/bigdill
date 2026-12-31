@@ -24,4 +24,4 @@ function shelf(name, store) {
   const run = async (mode, f) => { const t = (await open()).transaction(store, mode), q = f(t.objectStore(store)); return new Promise((a, b) => { t.oncomplete = () => a(q.result); t.onerror = t.onabort = () => b(t.error); }); };
   return { get: k => run('readonly', s => s.get(k)), set: (k, v) => run('readwrite', s => s.put(v, k)), del: k => run('readwrite', s => s.delete(k)) };
 }
-export const shelfFile = shelf('bigdill', 'found'), bookFile = shelf('bigdill-files', 'files');
+export const shelfFile = shelf('bigdill', 'found'), bookFile = shelf('bigdill-files', 'files'), bookPics = shelf('bigdill-pics', 'pics');

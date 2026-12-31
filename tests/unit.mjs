@@ -205,3 +205,16 @@ test('links inside an ebook', async () => {
   assert.deepEqual(target('c%203.xhtml#r2', 'OPS/text/c 1.xhtml'), ['OPS/text/c 3.xhtml', 'r2']); assert.deepEqual(target('../img/a%20b.png', 'OPS/text/c 1.xhtml'), ['OPS/img/a b.png', undefined]); assert.deepEqual(target('#n1', 'a/b.xhtml'), ['a/b.xhtml', 'n1']);
   assert.equal(plain('Crème  Brûlée & Berries'), plain('CREME BRULEE & BERRIES'));
 });
+
+test('photos go with the right recipe', async () => {
+  const { matchPics } = await import('../js/pics.js'), r = i => ({ r: i }), p = x => ({ p: x, alt: 'image' }), n = x => ({ n: x }), f = { f: 1 }, size = [500, 500, 500];
+  const is = (line, want) => a.deepEqual(matchPics([f, ...line], size, ['Plum Cake', 'Lentil Soup', 'Corn Salad']), want);
+  is([r(0), p('a'), n(500), r(1), p('b'), n(500), r(2), n(500)], { 0: 'a', 1: 'b' }); // under the name
+  is([p('a'), r(0), n(500), p('b'), r(1), n(500), p('c'), r(2), n(500)], { 0: 'a', 1: 'b', 2: 'c' }); // above the name, one long chapter
+  is([r(0), n(500), p('a'), r(1), n(500), p('b'), r(2), n(500), p('c')], { 0: 'a', 1: 'b', 2: 'c' }); // at the end of each recipe
+  is([p('a'), r(0), n(500), f, p('x'), f, r(1), n(500), f, p('c'), r(2), n(500)], { 0: 'a', 1: 'x', 2: 'c' }); // a page of its own
+  is([p('z'), n(3000), r(0), n(500)], {}); // a chapter opener is nobody's
+  is([r(0), n(2500), p('z'), n(900)], {}); // long after the recipe ended
+  is([r(0), n(500), { p: 'a', alt: 'Corn Salad' }, r(1), n(500), f, r(2), n(500)], { 2: 'a' }); // the book says so itself
+});
+test('the ISBN page is not a recipe', async () => { const { junk } = await import('../js/pages.js'); for (const t of ['Isbn 9780525611646', 'eISBN: 978-0-525-61164-6', 'Copyright 2021']) a.ok(junk(t), t); for (const t of ['Menemen', 'Baked za’atar tomatoes and mascarpone', '7-Up Cake', '1-2-3-4 Cake']) a.ok(!junk(t), t); });

@@ -122,14 +122,15 @@ export function blocks(doc) {
 export async function openEpub(buf) {
   const z = await unzip(buf), parse = (s, t = 'application/xhtml+xml') => { const d = new DOMParser().parseFromString(s, t); return d.querySelector('parsererror') ? new DOMParser().parseFromString(s, 'text/html') : d; }; if (!z['META-INF/container.xml']) throw Error('kind');
   const opf = parse(await z['META-INF/container.xml'](), 'text/xml').querySelector('rootfile').getAttribute('full-path'), o = parse(await z[opf](), 'text/xml'), dir = opf.replace(/[^/]*$/, ''), all = n => [...o.getElementsByTagNameNS('*', n)], tag = n => all(n)[0]?.textContent.trim();
-  const enc = z['META-INF/encryption.xml'] ? await z['META-INF/encryption.xml']() : '', items = {}; for (const i of all('item')) items[i.getAttribute('id')] = { f: decodeURIComponent(new URL(i.getAttribute('href'), 'http://x/' + dir).pathname.slice(1)), nav: /\bnav\b/.test(i.getAttribute('properties') || '') };
+  const enc = z['META-INF/encryption.xml'] ? await z['META-INF/encryption.xml']() : '', items = {}; for (const i of all('item')) items[i.getAttribute('id')] = { f: decodeURIComponent(new URL(i.getAttribute('href'), 'http://x/' + dir).pathname.slice(1)), nav: /\bnav\b/.test(i.getAttribute('properties') || ''), face: /cover-image/.test(i.getAttribute('properties') || '') };
   const spine = all('itemref').map(r => items[r.getAttribute('idref')]?.f).filter(f => z[f]), locked = spine.some(f => enc.includes(f.split('/').pop())), toc = [];
   try {
     const nav = Object.values(items).find(i => i.nav && z[i.f]), ncx = items[all('spine')[0]?.getAttribute('toc')], depth = (e, n) => { let d = -1; for (; e; e = e.parentElement) if (e.localName === n) d++; return Math.max(0, d); };
     if (nav) { const d = parse(await z[nav.f]()), l = [...d.querySelectorAll('nav')], n = l.find(x => /toc/.test(x.getAttribute('epub:type') || x.getAttributeNS('http://www.idpf.org/2007/ops', 'type') || '')) || l[0] || d; for (const a of n.querySelectorAll('a[href]')) toc.push({ t: a.textContent, d: depth(a, 'ol'), href: a.getAttribute('href'), from: nav.f }); }
     else if (ncx && z[ncx.f]) for (const p of parse(await z[ncx.f](), 'text/xml').getElementsByTagNameNS('*', 'navPoint')) { const kid = n => [...p.children].find(c => c.localName === n), src = kid('content')?.getAttribute('src'); if (src) toc.push({ t: kid('navLabel')?.textContent || '', d: depth(p, 'navPoint'), href: src, from: ncx.f }); }
   } catch { /* a broken contents list: the book still opens */ }
-  return { z, parse, tag, spine, locked, toc: toc.map(x => ({ ...x, t: x.t.replace(/\s+/g, ' ').trim() })).filter(x => x.t) };
+  const meta = all('meta').find(m => m.getAttribute('name') === 'cover')?.getAttribute('content'), cover = Object.values(items).find(i => i.face)?.f || items[meta]?.f || '';
+  return { z, parse, tag, spine, locked, cover, toc: toc.map(x => ({ ...x, t: x.t.replace(/\s+/g, ' ').trim() })).filter(x => x.t) };
 }
 async function epub(base, buf, go) {
   const { z, parse, tag, spine, locked } = await openEpub(buf), who = { t: tag('title'), by: tag('creator') }; if (locked) return { ...who, found: [], locked: true };

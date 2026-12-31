@@ -92,3 +92,4 @@ header .bk{width:96px;height:128px;box-shadow:0 0 0 4px #ffffff80}
 .rdoc :is(ul,ol){padding-left:1.4em}.rdoc a{color:var(--pl)}.rdoc img{max-width:100%;max-height:var(--ph);height:auto;object-fit:contain;break-inside:avoid;border-radius:6px}.rdoc figure{text-align:center}.rdoc td,.rdoc th{padding:4px 8px 4px 0;text-align:left;vertical-align:top}.rdoc pre{white-space:pre-wrap;font:inherit}.rdoc p{orphans:2;widows:2}
 .rl{max-height:50dvh;overflow-y:auto;overscroll-behavior:contain}.rli{display:flex;align-items:center;gap:10px;min-height:50px;text-align:left;font-weight:700;border-bottom:2px solid var(--line)}[hidden]{display:none!important}
 .rscroll{position:absolute;inset:0;overflow:hidden}.rsheet{position:absolute;inset:0;pointer-events:none}
+.res.ph{padding:8px 14px 8px 8px;min-height:88px}.th{width:72px;height:72px;border-radius:16px;object-fit:cover;flex:none;background:var(--l);display:grid;place-items:center}

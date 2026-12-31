@@ -7,8 +7,11 @@ const seeded = JSON.stringify({ v: 1, foods: {}, log: {}, weights: {}, water: {}
 const fix = f => path.join(__dirname, 'fixtures', f), bare = JSON.stringify({ v: 1, foods: {}, log: {}, weights: {}, water: {}, goal, recent: [] });
 (async () => {
   await new Promise(r => srv.listen(0, r)); const url = `http://localhost:${srv.address().port}/`, b = await chromium.launch(); let bad = 0;
+  let busy = 0; const line = []; // nine at a time: more starves a small machine
   const flow = async (name, fn, { seed = seeded, init, w = 412, sw } = {}) => {
     if (process.argv[3] && !name.includes(process.argv[3])) return;
+    if (busy >= 9) await new Promise(r => line.push(r)); else busy++; try { await one(name, fn, { seed, init, w, sw }); } finally { const next = line.shift(); if (next) next(); else busy--; }
+  }, one = async (name, fn, { seed, init, w, sw }) => {
     const c = await b.newContext({ viewport: { width: w, height: 892 }, deviceScaleFactor: out ? 2 : 1, hasTouch: true, isMobile: true, acceptDownloads: true, serviceWorkers: sw ? 'allow' : 'block' }), p = await c.newPage(), errs = [];
     p.setDefaultTimeout(15000); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && !/ERR_|404/.test(m.text()) && errs.push(m.text()));
     if (seed) await p.addInitScript(s => { if (!localStorage.getItem('bigdill.v1')) localStorage.setItem('bigdill.v1', s); }, seed); if (init) await p.addInitScript(init);
@@ -122,6 +125,15 @@ const fix = f => path.join(__dirname, 'fixtures', f), bare = JSON.stringify({ v:
       await p.goto(url + '#editbook'); await p.fill('[name=t]', 'From my shelf'); await p.click('text="Add cookbook"'); a.equal(await p.locator('text="Read"').count(), 0); await p.click('[data-a=editbook]'); await file('[data-a=bookfile]', 'pictures.epub'); await p.waitForSelector('text="Found 4 recipes"'); await p.waitForSelector('text="Read"'); const b = (await store(p)).books; a.equal(b.length, 2); a.equal(b[1].t, 'From my shelf'); a.equal(b[1].kept, 'epub'); await p.click('text="Read"'); await p.waitForSelector('.rdoc'); await shot('read-small'); await p.mouse.click(180, 640); await p.waitForSelector('#reader.bars'); await p.waitForTimeout(250); await shot('read-small-bars');
       await p.click('[data-r=back]'); await p.click('[data-a=editbook]'); await p.fill('[name=t]', 'New name'); await p.click('text="Save"'); const y = (await store(p)).books[1]; a.equal(y.t, 'New name'); a.equal(y.kept, 'epub'); a.ok(y.read);
     }, { seed: bare, w: 360 }),
+    flow('book covers and recipe photos', async (p, shot) => {
+      const color = s => p.waitForSelector(s).then(() => p.locator(s).first().evaluate(async i => { await i.decode(); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 1; g.drawImage(i, i.naturalWidth / 2, i.naturalHeight / 2, 1, 1, 0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); })), near = (x, y) => a.ok(x.every((v, i) => Math.abs(v - y[i]) < 14), `${x} is not ${y}`), C = [[220, 60, 40], [240, 200, 40], [60, 120, 230], [150, 60, 170]];
+      const imp = async f => { await p.goto(url + '#editbook'); const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('[data-a=importbook]')]); await fc.setFiles(fix(f)); await p.waitForSelector('text=/^Found/', { timeout: 40000 }); await p.click('text="Save"'); };
+      await imp('pictures.epub'); await p.waitForSelector('#fl img.th'); a.equal(await p.locator('#fl img.th').count(), 4); for (let i = 0; i < 4; i++) near(await color(`#fl .res >> nth=${i} >> img`), C[i]); near(await color('header .bk img'), [20, 160, 110]); await shot('photos-epub');
+      await imp('photos.pdf'); await p.waitForSelector('#fl img.th'); const n = await p.locator('#fl .res').count(); a.equal(n, 4); near(await color('#fl .res >> nth=0 >> img'), C[0]); near(await color('#fl .res >> nth=1 >> img'), C[1]); near(await color('#fl .res >> nth=2 >> img'), C[2]); a.equal(await p.locator('#fl .res >> nth=3 >> img').count(), 0); a.equal(await p.locator('#fl .res >> nth=3 >> .th svg').count(), 1); await shot('photos-pdf');
+      await p.goto(url + '#meals'); await p.waitForSelector('.shelf img >> nth=1'); near(await color('.shelf img'), [20, 160, 110]); await shot('covers');
+      // A book kept by v11 gets its cover and photos by itself, and a removed cover stays removed
+      await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('bigdill.v1')); for (const b of d.books) { b.pic = ''; delete b.cov; } localStorage.setItem('bigdill.v1', JSON.stringify(d)); indexedDB.deleteDatabase('bigdill-pics'); }); await p.reload(); await p.waitForSelector('.shelf img >> nth=1'); await p.click('.shelf button'); await p.waitForSelector('#fl img.th'); await p.click('[data-a=editbook]'); await p.click('[data-a=nocover]'); await p.click('text="Save"'); await p.goto(url + '#meals'); await p.waitForTimeout(700); a.equal(await p.locator('.shelf img').count(), 1);
+    }, { seed: bare }),
     flow('recipes: voice', async p => {
       await p.goto(url + '#meals'); await p.waitForSelector('#mic'); await p.click('#mic'); await p.waitForFunction(() => document.querySelector('#rq').value === 'beef taco'); await p.waitForSelector('.rec'); a.match(await p.locator('.rec').first().textContent(), /Classic beef tacos/);
     }, { init: () => { window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { setTimeout(() => { this.onresult({ results: [[{ transcript: 'Show me some beef taco recipes' }]] }); this.onend(); }, 60); } stop() {} }; } }),
