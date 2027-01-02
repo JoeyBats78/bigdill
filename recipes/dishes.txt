@@ -1,0 +1,348 @@
+# Modern dishes and drinks for the food search, as usually served in the US. tools/build_more.py adds them up from USDA ingredients.
+# name|other names|serving, grams as served (the first is what the ingredients make)|ingredient grams, raw or as bought, for that serving
+# Keys are from ingredients.txt and more.txt, or the @ lines here. Oil is what stays in the food.
+@cola|Soft drink, cola
+@dietcola|Soft drink, cola, diet
+@gingerale|Soft drink, ginger ale
+@clubsoda|Beverages, carbonated, club soda
+@tonic|Water, tonic
+@cran|Cranberry juice cocktail, bottled
+@lemonade|Lemonade, fruit juice drink
+@pinejuice|Pineapple juice, 100%
+@tomjuice|Tomato juice, 100%
+@blacktea|Tea, hot, leaf, black
+@greentea|Tea, hot, leaf, green
+@gin|Gin
+@tequila|Tequila
+@whiskey|Whiskey
+@coffeeliq|Liqueur, coffee flavored
+@bubbly|Alcoholic beverage, wine, table, white
+@lightbeer|Beer, light
+@icecream|Ice cream, vanilla
+@tots|Potato, french fries, from frozen, baked
+@surimi|Fish, surimi
+# Mexican and Latin
+Birria tacos|quesabirria, birria taco|3 tacos~330|chuck 190,corntort 78,jack 45,canola 8,onion 25,tomato 20,ancho 4,cilantro 4,salt 2.2
+Birria ramen||1 bowl~620|chuck 120,eggnoodles 75,beefbroth 380,onion 25,ancho 5,cilantro 5,lime 8,canola 5,salt 2.5
+Carne asada tacos|street tacos, steak taco|3 tacos~270|skirt 170,corntort 72,onion 25,cilantro 5,lime 10,canola 6,salt 1.8
+Carnitas tacos|pulled pork taco|3 tacos~270|porkshould 180,corntort 72,onion 25,cilantro 5,salsaverde 30,salt 1.6
+Al pastor tacos|pastor taco|3 tacos~270|porkshould 165,corntort 72,canpine 35,onion 20,cilantro 5,canola 5,salt 1.8
+Baja fish tacos|fish taco|2 tacos~290|cod 120,flourtort 90,flour 20,beer 20,canola 14,cabbage 45,fullmayo 18,lime 8,salt 1.4
+Shrimp tacos||2 tacos~260|shrimp 130,flourtort 90,cabbage 40,fullmayo 14,canola 7,lime 8,salt 1.2
+Chicken street tacos||3 tacos~265|chxthigh 170,corntort 72,onion 25,cilantro 5,canola 6,salt 1.8
+Barbacoa|barbacoa beef|4 oz~113|chuck 165,onion 15,chiles 10,cider 8,salt 1.3
+Burrito bowl, chicken|chicken burrito bowl, chicken rice bowl|1 bowl~560|chxthigh 145,whiterice 62,blackbeans 90,salsa 90,jack 28,fullsour 28,romaine 30,corn 40,canola 8,salt 2
+Burrito bowl, steak|steak burrito bowl|1 bowl~560|sirloin 145,whiterice 62,blackbeans 90,salsa 90,jack 28,fullsour 28,romaine 30,corn 40,canola 8,salt 2
+California burrito||1 burrito~480|skirt 165,flourtort 110,fries 110,cheddar 45,guac 40,salsa 40,canola 8,salt 1.6
+Breakfast burrito with sausage||1 burrito~330|egg 100,sausage 65,flourtort 90,hashbrown 55,cheddar 30,salsa 25,canola 4,salt .6
+Breakfast taco, egg and bacon|breakfast tacos|1 taco~125|egg 60,bacon 22,flourtort 38,cheddar 14,salsa 12,salt .2
+Chilaquiles||1 plate~380|chips 75,salsaverde 140,egg 100,quesofresco 30,fullsour 20,onion 15,canola 7,salt .5
+Huevos rancheros||1 plate~350|egg 100,corntort 52,pinto 90,salsa 90,quesofresco 25,canola 9,salt .5
+Sopes with chicken||2 sopes~300|masa 75,chxthigh 90,refried 60,romaine 20,quesofresco 25,fullsour 20,canola 12,salt 1.4
+Elote|Mexican street corn, corn on the cob with mayo and cheese|1 ear~160|freshcorn 120,fullmayo 15,cotija 14,fullsour 8,chilipow .5,lime 5
+Esquites|street corn in a cup, street corn salad|1 cup~200|corn 150,fullmayo 18,cotija 18,fullsour 12,lime 8,chilipow .7,butter 5
+Pupusas, cheese|pupusa|1 pupusa~130|masa 52,quesofresco 30,canola 4,salt .5
+Pupusas, pork and cheese|pupusa revuelta|1 pupusa~140|masa 50,porkshould 35,quesofresco 15,refried 15,canola 4,salt .6
+Arepa with cheese|arepa|1 arepa~150|masa 65,quesofresco 35,canola 5,salt .5
+Empanada, beef, baked||1 empanada~125|flour 42,butter 13,gbeef 45,onion 15,egg 6,greenolives 4,salt .6
+Ceviche, shrimp|ceviche|1 cup~230|shrimp 130,lime 30,tomato 50,redonion 20,cucumber 30,cilantro 5,avocado 25,salt 1.2
+Aguachile||1 cup~230|shrimp 140,lime 40,cucumber 50,redonion 15,serrano 5,cilantro 6,salt 1.3
+Queso dip|chile con queso, white queso|1/4 cup~65|american 34,wholemilk 20,chiles 10
+Queso fundido with chorizo||1/4 cup~70|jack 45,chorizo 25
+Loaded nachos with beef|nachos supreme, nachos|1 plate~420|chips 110,gbeef 110,cheddar 65,refried 60,salsa 50,fullsour 30,jalapeno 10,salt .8
+Chicken quesadilla||1 quesadilla~240|flourtort 90,chxbreast 95,jack 65,canola 6,salt .6
+Steak quesadilla||1 quesadilla~240|flourtort 90,sirloin 95,jack 65,canola 6,salt .6
+Cheese quesadilla||1 quesadilla~150|flourtort 75,jack 70,butter 5
+Chicken fajitas with tortillas|fajitas|3 fajitas~390|chxbreast 170,flourtort 105,redpepper 60,greenpepper 50,onion 60,canola 12,salt 1.8
+Steak fajitas with tortillas||3 fajitas~390|skirt 170,flourtort 105,redpepper 60,greenpepper 50,onion 60,canola 10,salt 1.8
+Chicken tortilla soup||1 1/2 cups~370|chxbreast 70,fullchxbroth 220,diced 60,corn 25,blackbeans 30,chips 12,jack 12,onion 15,canola 4
+Pozole rojo with pork|posole|1 1/2 cups~400|porkshould 95,hominy 110,fullchxbroth 210,ancho 4,cabbage 20,onion 10,salt .6
+Churros||2 churros~70|flour 26,butter 7,sugar 11,egg 8,canola 9,cinnamon .4
+Tres leches cake||1 slice~150|flour 22,sugar 24,egg 28,evapmilk 26,condmilk 24,wholemilk 14,heavycream 20,vanilla 1
+Horchata|rice milk drink, agua de horchata|1 cup~245|riceflour 15,sugar 22,wholemilk 60,cinnamon .5,water 160
+Agua fresca, watermelon||1 cup~245|watermelon 180,sugar 10,lime 5,water 60
+Plantain chips, fried|tostones, fried green plantains|1 cup~110|plantain 125,canola 15,salt .7
+Sweet fried plantains|maduros, platanos maduros|1 cup~140|plantain 165,canola 13
+Cuban sandwich|cubano|1 sandwich~290|whitebread 100,porkshould 95,ham 55,swiss 42,pickle 20,dijon 8,butter 8
+Ropa vieja||1 cup~240|flank 190,tomsauce 60,redpepper 30,onion 30,greenolives 10,oliveoil 8,salt 1
+Arroz con pollo||1 1/2 cups~340|chxthigh 130,whiterice 65,tomsauce 30,redpepper 20,onion 20,peas 15,oliveoil 9,salt 1.8
+Mofongo with pork rinds|mofongo|1 cup~200|plantain 190,porkbelly 20,canola 16,garlic 6,salt 1
+Chicken mole||1 cup~240|chxthigh 160,ancho 8,tomato 30,peanuts 6,sesame 3,darkchoc 5,onion 20,canola 6,fullchxbroth 70,salt .7
+# Indian and South Asian
+Chicken tikka masala|tikka masala|1 cup~245|chxthigh 145,tomsauce 70,heavycream 28,yogurt 20,onion 25,ghee 8,ginger 3,garlic 3,curry 1.5,salt .8
+Butter chicken|murgh makhani|1 cup~245|chxthigh 145,tomsauce 70,heavycream 32,butter 12,yogurt 20,onion 15,cashews 5,ginger 3,garlic 3,salt .8
+Chicken korma||1 cup~245|chxthigh 145,yogurt 45,heavycream 20,cashews 14,onion 35,ghee 10,ginger 3,garlic 3,salt 1.3
+Chicken vindaloo||1 cup~245|chxthigh 155,onion 45,tomato 45,distvin 10,canola 10,garlic 5,driedchile 2,salt 1.4
+Lamb rogan josh|rogan josh|1 cup~245|lambshould 165,yogurt 40,onion 45,ghee 8,ginger 3,garlic 3,salt 1.4
+Saag paneer|palak paneer, spinach paneer|1 cup~240|paneer 75,spinach 170,onion 25,heavycream 15,ghee 10,ginger 3,garlic 3,salt 1.1
+Paneer tikka masala|paneer butter masala|1 cup~245|paneer 90,tomsauce 85,heavycream 28,onion 30,ghee 9,ginger 3,garlic 3,salt .6
+Chana masala|chickpea curry, chole|1 cup~240|chickpeas 150,tomato 60,onion 40,canola 8,ginger 3,garlic 3,curry 1.5,salt .8
+Dal tadka|yellow dal, lentil dal|1 cup~240|redlentils 52,onion 20,tomato 25,ghee 9,garlic 3,ginger 2,turmeric .5,salt 1.3,water 180
+Dal makhani||1 cup~240|dryblack 42,butter 12,heavycream 15,tomsauce 40,onion 15,ginger 3,salt .9,water 160
+Aloo gobi||1 cup~180|potato 95,cauliflower 95,onion 20,tomato 20,canola 9,turmeric .5,salt 1
+Chicken biryani|biryani|1 1/2 cups~330|chxthigh 120,whiterice 70,yogurt 25,onion 35,ghee 12,ginger 3,garlic 3,salt 1.8
+Vegetable biryani||1 1/2 cups~310|whiterice 72,mixedveg 80,onion 35,yogurt 20,cashews 8,ghee 12,salt 1.8
+Tandoori chicken||1 leg and thigh~150|chxthigh 185,yogurt 25,lemonjuice 5,canola 3,garlic 3,salt 1.4
+Samosa, potato|vegetable samosa|1 samosa~80|flour 24,potato 42,peas 8,canola 9,salt .6
+Vegetable pakora|onion bhaji, pakoras|4 pieces~110|besan 28,onion 45,potato 25,canola 14,salt .8
+Garlic naan||1 piece~100|naan 92,butter 7,garlic 2
+Roti|chapati, phulka|1 roti~45|wwflour 32,ghee 2
+Paratha|aloo paratha|1 paratha~110|wwflour 45,potato 35,ghee 10,salt .6
+Masala dosa|dosa|1 dosa~230|riceflour 48,mung 13,potato 90,onion 20,canola 11,salt 1.2
+Idli||2 idli~90|riceflour 20,mung 8,salt .5
+Mango lassi||1 cup~245|yogurt 120,mango 90,sugar 12,wholemilk 30
+Raita||1/4 cup~60|yogurt 45,cucumber 15,salt .2
+Gulab jamun||2 pieces~80|drymilk 16,flour 5,ghee 7,sugar 26,wholemilk 8
+Golden milk|turmeric latte|1 cup~245|wholemilk 235,honey 8,turmeric 1,ginger 1
+# East and Southeast Asian
+Chicken banh mi|banh mi|1 sandwich~290|chxthigh 110,whitebread 100,carrot 30,radish 20,cucumber 25,fullmayo 16,cilantro 4,jalapeno 5,fullsoy 5,sugar 4,canola 3
+Pork banh mi||1 sandwich~290|porkshould 110,whitebread 100,carrot 30,radish 20,cucumber 25,fullmayo 16,cilantro 4,jalapeno 5,fullsoy 5,sugar 4
+Vermicelli bowl with grilled pork|bun thit nuong, vermicelli noodle bowl|1 bowl~500|porkshould 130,ricenoodles 75,romaine 40,cucumber 40,carrot 30,beansprouts 30,peanuts 12,fishsauce 14,sugar 14,canola 6
+Spring rolls, fresh, with shrimp|summer rolls, fresh spring roll|2 rolls~180|ricepaper 20,shrimp 55,ricenoodles 20,romaine 20,carrot 15,cucumber 15,mint 3
+Peanut dipping sauce||2 tbsp~34|pb 14,hoisin 10,ricevin 4,water 6
+Pho, beef|beef pho, pho|1 large bowl~850|ricenoodles 85,eyeround 110,beefbroth 480,beansprouts 35,onion 15,basil 4,cilantro 4,fishsauce 12,salt 1.2
+Pho, chicken|chicken pho|1 large bowl~850|ricenoodles 85,chxbreast 110,fullchxbroth 420,beansprouts 35,onion 15,basil 4,cilantro 4,fishsauce 8
+Pad thai with chicken||1 plate~420|ricenoodles 90,chxbreast 90,egg 50,beansprouts 50,peanuts 18,tamarind 10,sugar 16,fishsauce 14,canola 18,scallion 10
+Pad thai with shrimp||1 plate~420|ricenoodles 90,shrimp 90,egg 50,beansprouts 50,peanuts 18,tamarind 10,sugar 16,fishsauce 14,canola 18,scallion 10
+Pad see ew with chicken||1 plate~420|ricenoodles 100,chxthigh 110,broccoli 70,egg 50,fullsoy 14,oyster 14,sugar 7,canola 20
+Drunken noodles with chicken|pad kee mao|1 plate~420|ricenoodles 100,chxthigh 110,redpepper 40,basil 8,onion 25,fullsoy 12,oyster 14,fishsauce 6,sugar 7,canola 20
+Thai green curry with chicken|green curry|1 cup~240|chxthigh 100,coconutmilk 100,bamboo 30,eggplant 30,fishsauce 8,sugar 4,greenchile 6,basil 3
+Thai red curry with chicken|red curry|1 cup~240|chxthigh 100,coconutmilk 100,bamboo 30,redpepper 30,fishsauce 8,sugar 4,redchile 5,basil 3
+Massaman curry with beef|massaman|1 cup~245|chuck 110,coconutmilk 90,potato 60,onion 20,peanuts 9,fishsauce 7,sugar 6
+Panang curry with chicken|panang|1 cup~240|chxthigh 120,coconutmilk 105,redpepper 25,pb 7,fishsauce 8,sugar 6
+Tom yum soup with shrimp|tom yum|1 1/2 cups~360|shrimp 75,mushroom 40,tomato 30,lime 12,fishsauce 14,lemongrass 5,water 240
+Tom kha gai|coconut chicken soup|1 1/2 cups~360|chxbreast 75,coconutmilk 110,mushroom 35,lime 10,fishsauce 12,fullchxbroth 110
+Thai fried rice with chicken||1 1/2 cups~300|whiterice 78,chxbreast 75,egg 45,onion 25,tomato 20,canola 14,fishsauce 8,fullsoy 6
+Thai basil chicken|pad krapow, holy basil chicken|1 cup~220|gchx 170,basil 10,redpepper 30,garlic 6,oyster 12,fullsoy 6,fishsauce 5,sugar 4,canola 12
+Chicken satay||4 skewers~130|chxthigh 165,coconutmilk 15,canola 4,sugar 4,salt 1
+Papaya salad|som tum|1 cup~180|papaya 120,tomato 25,greenbeans 15,peanuts 8,fishsauce 9,sugar 7,lime 8
+Thai iced tea|thai tea|16 oz with ice~360|blacktea 220,sugar 26,condmilk 20,halfhalf 35
+Bubble milk tea with boba|boba tea, boba, milk tea, bubble tea, pearl milk tea|16 oz~450|blacktea 230,wholemilk 90,sugar 30,tapioca 28
+Taro milk tea with boba|taro boba|16 oz~450|wholemilk 180,sugar 32,tapioca 28,water 130
+Fruit tea with boba|mango green tea boba|16 oz~450|greentea 250,mango 50,sugar 32,tapioca 28
+Poke bowl, tuna|ahi poke bowl, poke|1 bowl~480|freshtuna 130,whiterice 70,edamame 35,cucumber 40,avocado 40,fullsoy 14,sesameoil 6,scallion 5,sesame 2
+Poke bowl, salmon|salmon poke bowl|1 bowl~480|salmon 130,whiterice 70,edamame 35,cucumber 40,avocado 40,fullsoy 14,sesameoil 6,scallion 5,sesame 2
+Ahi poke||4 oz~113|freshtuna 102,fullsoy 7,sesameoil 4,scallion 3,sesame 1
+Sushi burrito, salmon||1 burrito~380|whiterice 75,salmon 95,avocado 45,cucumber 35,nori 3,fullmayo 10,ricevin 8,sugar 4,salt .8
+Spicy tuna roll||8 pieces~225|whiterice 52,freshtuna 65,fullmayo 12,sriracha 4,cucumber 15,nori 3,ricevin 8,sugar 4,salt .8
+California roll||8 pieces~225|whiterice 54,surimi 45,avocado 30,cucumber 20,fullmayo 5,nori 3,ricevin 8,sugar 4,salt .8
+Salmon avocado roll||8 pieces~225|whiterice 54,salmon 55,avocado 32,nori 3,ricevin 8,sugar 4,salt .8
+Shrimp tempura roll||8 pieces~240|whiterice 54,shrimp 50,flour 14,canola 9,avocado 20,cucumber 15,nori 3,fullmayo 5,ricevin 8,sugar 5,salt .8
+Philadelphia roll|philly roll|8 pieces~225|whiterice 54,smokedsalmon 45,fullcreamch 30,cucumber 15,nori 3,ricevin 8,sugar 4,salt .7
+Salmon nigiri||2 pieces~70|whiterice 14,salmon 30,ricevin 2,sugar 1,salt .2
+Salmon sashimi||6 slices~85|salmon 85
+Tonkotsu ramen|ramen bowl, pork ramen|1 bowl~700|eggnoodles 95,porkbelly 60,egg 50,fullchxbroth 380,lard 12,fullsoy 14,scallion 8,nori 1,salt 1
+Miso ramen||1 bowl~700|eggnoodles 95,gpork 50,egg 50,miso 30,fullchxbroth 300,corn 25,butter 6,beansprouts 30,scallion 8
+Chicken katsu||1 cutlet~170|chxbreast 145,panko 24,flour 8,egg 15,canola 16,salt .9
+Katsu curry with rice|chicken katsu curry|1 plate~480|chxbreast 120,panko 20,flour 14,egg 12,canola 18,whiterice 62,potato 40,carrot 30,onion 30,curry 3,salt 2
+Gyudon|beef bowl|1 bowl~430|ribeye 110,whiterice 78,onion 50,fullsoy 16,sugar 8,sake 15
+Chicken teriyaki bowl|teriyaki chicken and rice|1 bowl~430|chxthigh 150,whiterice 70,teriyaki 40,broccoli 50,canola 5
+Salmon teriyaki||1 fillet~150|salmon 155,teriyaki 28,canola 4
+Gyoza, pork, pan fried|potstickers, dumplings|6 pieces~150|wonton 55,gpork 55,cabbage 35,canola 7,fullsoy 4,sesameoil 2
+Korean fried chicken|KFC korean style|4 pieces~220|wings 250,cornstarch 22,canola 16,sugar 12,chilisauce 18,garlic 4,fullsoy 6
+Bulgogi|korean bbq beef|4 oz~113|ribeye 145,fullsoy 12,sugar 7,sesameoil 4,garlic 3,pear 10
+Galbi|korean short ribs, kalbi|4 oz~113|shortribs 155,fullsoy 12,sugar 8,sesameoil 3,garlic 3
+Bibimbap with beef|bibimbap|1 bowl~520|whiterice 75,sirloin 85,egg 50,spinach 50,carrot 30,beansprouts 40,mushroom 30,chilisauce 20,sesameoil 9,fullsoy 9,sugar 5
+Japchae||1 cup~200|ricenoodles 50,sirloin 30,spinach 25,carrot 20,mushroom 20,onion 15,sesameoil 8,fullsoy 10,sugar 7
+Tteokbokki|spicy rice cakes|1 cup~240|riceflour 68,chilisauce 28,sugar 10,scallion 8,fullsoy 6,water 120
+Kimchi fried rice with egg|kimchi fried rice|1 1/2 cups~330|whiterice 78,kimchi 80,egg 50,canola 10,sesameoil 4,fullsoy 6
+Kimbap|gimbap|1 roll~230|whiterice 52,nori 3,egg 25,carrot 20,spinach 20,ham 25,sesameoil 5,pickle 12,salt .6
+Korean corn dog|k-dog|1 corn dog~140|hotdog 45,flour 34,mozz 20,panko 8,canola 13,sugar 6
+Orange chicken, takeout style||1 cup~190|chxthigh 120,cornstarch 22,flour 8,canola 18,sugar 22,oj 15,ricevin 8,fullsoy 9
+General Tso's chicken, takeout style||1 cup~190|chxthigh 120,cornstarch 24,flour 6,canola 18,sugar 17,fullsoy 12,ricevin 8
+Mongolian beef||1 cup~200|flank 155,cornstarch 12,canola 14,brownsugar 17,fullsoy 16,scallion 20
+Chicken lettuce wraps||4 wraps~260|gchx 145,waterchest 40,mushroom 30,romaine 50,hoisin 20,fullsoy 7,canola 9,scallion 8
+Dan dan noodles||1 bowl~380|eggnoodles 95,gpork 60,tahini 14,chilisauce 12,fullsoy 12,canola 10,peanuts 6,bokchoy 30
+Mapo tofu||1 cup~230|tofu 150,gpork 40,blackbeansauce 14,canola 9,fullsoy 5,garlic 4,scallion 6,cornstarch 3
+Soup dumplings|xiao long bao|6 dumplings~170|flour 48,gpork 75,fullchxbroth 40,sesameoil 3,fullsoy 5
+Bao buns with pork belly|pork belly bao, steamed buns|2 buns~190|flour 55,porkbelly 75,sugar 8,hoisin 12,cucumber 20,scallion 5,canola 3
+Hot pot, beef and vegetables|shabu shabu|1 bowl~600|ribeye 120,napa 90,mushroom 50,tofu 50,ricenoodles 30,fullchxbroth 220
+Chicken adobo||1 cup~230|chxthigh 200,fullsoy 18,distvin 20,garlic 6,canola 5
+Pancit||1 1/2 cups~280|ricenoodles 65,chxbreast 50,cabbage 50,carrot 30,canola 11,fullsoy 12
+Lumpia|filipino egg rolls|4 pieces~110|wonton 38,gpork 42,carrot 12,onion 10,canola 12,salt .4
+Hainanese chicken rice|chicken and rice, hainan|1 plate~430|thighskin 170,whiterice 80,cucumber 40,ginger 4,garlic 3,salt 2
+Laksa||1 bowl~650|ricenoodles 75,shrimp 70,coconutmilk 130,friedtofu 30,beansprouts 35,fullchxbroth 220,fishsauce 8
+Nasi goreng||1 1/2 cups~320|whiterice 80,egg 50,chxbreast 50,canola 14,fullsoy 14,sugar 6,onion 20
+Chicken chow fun||1 plate~420|ricenoodles 105,chxthigh 100,beansprouts 50,scallion 15,canola 22,fullsoy 16
+Hawaiian plate lunch, kalua pork|kalua pork with rice|1 plate~480|porkshould 190,whiterice 75,cabbage 50,pasta 20,fullmayo 15,salt 2
+Loco moco||1 plate~480|beef80 130,egg 50,whiterice 72,beefbroth 80,flour 6,butter 8,onion 20,salt .8
+Hmong sausage|hmong pork sausage|1 link~113|gpork 128,lemongrass 3,garlic 2,salt 1.7
+# Mediterranean, Middle Eastern, African
+Chicken shawarma wrap|shawarma|1 wrap~330|chxthigh 165,whitepita 70,cucumber 30,tomato 30,tahini 14,yogurt 14,oliveoil 6,salt 1.6
+Chicken shawarma bowl|chicken over rice, halal cart chicken|1 bowl~520|chxthigh 170,whiterice 70,romaine 40,tomato 40,tahini 12,yogurt 30,fullmayo 10,oliveoil 8,salt 2.2
+Gyro|gyros, lamb gyro|1 gyro~310|glamb 75,beef80 55,whitepita 75,tomato 30,onion 20,yogurt 35,cucumber 10,salt 1.5
+Chicken gyro||1 gyro~310|chxthigh 150,whitepita 75,tomato 30,onion 20,yogurt 35,cucumber 10,oliveoil 5,salt 1.4
+Falafel wrap|falafel sandwich|1 wrap~330|drychickpeas 52,whitepita 75,canola 15,tahini 16,cucumber 35,tomato 35,onion 10,parsley 6,salt 1.5
+Mediterranean grain bowl|greek bowl|1 bowl~430|quinoa 45,chickpeas 75,cucumber 50,cherry 50,feta 28,hummus 40,olives 12,oliveoil 10,lemonjuice 8,greens 30,salt .5
+Chicken souvlaki||2 skewers~150|chxbreast 185,oliveoil 8,lemonjuice 6,oregano .5,salt 1.2
+Shakshuka||1 1/2 cups~360|egg 100,crushed 190,redpepper 50,onion 40,oliveoil 11,feta 12,garlic 4,salt .8
+Tzatziki||1/4 cup~60|fullgreek 42,cucumber 14,oliveoil 2,garlic 1,lemonjuice 2,salt .2
+Baba ganoush||1/4 cup~60|eggplant 65,tahini 8,oliveoil 4,lemonjuice 3,garlic 1,salt .4
+Spanakopita|spinach pie|1 piece~120|phyllo 32,spinach 65,feta 30,egg 12,butter 11,onion 10
+Dolmas|stuffed grape leaves|5 pieces~130|whiterice 24,onion 20,oliveoil 10,lemonjuice 6,salt .9,spinach 20
+Baklava||1 piece~60|phyllo 14,walnuts 15,butter 9,sugar 11,honey 6
+Tahini sauce||2 tbsp~30|tahini 15,lemonjuice 5,water 10,salt .2
+Chicken kabob plate with rice|kebab plate, chicken kebab|1 plate~450|chxbreast 180,whiterice 72,tomato 50,onion 20,oliveoil 10,butter 6,salt 2.2
+Kofta kebab|kofta|2 skewers~140|glamb 90,beef80 75,onion 15,parsley 4,salt 1.2
+Moroccan chicken tagine||1 1/2 cups~340|chxthigh 160,onion 45,carrot 40,apricots 18,chickpeas 45,oliveoil 9,fullchxbroth 60,salt .7
+Jollof rice||1 cup~220|whiterice 58,crushed 60,redpepper 20,onion 20,canola 9,fullchxbroth 60,salt .5
+Egusi soup||1 cup~250|pepitas 35,chuck 60,spinach 70,canola 16,onion 15,fullchxbroth 80,salt .5
+Fufu||1 cup~240|cassava 190,water 60
+Injera|ethiopian bread|1 piece~130|millet 50,water 85,salt .3
+Doro wat|ethiopian chicken stew|1 cup~250|chxthigh 130,onion 90,ghee 13,egg 25,paprika 5,salt 1.1
+Suya|nigerian beef skewers|3 skewers~120|sirloin 155,peanuts 8,canola 5,salt 1
+# Burgers, sandwiches, bowls, American
+Smash burger, double|smashburger, double smash burger|1 burger~230|beef80 155,whitebun 60,american 38,fullmayo 12,pickle 12,onion 10,butter 4,salt 1
+Smash burger, single||1 burger~150|beef80 78,whitebun 58,american 19,fullmayo 9,pickle 10,onion 6,butter 3,salt .5
+Smash burger taco|big mac taco|2 tacos~210|beef80 120,flourtort 60,american 38,fullmayo 12,relish 5,romaine 15,salt .8
+Juicy Lucy|jucy lucy, cheese stuffed burger|1 burger~260|beef80 190,whitebun 62,american 40,onion 15,pickle 12,salt 1.1
+Nashville hot chicken sandwich|hot chicken sandwich|1 sandwich~290|chxthigh 130,flour 26,brioche 65,canola 26,cayenne 2,brownsugar 4,pickle 20,fullmayo 12,buttermilk 15,salt 1.8
+Fried chicken sandwich|crispy chicken sandwich|1 sandwich~260|chxbreast 120,flour 26,brioche 62,canola 18,fullmayo 16,pickle 15,buttermilk 12,salt 1.5
+Buffalo chicken wrap||1 wrap~300|chxbreast 130,flourtort 75,buffalo 24,ranch 28,romaine 40,cheddar 18,flour 12,canola 9
+Chicken Caesar wrap||1 wrap~290|chxbreast 140,flourtort 75,romaine 60,caesar 32,parm 10,croutons 8
+Turkey club sandwich|club sandwich|1 sandwich~300|whitebread 95,turkeybreast 110,bacon 40,fullmayo 20,tomato 40,romaine 20,salt .9
+Chopped Italian sandwich|italian chopped sandwich, chopped sub|1 sandwich~340|whitebread 105,salami 35,ham 45,pepperoni 15,provolone 40,romaine 50,tomato 30,fullmayo 22,oliveoil 5,redvin 5
+Philly cheesesteak|cheesesteak|1 sandwich~330|ribeye 150,whitebread 100,provolone 42,onion 35,greenpepper 25,canola 7,salt .9
+Italian beef sandwich||1 sandwich~320|roastbeef 140,whitebread 100,greenpepper 30,beefbroth 50,oliveoil 6
+French dip sandwich||1 sandwich~290|roastbeef 130,whitebread 100,swiss 35,beefbroth 60,butter 6
+Lobster roll||1 roll~200|lobster 125,hotdogbun 50,fullmayo 14,butter 7,celery 8,lemonjuice 3
+Pulled pork sandwich||1 sandwich~250|porkshould 170,whitebun 60,bbq 35,cabbage 20,fullmayo 5
+Breakfast sandwich, bacon egg and cheese|bacon egg and cheese, BEC|1 sandwich~170|whitemuffin 57,egg 50,bacon 35,american 21,butter 5
+Breakfast sandwich on a croissant|croissant breakfast sandwich|1 sandwich~180|croissant 65,egg 55,sausage 55,american 21
+Avocado toast|avo toast|1 slice~115|sourdough 50,avocado 65,lemonjuice 2,oliveoil 3,salt .4
+Avocado toast with egg||1 slice~165|sourdough 50,avocado 65,egg 50,oliveoil 5,lemonjuice 2,salt .5
+Peanut butter and jelly sandwich, Uncrustables style||1 sandwich~58|whitebread 32,pb 16,jam 10
+Grilled cheese with tomato soup||1 meal~400|whitebread 60,american 42,butter 14,crushed 180,heavycream 18,salt .7
+Buffalo chicken dip||1/4 cup~65|rotis 26,fullcreamch 18,ranch 9,buffalo 7,cheddar 7
+Spinach artichoke dip||1/4 cup~65|spinach 15,artichoke 14,fullcreamch 16,fullsour 8,fullmayo 6,parm 6,mozz 5
+Buffalo cauliflower|cauliflower wings|1 cup~150|cauliflower 130,flour 20,buffalo 22,butter 9,canola 6
+Boneless wings, buffalo|boneless buffalo wings|8 pieces~220|chxbreast 150,flour 30,canola 18,buffalo 28,butter 10,salt .6
+Lemon pepper wings||6 wings~190|wings 265,canola 9,butter 12,salt 1.4,pepper 1
+Garlic parmesan wings||6 wings~195|wings 265,canola 9,butter 14,parm 12,garlic 3,salt .9
+Loaded fries|cheese fries with bacon, animal fries|1 plate~300|fries 260,cheddar 45,bacon 30,fullsour 25,canola 12,salt .7
+Poutine||1 plate~400|fries 280,mozz 75,beefbroth 110,flour 9,butter 10,canola 10,salt .5
+Sweet potato fries||1 cup~120|sweetpot 155,canola 11,cornstarch 4,salt .6
+Mac and cheese with bacon|loaded mac and cheese|1 cup~230|pasta 58,wholemilk 75,cheddar 55,bacon 22,butter 9,flour 5,salt .4
+Lobster mac and cheese||1 cup~230|pasta 55,lobster 50,wholemilk 65,gruyere 45,butter 12,flour 5,panko 5,salt .4
+Shrimp and grits||1 1/2 cups~380|shrimp 125,grits 38,cheddar 25,butter 12,bacon 20,fullchxbroth 60,salt .6
+Chicken and waffles||1 plate~330|frozwaffle 110,chxthigh 110,flour 20,canola 16,maple 45,butter 8,salt 1.1
+Jambalaya with chicken and sausage||1 1/2 cups~360|whiterice 62,chxthigh 65,kielbasa 50,diced 60,greenpepper 20,onion 25,celery 15,canola 6,salt .9
+Crawfish boil with corn and potatoes|seafood boil, shrimp boil|1 plate~450|shrimp 210,kielbasa 55,freshcorn 90,potato 130,butter 20,salt 2.5
+Chicken bacon ranch casserole|crack chicken|1 cup~220|chxbreast 120,bacon 25,ranch 25,fullcreamch 30,cheddar 28,pasta 20
+Cowboy caviar|texas caviar|1/2 cup~120|blackbeans 30,blackeyed 10,corn 25,redpepper 15,tomato 15,redonion 7,oliveoil 7,limejuice 4,salt .4
+Street corn chicken bowl|mexican street corn chicken bowl|1 bowl~430|chxthigh 140,whiterice 60,corn 80,cotija 20,fullmayo 12,fullsour 14,canola 6,lime 8,salt 1.5
+Protein bowl with steak and sweet potato||1 bowl~420|sirloin 145,sweetpot 150,broccoli 80,avocado 45,oliveoil 9,salt 1.3
+Chicken pesto pasta|pesto chicken pasta|1 1/2 cups~320|pasta 75,chxbreast 90,pesto 42,cherry 40,parm 8
+Vodka sauce pasta|penne alla vodka, rigatoni alla vodka, spicy rigatoni|1 1/2 cups~330|pasta 85,crushed 110,heavycream 42,vodka 5,parm 10,oliveoil 7,onion 15,salt 1
+Cacio e pepe||1 1/2 cups~280|pasta 95,romano 35,butter 14,pepper 1,salt .8
+Marry me chicken||1 breast with sauce~240|chxbreast 170,heavycream 45,oilsundried 15,parm 12,oliveoil 8,chxbroth 30,garlic 3,salt .8
+Chicken marsala||1 breast with sauce~230|chxbreast 150,mushroom 60,flour 9,butter 10,oliveoil 8,sherry 30,chxbroth 40,salt 1
+Cauliflower crust pizza, cheese|cauliflower pizza|2 slices~180|cauliflower 110,mozz 65,egg 15,parm 8,pizzasauce 40,cornstarch 12,oliveoil 4,salt .6
+Detroit style pizza, pepperoni|detroit pizza|1 slice~160|breadflour 58,mozz 42,pepperoni 14,pizzasauce 28,oliveoil 6,salt 1
+Hot honey pepperoni pizza||1 slice~130|breadflour 42,mozz 32,pepperoni 14,pizzasauce 22,honey 8,oliveoil 3,salt .7
+Flatbread pizza, margherita|margherita flatbread|1 flatbread~240|naan 110,freshmozz 80,tomato 50,pizzasauce 30,basil 4,oliveoil 8,salt .4
+Neapolitan pizza, margherita|wood fired margherita pizza, punch pizza margherita|1 personal pizza~350|breadflour 150,crushed 75,freshmozz 90,oliveoil 9,basil 4,salt 3.2
+Chicken bacon ranch pizza||1 slice~140|breadflour 42,mozz 32,chxbreast 20,bacon 10,ranch 12,oliveoil 3,salt .5
+Pizza bites, homemade style||6 pieces~90|flour 34,mozz 17,pepperoni 9,pizzasauce 17,canola 3,salt .4
+# Minnesota and the Midwest
+Tater tot hotdish|tater tot casserole, hotdish, hot dish|1 cup~260|gbeef 90,tots 100,creammush 60,mixedveg 45,cheddar 14,onion 15,wholemilk 15,salt .4
+Chicken wild rice soup|wild rice soup|1 cup~245|chxbreast 40,wildrice 14,halfhalf 50,butter 9,flour 7,carrot 15,celery 12,onion 12,fullchxbroth 125
+Cheese curds, deep fried|fried cheese curds|1 serving~125|cheddar 82,flour 20,beer 15,egg 6,canola 13
+Walleye, fried|walleye fillet|1 fillet~170|haddock 150,flour 12,crumbs 12,egg 15,canola 16,salt 1
+Walleye sandwich||1 sandwich~260|haddock 125,hotdogbun 65,flour 20,canola 15,fullmayo 20,romaine 15,egg 10,salt 1
+Swedish meatballs with egg noodles||1 1/2 cups~350|gbeef 85,gpork 35,eggnoodles 52,beefbroth 90,fullsour 30,butter 9,flour 7,egg 8,crumbs 8,salt 1
+Lefse with butter and sugar|lefse|1 piece~75|potato 42,flour 20,butter 9,sugar 6,heavycream 4
+Corn dog, state fair style|pronto pup|1 corn dog~150|hotdog 57,cornmeal 20,flour 18,canola 14,egg 6,wholemilk 15,sugar 5,salt .4
+Scotcheroos|scotcharoos, peanut butter rice krispie bars|1 bar~65|cornflakes 13,pb 15,cornsyrup 12,sugar 12,chocchips 13
+Puppy chow|muddy buddies|1/2 cup~45|cornflakes 17,chocchips 10,pb 6,powsugar 11,butter 3
+Snickers salad|apple snickers salad|1/2 cup~115|apple 50,whippedtop 28,chocchips 12,peanuts 6,wholemilk 12,sugar 7
+Booyah stew|booyah|1 1/2 cups~370|chxthigh 55,stewbeef 45,potato 70,carrot 30,cabbage 30,peas 15,fullchxbroth 170,salt .4
+Kolache, fruit||1 kolache~75|flour 32,butter 9,sugar 8,egg 7,wholemilk 12,jam 12,yeast 1
+Breakfast hotdish with hash browns|egg bake, hash brown casserole with egg|1 piece~200|egg 75,hashbrown 75,ham 30,cheddar 28,wholemilk 30,salt .5
+Cheesy hash brown potatoes|funeral potatoes, cheesy potatoes, party potatoes|1/2 cup~135|hashbrown 82,fullsour 20,creamchx 20,cheddar 18,butter 8,cornflakes 4
+Beer cheese soup||1 cup~245|cheddar 55,beer 60,halfhalf 50,butter 10,flour 9,fullchxbroth 85,onion 10
+# Breakfast, snacks, sweets
+Overnight oats with berries|overnight oats|1 jar~300|oats 42,almondmilk 120,greek 60,chia 8,frozenberries 55,maple 12
+Overnight oats with peanut butter|protein overnight oats|1 jar~300|oats 42,wholemilk 120,greek 55,chia 8,pb 20,banana 45,honey 7
+Protein oats|proats|1 bowl~330|oats 42,whey 30,wholemilk 120,banana 50,water 100
+Chia pudding||1 cup~250|chia 36,almondmilk 205,maple 14,vanilla 2
+Acai bowl|acai smoothie bowl|1 bowl~380|blackberries 120,banana 100,almondmilk 50,granola 40,strawberries 50,honey 15,coconutoil 5
+Greek yogurt parfait with granola||1 cup~240|greek 150,granola 30,strawberries 45,honey 12
+Cottage cheese bowl with fruit||1 bowl~280|cottage 200,strawberries 50,blueberries 30,honey 7
+Cottage cheese flatbread||1 flatbread~140|cottage 170,egg 50,garlicpow .5
+Egg bites, bacon and cheese|sous vide egg bites|2 bites~130|egg 72,cottage 30,gruyere 18,bacon 16,salt .2
+Protein pancakes||3 pancakes~170|oats 40,whey 25,egg 50,banana 50,wholemilk 30,canola 4,bp 2
+Belgian waffle with butter and syrup||1 waffle~190|flour 55,egg 25,wholemilk 75,butter 22,sugar 8,maple 35,bp 2
+Brown sugar oatmeal||1 cup~250|oats 42,brownsugar 14,wholemilk 60,water 150,salt .3
+Protein balls|energy bites, energy balls, no bake energy bites|2 balls~45|oats 14,pb 12,honey 9,whey 5,chocchips 5
+Trail mix, homemade style||1/4 cup~38|almonds 9,peanuts 10,raisins 9,chocchips 6,sunflower 4
+Charcuterie plate|snack board, girl dinner|1 plate~200|salami 40,prosciutto 20,brie 30,cheddar 25,ritz 25,grapes 50,almonds 10
+Dubai chocolate bar|pistachio kunafa chocolate|1/4 bar~50|milkchoc 27,pistachios 13,phyllo 5,butter 3,sugar 2,tahini 2
+Crumbl style chocolate chip cookie|giant chocolate chip cookie, large bakery cookie|1 large cookie~150|flour 50,butter 30,brownsugar 24,sugar 15,egg 13,chocchips 36,salt .6
+Edible cookie dough||1/4 cup~70|flour 22,butter 15,brownsugar 16,sugar 6,wholemilk 4,chocchips 10,salt .2
+Mochi ice cream||1 piece~43|icecream 28,riceflour 9,sugar 6
+Ube cake||1 slice~90|flour 24,sugar 24,egg 16,butter 12,sweetpot 12,heavycream 10
+Tiramisu||1 piece~140|ladyfinger 25,fullcreamch 38,heavycream 30,egg 15,sugar 15,espresso 20,cocoa 2,liqueur 4
+Cinnamon roll, large with icing|cinnabon style roll|1 roll~200|flour 78,butter 30,brownsugar 25,powsugar 25,fullcreamch 14,wholemilk 32,egg 9,cinnamon 2,salt .7
+Banana pudding||1 cup~230|banana 60,wholemilk 90,condmilk 25,vanwafer 25,heavycream 20,cornstarch 6,sugar 6
+Peanut butter banana smoothie||16 oz~420|banana 120,pb 32,wholemilk 240,honey 7
+Strawberry banana smoothie||16 oz~420|strawberries 140,banana 110,yogurt 90,oj 90
+Green smoothie||16 oz~420|spinach 40,banana 100,mango 90,almondmilk 190,greek 40
+Protein shake with milk|whey protein shake|12 oz~345|whey 32,skimmilk 315
+Protein shake with water||12 oz~345|whey 32,water 315
+# Coffee and drinks
+Cold brew coffee, black|cold brew|16 oz~470|coffee 470
+Cold brew with sweet cream|vanilla sweet cream cold brew|16 oz~430|coffee 380,heavycream 18,skimmilk 12,sugar 14
+Iced latte|iced caffe latte|16 oz~430|espresso 60,milk 230,water 120
+Iced latte with oat milk|oat milk latte, oatmilk latte|16 oz~430|espresso 60,oatmilk 230,water 120
+Iced vanilla latte|vanilla iced latte|16 oz~440|espresso 60,milk 215,sugar 22,water 120
+Iced brown sugar oat milk shaken espresso|shaken espresso, brown sugar shaken espresso|16 oz~430|espresso 90,oatmilk 90,brownsugar 17,water 210
+Iced caramel macchiato||16 oz~440|espresso 60,milk 215,sugar 25,water 110,butter 2
+Flat white||12 oz~350|espresso 60,wholemilk 290
+Cortado||4 oz~120|espresso 60,wholemilk 60
+Americano|caffe americano, iced americano|16 oz~470|espresso 90,water 380
+Matcha latte with milk|matcha latte, matcha|16 oz~430|milk 300,greentea 100,sugar 18
+Iced matcha latte with oat milk|oat milk matcha|16 oz~430|oatmilk 230,greentea 70,sugar 16,water 100
+Iced chai latte|chai tea latte, chai latte|16 oz~440|milk 200,blacktea 120,sugar 32,water 90
+Pumpkin spice latte|PSL|16 oz~480|milk 320,espresso 60,sugar 36,pumpkin 8,whippedcream 20
+Dirty chai latte||16 oz~480|milk 240,espresso 60,blacktea 120,sugar 30
+Dirty soda|dirty dr pepper, dirty coke|24 oz with ice~560|cola 470,coconutcream 20,halfhalf 30,limejuice 8
+Arnold Palmer|half tea half lemonade, iced tea lemonade|16 oz~450|lemonade 225,blacktea 225
+Electrolyte water, sweetened|liquid iv, electrolyte drink mix|16 oz~485|water 473,sugar 11,salt 1.25
+# Cocktails, one standard drink as poured at a bar, ice not counted
+Aperol spritz|spritz|1 drink~240|bubbly 90,liqueur 30,clubsoda 60,orange 20
+Espresso martini||1 drink~150|vodka 45,coffeeliq 30,espresso 30,sugar 5
+Margarita, classic|margarita on the rocks, marg|1 drink~180|tequila 45,liqueur 22,limejuice 30,agave 8,water 40
+Spicy margarita|jalapeno margarita|1 drink~180|tequila 45,liqueur 15,limejuice 30,agave 14,jalapeno 3,water 40
+Frozen margarita||1 drink~350|tequila 45,liqueur 22,limejuice 30,sugar 30,water 220
+Paloma||1 drink~240|tequila 45,limejuice 15,grapefruit 30,tonic 140,salt .2
+Moscow mule|mule|1 drink~240|vodka 45,gingerale 150,limejuice 15
+Old fashioned||1 drink~90|whiskey 60,sugar 5,water 25
+Manhattan||1 drink~110|whiskey 60,sherry 30,water 20
+Whiskey smash||1 drink~140|whiskey 60,sugar 12,lemonjuice 20,mint 2,water 40
+Negroni||1 drink~110|gin 30,sherry 30,liqueur 30,water 20
+Vodka cranberry|cape codder, vodka cran|1 drink~210|vodka 45,cran 155,limejuice 5
+Vodka soda with lime|vodka soda|1 drink~210|vodka 45,clubsoda 155,limejuice 5
+Vodka tonic||1 drink~210|vodka 45,tonic 155,limejuice 5
+Cosmopolitan|cosmo|1 drink~130|vodka 45,liqueur 15,cran 30,limejuice 15,water 25
+Lemon drop martini||1 drink~130|vodka 50,liqueur 15,lemonjuice 25,sugar 13,water 25
+Dirty martini||1 drink~110|vodka 70,sherry 8,greenolives 9,salt .6,water 20
+Mimosa||1 drink~180|bubbly 90,oj 90
+Bloody Mary||1 drink~280|vodka 45,tomjuice 180,lemonjuice 8,worcester 5,celery 20,salt .4
+Mojito||1 drink~240|rum 45,limejuice 25,sugar 14,mint 4,clubsoda 120
+Pina colada||1 drink~300|rum 60,coconutcream 60,pinejuice 120,water 60
+Long Island iced tea||1 drink~260|vodka 15,rum 15,gin 15,tequila 15,liqueur 15,lemonjuice 20,sugar 10,cola 90,water 60
+Tequila soda|ranch water|1 drink~210|tequila 45,clubsoda 155,limejuice 10
+Hard seltzer|truly, white claw, seltzer, high noon, truly seltzer|12 oz can~355|vodka 42,clubsoda 308,sugar 2,limejuice 3
+Sangria, red||1 cup~240|redwine 150,oj 45,brandy 12,sugar 9,orange 20
+Irish coffee||1 drink~240|coffee 160,whiskey 45,sugar 8,heavycream 25
+Mudslide||1 drink~180|vodka 30,coffeeliq 30,heavycream 60,chocsyrup 10,water 40
+Jungle juice|party punch with vodka|1 cup~240|vodka 45,cran 90,pinejuice 60,oj 45
+# Kids
+Snack plate for toddlers, cheese crackers and fruit||1 plate~110|cheddar 21,ritz 15,blueberries 35,banana 40
+Ants on a log||3 pieces~70|celery 45,pb 16,raisins 9
+Pigs in a blanket||4 pieces~110|hotdog 60,biscuitdough 60
+Mini pancakes, toddler size||4 mini pancakes~60|flour 19,wholemilk 25,egg 12,butter 4,bp 1,sugar 2
+Cheese roll up with turkey|turkey and cheese roll ups|2 roll ups~80|deliturkey 56,american 24
+Pasta with butter and parmesan|buttered noodles|1 cup~160|pasta 55,butter 11,parm 7,salt .3
+Yogurt tube, kids|gogurt, go-gurt|1 tube~57|yogurt 50,sugar 6

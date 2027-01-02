@@ -22,7 +22,15 @@ Run: `python3 -m http.server`, then open http://localhost:8000. Camera and voice
 - `sw.js`: works offline, once the settings page says Ready: app, recipes and all food files saved. Walmart, recipe links, voice and Open Food Facts need the internet. **Bump `VERSION` on every release.**
 
 ## Food data
-USDA FoodData Central (public domain): Branded Foods 2026-10-29, FNDDS 2024-10, SR Legacy 2018-04, made with `tools/build_foods.py`. Impossible entries are dropped, entries whose calories don't match their macros are flagged, and unknown nutrients stay blank. Barcodes USDA lacks are looked up in Open Food Facts (ODbL); only the barcode number is sent.
+USDA FoodData Central (public domain): Branded Foods 2026-10-29, FNDDS 2024-10, SR Legacy 2018-04, made with `tools/build_foods.py`. Impossible entries are dropped, entries whose calories don't match their macros are flagged, and unknown nutrients stay blank. Barcodes in none of the lists are looked up in Open Food Facts online; only the barcode number is sent.
+
+`tools/build_more.py` makes the rest, as files of their own (licenses in `data/LICENSE-DATA.md`):
+- `dishes.gz`: modern dishes and drinks from `recipes/dishes.txt`, added up from USDA ingredients and marked as estimates.
+- `places.gz`: restaurant menus. Newer ones from [OpenNutrition](https://www.opennutrition.app) (March 2025), older ones from (c) [Open Food Facts](https://world.openfoodfacts.org) contributors and marked as such, and Leeann Chin from its own page (January 2027). Rows whose calories don't fit their macros are dropped. Big Dill is not connected with any restaurant. Chains that bar copying or automated visits are never read; `NONE` in `js/foods.worker.js` lists well-known ones with no menu here.
+- `shop-*.gz`: 260,000 packaged foods USDA lacks, from (c) [Open Food Facts](https://world.openfoodfacts.org) contributors (December 2026), store brands and often-scanned foods first. `pop.gz`: how often each packaged food is scanned, for the order of results.
+- `words.gz`: other names and usual measures for USDA foods (USDA FNDDS, and `tools/staples.txt`), and the words used to fix spelling.
+
+**Keep the credits**: every screen that shows OpenNutrition or Open Food Facts numbers must link to them (`credit()` in `js/app.js`).
 
 ## Built-in recipes
 Not browsable since v9: the app shows only the ones saved before then, or on the shopping list. The rest still help rank ingredients in the Kitchen.

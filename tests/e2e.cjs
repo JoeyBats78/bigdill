@@ -37,6 +37,26 @@ const fix = f => path.join(__dirname, 'fixtures', f), bare = JSON.stringify({ v:
       await p.click('.meal >> text=Lunch'); await p.click('[data-a=edit]'); await p.click('text="Remove"'); await p.waitForSelector('.ring >> text=1,980'); await p.click('text="Undo"'); await p.waitForSelector('text=1,860');
       const s = await store(p); a.equal(Object.values(s.log)[0].length, 1); await p.click('.plus'); await p.waitForSelector('text=Recent');
     }),
+    flow('restaurants: pick, tick, add, undo', async (p, shot) => {
+      await p.goto(url); await p.click('.plus'); await p.click('text="Lunch"'); await p.click('[data-a=places]'); await p.waitForSelector('h1:text("Restaurants")'); await p.waitForSelector('#pls .res', { timeout: 40000 }); await shot('places');
+      for (const c of ["McDonald's", "Culver's", 'Leeann Chin', 'Chipotle', "Perkins", 'Noodles & Company']) { await p.fill('#plq', c); await p.waitForSelector(`#pls .res >> text="${c}"`); } await p.fill('#plq', 'chickfila'); await p.waitForSelector('#pls .res >> text="Chick-fil-A"'); await p.fill('#plq', 'davannis'); await p.waitForSelector('text=That one isn’t here yet'); await p.fill('#plq', 'chipotle');
+      await p.click('#pls .res'); await p.waitForSelector('.tk'); await shot('menu'); a.equal(await p.locator('#menu a[href="https://www.opennutrition.app"]').count(), 1); const cals = [];
+      for (const x of ['white rice', 'black beans', 'chicken', 'guac']) { await p.fill('#mq', x); const r = p.locator('.tk').first(); cals.push(+(await r.locator('.d').textContent()).replace(',', '')); await r.locator('[data-a=tick]').click(); }
+      await p.waitForSelector('#tray >> text=/Add 4 items to lunch/'); const said = +(await p.textContent('#tray')).match(/, ([\d,]+) cal/)[1].replace(',', ''); a.ok(Math.abs(said - cals.reduce((x, y) => x + y)) <= 2, said + ' ' + cals); await shot('tray');
+      await p.fill('#mq', ''); await p.click('.tk [aria-pressed=true] >> nth=0'); await p.waitForSelector('#tray >> text=/Add 3 items/'); await p.click('.tk [aria-pressed=false] >> nth=0');
+      await p.click('.tk [data-a=open] >> nth=1'); await p.waitForSelector('text=/Menus change/'); await shot('menu-food'); await p.goBack(); await p.waitForSelector('#tray >> text=/Add 4 items/'); await p.click('.tk [data-a=open] >> nth=1'); await p.click('[data-a=log]'); await p.waitForSelector('#tray >> text=/Add 4 items/'); // ticks survive adding one by itself
+      await p.click('[data-a=addtray]'); await p.waitForSelector('.ring'); let s = await store(p); a.equal(Object.values(s.log)[0].length, 5); a.ok(Object.values(s.log)[0].every(e => e.m === Object.values(s.log)[0][0].m)); await p.waitForSelector('main .cr >> text=OpenNutrition'); await p.click('text="Undo"'); s = await store(p); a.equal(Object.values(s.log)[0].length, 1);
+      await p.click('.plus'); await p.click('[data-a=places]'); await p.waitForSelector('text="Your places"');
+      await p.fill('#plq', 'culver'); await p.click('#pls .res'); await p.waitForSelector('text=a few years old'); await p.waitForSelector('#menu a[href="https://world.openfoodfacts.org"]');
+    }),
+    flow('search: typos, order, show more, no menu', async (p, shot) => {
+      await p.goto(url); await p.click('.plus'); await find(p, 'big mac'); await p.waitForSelector('#res .res >> text="Big Mac"'); a.match(await p.locator('#res .res').first().textContent(), /Big Mac.*McDonald.*5\d\d/); await shot('search-bigmac');
+      await find(p, 'brocolli'); await p.waitForSelector('text=/Showing results for broccoli/'); a.match(await p.locator('#res .res').first().textContent(), /Broccoli, raw/); const n = await p.locator('#res .res').count(); await p.click('#res >> text="Show more" >> nth=0'); a.ok(await p.locator('#res .res').count() > n); await shot('search-typo');
+      await p.fill('#q', 'raising canes'); await p.waitForSelector('text=/doesn’t let apps copy/'); await p.click('text="Add your own food"'); await p.waitForSelector('h1:text("Your own food")'); await p.goBack();
+      await find(p, 'birria tacos'); await p.waitForSelector('#res .res >> text=/estimate/'); await p.click('#res .res'); await p.waitForSelector('text=Our estimate'); a.match(await p.textContent('#por option:checked'), /3 tacos/); await shot('dish'); await p.goBack();
+      await find(p, 'starbucks'); await p.click('#res [data-a=place]'); await p.waitForSelector('h1:text("Starbucks")'); await p.waitForSelector('#menu h2:text("Drinks")'); await p.goBack();
+      await find(p, 'hy vee yogurt'); await shot('search-hyvee'); a.match(await p.locator('#res .res').first().textContent(), /Hy-Vee/);
+    }),
     flow('voice', async (p, shot) => {
       await p.goto(url); await p.click('.plus'); await p.waitForFunction(() => !document.querySelector('#prog').textContent, null, { timeout: 40000 }); await p.click('#mic'); await p.waitForSelector('#res .res'); a.equal(await p.inputValue('#q'), 'whole milk');
       await p.locator('#res .res', { hasText: 'Milk, whole' }).first().click(); a.equal(await p.inputValue('#qty'), '2'); a.match(await p.locator('#por option:checked').textContent(), /cup/); a.match(await p.textContent('[data-a=log]'), /Add 29\d calories|Add 30\d calories/);
@@ -281,6 +301,7 @@ const fix = f => path.join(__dirname, 'fixtures', f), bare = JSON.stringify({ v:
       await p.goto(url); await p.click('.plus'); await find(p, 'cheerios'); await p.click('#res .res'); await p.click('[data-a=log]'); await p.goto(url + '#today'); await p.reload(); await p.waitForSelector('text=/Cheerios/i');
       // a barcode in the USDA list, then one that isn't
       await p.click('.plus'); await p.click('[data-a=scan]'); await p.fill('#code', '016000275270'); await p.click('text="Find"'); await p.waitForFunction(() => !document.querySelector('#scan'), null, { timeout: 15000 });
+      await p.goto(url + '#places'); await p.fill('#plq', 'leeann'); await p.click('#pls .res'); await p.click('.tk [data-a=tick]'); await p.click('[data-a=addtray]'); await p.waitForSelector('.ring');
       await p.goto(url + '#recipe/beef-tacos'); await p.waitForSelector('.ings li'); await p.click('[data-a=tolist]');
       // a cookbook, a scanned page and an imported file, all with no connection
       await p.goto(url + '#editbook'); await p.fill('[name=t]', 'Cabin Cooking'); await p.click('text="Add cookbook"'); await p.click('[data-a=scanpage]'); const up = async (sel, f) => { const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click(sel)]); await fc.setFiles(fix(f)); }; await up('[data-a=choosepic]', 'page.jpg'); await p.click('text="Read it"'); await p.waitForSelector('h1:text("Check your recipe")', { timeout: 60000 }); await p.click('text="Save recipe"'); await p.waitForSelector('text="Cabin Cooking"');

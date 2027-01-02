@@ -91,6 +91,16 @@ export function portions(f) {
   return o;
 }
 
+/** The measure a food opens on: its usual one, else the one that reads most like its name ("1 Big Mac", not "1 Mac Jr"). */
+export function usual(f) {
+  const o = portions(f), por = f.por?.length || 0; if (!por || o.length < 2) return o[0];
+  const flat = s => ' ' + s.toLowerCase().replace(/^(1|one) /, '').replace(/[^a-z0-9.]+/g, ' ').trim() + ' ', words = flat(f.name).trim().split(' ').map(w => w.replace(/s$/, '')).filter(w => w.length > 2), want = f.pick && flat(f.pick), drink = /\b(coffee|tea|milk|juice|drink|soda|latte|mocha|cappuccino|lemonade|smoothie|beverages?|beer|wine|water)\b/i.test(f.name);
+  const kc = x => f.per.cal * x.g / 100, score = (x, i) => { const t = flat(x.t), hit = words.filter(w => t.includes(' ' + w)).length;
+    return (want ? t === want ? 60 : t.startsWith(want) ? 50 : t.includes(want) ? 30 : 0 : 0) + (hit ? 6 + hit * 4 - (t.trim().split(' ').length - hit) * .6 : 0) + (/^ (medium|regular) /.test(t) ? 14 : 0) + (drink && / (can|bottle|cup|mug|glass|drink) | 8 fl oz /.test(t) ? 8 : 0)
+      - (/ (miniature|bite|cubic|inch cube|guideline|thin|yields|pureed|nlea|jr|kid|kids|extra small) /.test(t) ? 12 : 0) - (drink && /^ fl oz /.test(t) && x.g < 60 ? 9 : 0) - (x.g < 3 ? 4 : 0) - (kc(x) > 700 && por > 1 ? 14 : 0) - (kc(x) < 15 && f.per.cal > 15 ? 12 : 0) - (/^ (medium |large |small )?pizza/.test(t) ? 20 : 0) - i * .1; };
+  return o.slice(0, por).map((x, i) => [score(x, i), x]).reduce((a, b) => b[0] > a[0] ? b : a)[1];
+}
+
 // ---- barcodes: USDA stores them without leading zeros
 export function normUpc(s) {
   s = String(s).replace(/\D/g, '');
